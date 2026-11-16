@@ -1,21 +1,21 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useRef,useState } from "react";
+import { useRef, useState } from "react";
 import {
-QK_REGISTRIES,
-confirmRegistry,
-descartarRegistry,
-loadRegistryIibb,
-type ProgressCarga,
-type RegistryIibb,
+  QK_REGISTRIES,
+  confirmRegistry,
+  descartarRegistry,
+  loadRegistryIibb,
+  type ProgressCarga,
+  type RegistryIibb,
 } from "@/features/taxes/iibb-registry.supabase";
 import { toast } from "sonner";
 import { userMessage } from "@/shared/lib/errors";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
-import { CheckCircle2,Download,Loader2 } from "lucide-react";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
+import { CheckCircle2, Download, Loader2 } from "lucide-react";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { FileDropzone } from "@/shared/ui/file-dropzone";
 import { TaxModal } from "./tax-modal";
-import { downloadErrors,n } from "@/features/taxes/iibb-registry.rules";
+import { downloadErrors, n } from "@/features/taxes/iibb-registry.rules";
 import { SummaryRegistry } from "./summary-registry";
 
 // ---------------------------------------------------------------------------

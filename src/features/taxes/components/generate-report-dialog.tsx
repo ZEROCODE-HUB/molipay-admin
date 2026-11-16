@@ -1,19 +1,17 @@
 import { Modal } from "@/shared/ui/modal";
 import { useState } from "react";
 import { toast } from "sonner";
-import { generateFiling } from "@/features/taxes/iibb-reports.supabase";
-import { userMessage } from "@/shared/lib/errors";
-import { Input,Label } from "@/shared/ui/form-controls";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
-import { Loader2 } from "lucide-react";
-import { TIERS,monthEnCurso,selectCls,tierLabel } from "@/features/taxes/tax-reports.rules";
+import { Input, Label } from "@/shared/ui/form-controls";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
+import { TIERS, monthEnCurso, selectCls } from "@/features/taxes/tax-reports.rules";
 
+/** Elegir periodo y tramo: abre el panel del tramo (vista previa, ZIP y presentacion). */
 export function GenerateReportDialog({
   onClose,
-  onGenerado,
+  onPick,
 }: {
   onClose: () => void;
-  onGenerado: () => void;
+  onPick: (periodo: string, tramo: 1 | 2 | 3) => void;
 }) {
   const today = new Date().toLocaleDateString("en-CA", {
     timeZone: "America/Argentina/Buenos_Aires",
@@ -21,31 +19,19 @@ export function GenerateReportDialog({
   const day = Number(today.slice(8, 10));
   const [period, setPeriod] = useState(monthEnCurso());
   const [tier, setTier] = useState<1 | 2 | 3>(day <= 10 ? 1 : day <= 20 ? 2 : 3);
-  const [generating, setGenerating] = useState(false);
 
-  const generate = async () => {
+  const pick = () => {
     if (!/^\d{4}-\d{2}$/.test(period)) return toast.error("Elegí un período válido.");
-    setGenerating(true);
-    try {
-      await generateFiling(period, tier);
-      toast.success(`Reporte IIBB ${period} ${tierLabel(tier)} generado.`);
-      onGenerado();
-      onClose();
-    } catch (e) {
-      toast.error(userMessage(e));
-    } finally {
-      setGenerating(false);
-    }
+    onPick(period, tier);
   };
 
   return (
-    <Modal open onClose={onClose} dismissible={!generating} size="custom" className="max-w-md">
+    <Modal open onClose={onClose} size="custom" className="max-w-md">
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="border-b px-6 py-4">
           <h3 className="font-display text-lg font-semibold">Generar reporte</h3>
           <p className="text-sm text-muted-foreground">
-            Toma las retenciones de IIBB del tramo y los ajustes aplicados. Si el tramo ya tenía
-            reporte y cambió, se crea una versión nueva y la anterior queda reemplazada.
+            Elegí el tramo: vas a ver qué se informa antes de generar y descargar el .zip.
           </p>
         </div>
         <div className="p-6 grid grid-cols-2 gap-4">
@@ -69,18 +55,8 @@ export function GenerateReportDialog({
           </div>
         </div>
         <div className="border-t px-6 py-3 flex justify-end gap-2">
-          <BtnOutline onClick={onClose} disabled={generating}>
-            Cancelar
-          </BtnOutline>
-          <BtnPrimary onClick={generate} disabled={generating}>
-            {generating ? (
-              <>
-                <Loader2 size={14} className="animate-spin" /> Generando…
-              </>
-            ) : (
-              "Generar"
-            )}
-          </BtnPrimary>
+          <BtnOutline onClick={onClose}>Cancelar</BtnOutline>
+          <BtnPrimary onClick={pick}>Continuar</BtnPrimary>
         </div>
       </div>
     </Modal>

@@ -1,5 +1,5 @@
-import { createFileRoute,Outlet } from "@tanstack/react-router";
-import { TabLayout,type Tab } from "@/shared/ui/tab-layout";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { TabLayout, type Tab } from "@/shared/ui/tab-layout";
 import { PageHeader } from "@/shared/ui/page-header";
 import { DeveloperModeToggle } from "@/app/developer-mode-toggle";
 

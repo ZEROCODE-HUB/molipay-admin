@@ -1,11 +1,11 @@
 import {
-SITUACIONES_EXEMPTION,
-type AddressExemption,
-type SituacionExemption,
+  SITUACIONES_EXEMPTION,
+  type AddressExemption,
+  type SituacionExemption,
 } from "@/features/taxes/exemptions.supabase";
-import { Download,Loader2 } from "lucide-react";
+import { Download, Loader2 } from "lucide-react";
 import { BtnOutline } from "@/shared/ui/button";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { selectCls } from "@/features/taxes/taxes.rules";
 
 import type { DebitsCreditsPageVm } from "./use-debits-credits-page";

@@ -1,5 +1,5 @@
-import type { Rate,SourceRate } from "@/infrastructure/supabase/legacy/types";
-import { LABEL_ADDRESS,formatValue,effectiveToday } from "@/shared/lib/tax-format";
+import type { Rate, SourceRate } from "@/infrastructure/supabase/legacy/types";
+import { LABEL_ADDRESS, formatValue, effectiveToday } from "@/shared/lib/tax-format";
 
 /**
  * Alicuotas vigentes hoy, segun la fuente del impuesto. `direccion` filtra las

@@ -1,16 +1,16 @@
 import { Pagination } from "@/shared/ui/pagination";
-import { type Rate,type Tax } from "@/infrastructure/supabase/legacy/types";
+import { type Rate, type Tax } from "@/infrastructure/supabase/legacy/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useRates } from "@/features/taxes/taxes.hooks";
 import { userMessage } from "@/shared/lib/errors";
-import { createRate,deleteRate,setRateStatus,updateRate } from "@/features/taxes/taxes.supabase";
+import { createRate, deleteRate, setRateStatus, updateRate } from "@/features/taxes/taxes.supabase";
 import { BtnOutline } from "@/shared/ui/button";
-import { Edit3,Plus,Power,PowerOff,Trash2 } from "lucide-react";
-import { LABEL_ADDRESS,effectiveToday,formatValue } from "@/shared/lib/tax-format";
+import { Edit3, Plus, Power, PowerOff, Trash2 } from "lucide-react";
+import { LABEL_ADDRESS, effectiveToday, formatValue } from "@/shared/lib/tax-format";
 import { Badge } from "@/shared/ui/badge";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
-import { RATE_PAGE_SIZE,aInput,dateCorta,today } from "@/features/taxes/taxes.rules";
+import { RATE_PAGE_SIZE, aInput, dateCorta, today } from "@/features/taxes/taxes.rules";
 import { type RateForm } from "@/features/taxes/taxes.types";
 import { RateFormModal } from "./rate-form-modal";
 

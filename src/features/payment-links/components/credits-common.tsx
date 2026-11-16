@@ -529,8 +529,9 @@ export function ExtractoSettlement({ d }: { d: DataSettlement }) {
           </li>
         )}
         <li>
-          La tasa MoliPay y el cierre de lote se calculan sobre el importe bruto, con la tasa
-          configurada para el comercio y la bandera. El IVA se calcula sobre la tasa.
+          La tasa MoliPay y el cierre de lote se calculan sobre el neto que liquida Payway, con la
+          tasa configurada para el comercio y la bandera. El IVA se calcula sobre la tasa; IIBB y
+          Débitos y Créditos, sobre el importe bruto.
           {d.calculadoAt && !credited
             ? ` Cálculo del ${formatDateTime(d.calculadoAt)}; al acreditar se recalcula con los valores vigentes.`
             : ""}

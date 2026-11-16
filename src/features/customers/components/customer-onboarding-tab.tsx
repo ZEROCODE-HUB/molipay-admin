@@ -15,6 +15,7 @@ import {
   personChecklist,
   personDocumentSlots,
   personFacts,
+  companyFacts,
   personLabel,
   personName,
   reviewStepIndex,
@@ -526,17 +527,7 @@ export function CustomerOnboardingTab({
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h4 className="font-semibold">{review.company.legal_name}</h4>
-                  <p className="text-xs text-muted-foreground">
-                    {[
-                      review.company.trade_name,
-                      review.company.company_type,
-                      review.company.identification_type,
-                      review.company.registration_date &&
-                        `Inscripta el ${review.company.registration_date}`,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
+                  <p className="text-xs text-muted-foreground">Datos generales (F.0186)</p>
                 </div>
                 <ActionButton
                   actionKey="company-tax"
@@ -553,6 +544,14 @@ export function CustomerOnboardingTab({
                   {review.companyTaxIdVerified ? "CUIT validado" : "Validar CUIT (manual)"}
                 </ActionButton>
               </div>
+              <dl className="grid grid-cols-1 gap-x-4 gap-y-2 rounded-md bg-muted/50 p-3 text-xs sm:grid-cols-2">
+                {companyFacts(review.company).map((f) => (
+                  <div key={f.label} className="min-w-0">
+                    <dt className="text-muted-foreground">{f.label}</dt>
+                    <dd className="break-words font-medium">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
               <Checklist items={companyChecklist(review)} />
               <DocumentGrid
                 slots={companyDocumentSlots(review)}

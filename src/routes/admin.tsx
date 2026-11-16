@@ -1,25 +1,25 @@
-import { createFileRoute,Outlet,useNavigate,useRouterState } from "@tanstack/react-router";
-import { useEffect,useMemo } from "react";
+import { createFileRoute, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import { useEffect, useMemo } from "react";
 import {
-LayoutDashboard,
-Users,
-Activity,
-Bell,
-Headphones,
-Shield,
-FileBarChart2,
-BookOpen,
-Puzzle,
-Link2,
-Receipt,
-Code2,
-Settings,
-Cable,
-BellRing,
-UserCog,
-Store,
+  LayoutDashboard,
+  Users,
+  Activity,
+  Bell,
+  Headphones,
+  Shield,
+  FileBarChart2,
+  BookOpen,
+  Puzzle,
+  Link2,
+  Receipt,
+  Code2,
+  Settings,
+  Cable,
+  BellRing,
+  UserCog,
+  Store,
 } from "lucide-react";
-import { PortalShell,type NavItem } from "@/app/portal-shell";
+import { PortalShell, type NavItem } from "@/app/portal-shell";
 import { useDemoMode } from "@/app/demo-mode";
 import { RouteSkeleton } from "@/shared/ui/route-skeleton";
 import { AdminChatbot } from "@/features/support/components/admin-chatbot";

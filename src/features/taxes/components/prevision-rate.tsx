@@ -1,15 +1,15 @@
 import {
-ADDRESS_DE_OPERATION,
-type OperationTax,
-type RatePrevista,
-type SourceRate,
+  ADDRESS_DE_OPERATION,
+  type OperationTax,
+  type RatePrevista,
+  type SourceRate,
 } from "@/infrastructure/supabase/legacy/types";
 import { useQuery } from "@tanstack/react-query";
 import { previewRateAssignment } from "@/features/taxes/taxes.supabase";
 import { userMessage } from "@/shared/lib/errors";
 import { formatValue } from "@/shared/lib/tax-format";
 import { Info } from "lucide-react";
-import { LEGAJO_RE,OPERATIONS_BY_ADDRESS } from "@/features/taxes/tax-users.rules";
+import { LEGAJO_RE, OPERATIONS_BY_ADDRESS } from "@/features/taxes/tax-users.rules";
 
 /**
  * Que se le va a cobrar con esta asignacion, por direccion. La alicuota la

@@ -48,7 +48,7 @@ export function TaxUsersPage() {
           onClick={() => setTab("por_cobrar")}
           className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${tab === "por_cobrar" ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
         >
-          Impuestos por cobrar
+          Impuestos
         </button>
       </div>
 

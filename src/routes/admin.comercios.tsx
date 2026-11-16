@@ -1,4 +1,4 @@
-import { createFileRoute,Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { MerchantsProvider } from "@/features/merchants/merchants-context";
 
 export const Route = createFileRoute("/admin/comercios")({

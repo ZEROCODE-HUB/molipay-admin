@@ -2,25 +2,25 @@ import { selectCls } from "@/features/taxes/taxes.rules";
 import { monthEnCurso } from "@/features/taxes/tax-reports.rules";
 import { Modal } from "@/shared/ui/modal";
 import { userMessage } from "@/shared/lib/errors";
-import { useMemo,useState } from "react";
-import { useQuery,useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle,Info,Loader2,X } from "lucide-react";
+import { useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { AlertTriangle, Info, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { Badge } from "@/shared/ui/badge";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
 import { Label } from "@/shared/ui/form-controls";
 import { KpiCard } from "@/shared/ui/kpi-card";
-import { listRegistriesIibb,QK_REGISTRIES } from "@/features/taxes/iibb-registry.supabase";
+import { listRegistriesIibb, QK_REGISTRIES } from "@/features/taxes/iibb-registry.supabase";
 import {
-QK_NORMALIZATION,
-QK_FILINGS,
-applyNormalization,
-descartarNormalization,
-generatePreviewNormalization,
-listItemsRun,
-type RunNormalization,
-type ItemNormalization,
+  QK_NORMALIZATION,
+  QK_FILINGS,
+  applyNormalization,
+  descartarNormalization,
+  generatePreviewNormalization,
+  listItemsRun,
+  type RunNormalization,
+  type ItemNormalization,
 } from "@/features/taxes/iibb-reports.supabase";
 
 /**

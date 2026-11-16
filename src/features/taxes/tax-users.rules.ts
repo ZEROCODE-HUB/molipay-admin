@@ -1,9 +1,9 @@
 import {
-ADDRESS_DE_OPERATION,
-OPERATIONS_TAX,
-type SourceRate,
-type TaxAssignment,
-type TaxAssignmentInput,
+  ADDRESS_DE_OPERATION,
+  OPERATIONS_TAX,
+  type SourceRate,
+  type TaxAssignment,
+  type TaxAssignmentInput,
 } from "@/infrastructure/supabase/legacy/types";
 import { formatValue } from "@/shared/lib/tax-format";
 import { type AssignmentForm } from "./tax-users.types";

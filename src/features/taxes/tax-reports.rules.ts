@@ -1,7 +1,8 @@
 import {
-type Filing,
-type ItemFiling,
-type SircupaRow,
+  type Filing,
+  type ItemFiling,
+  type Segment,
+  type SircupaRow,
 } from "@/features/taxes/iibb-reports.supabase";
 
 /**
@@ -40,6 +41,15 @@ export const monthEnCurso = () =>
     .toLocaleDateString("en-CA", { timeZone: "America/Argentina/Buenos_Aires" })
     .slice(0, 7);
 
+/** "2026-09" -> "Septiembre 2026". */
+export const periodLabel = (period: string) => {
+  const s = new Date(`${period}-15T12:00:00`).toLocaleDateString("es-AR", {
+    month: "long",
+    year: "numeric",
+  });
+  return s.charAt(0).toUpperCase() + s.slice(1).replace(" de ", " ");
+};
+
 export const todayAr = () =>
   new Date().toLocaleDateString("en-CA", { timeZone: "America/Argentina/Buenos_Aires" });
 
@@ -54,30 +64,35 @@ export const nameBase = (r: Filing) =>
 // ---------------------------------------------------------------------------
 // TXT de SIRCUPA (ISO-8859-1): una linea por CUIT y cuenta, separada por comas, CRLF
 // ---------------------------------------------------------------------------
-//   Anio, Mes, Tramo, CUIT, CVU, Base acumulada, Monto retenido acumulado,
-//   Tipo de cuenta, Moneda (1), Cantidad de movimientos, CRC del padron,
-//   ID de devolucion (0), Tipo de registro (1), Codigo de excepcion (0)
+//   1 Anio (4)              2 Mes (2)                 3 Tramo (1)
+//   4 CUIT (11)             5 CBU/CVU (22)            6 Base acumulada (15, 2 dec.)
+//   7 Retenido (15, 2 dec.) 8 Tipo de cuenta (1)      9 Moneda (1 = ARS)
+//  10 Movimientos (6)      11 CRC del padron (2)     12 ID de devolucion (8)
+//  13 Tipo de registro (1 = retencion)               14 Codigo de excepcion (2)
 
-/** Sin valor definido todavia: va vacio para que no se declare un dato inventado. */
-export const SIRCUPA_ACCOUNT_TYPE = "";
+/** Cuenta de pago (CVU). */
+export const SIRCUPA_ACCOUNT_TYPE = "1";
+
+const pad = (v: string | number, len: number) => String(v).padStart(len, "0");
+const amount = (v: number) => pad(v.toFixed(2), 15);
 
 export function lineSircupa(r: Pick<Filing, "periodo" | "tramo">, row: SircupaRow): string {
   const [year, month] = r.periodo.split("-");
   return [
     year,
-    month,
+    pad(month, 2),
     r.tramo,
     row.cuit,
-    row.cvu,
-    row.base.toFixed(2),
-    row.monto.toFixed(2),
+    row.cvu ? pad(row.cvu, 22) : "",
+    amount(row.base),
+    amount(row.monto),
     SIRCUPA_ACCOUNT_TYPE,
     1,
-    row.movimientos,
-    row.crc,
-    0,
+    pad(row.movimientos, 6),
+    row.crc ? pad(row.crc, 2) : "",
+    pad(0, 8),
     1,
-    0,
+    "00",
   ].join(",");
 }
 
@@ -149,3 +164,81 @@ export function download(name: string, blob: Blob) {
 
 export const selectCls =
   "h-10 rounded-md border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring/40";
+
+// ---------------------------------------------------------------------------
+// Semaforo de tramos
+// ---------------------------------------------------------------------------
+
+export type SegmentState =
+  | "en_curso"
+  | "sin_generar"
+  | "generado"
+  | "vencido"
+  | "sin_retenciones"
+  | "presentado"
+  | "pagado";
+
+/** Estado de un tramo: etiqueta, color y que hay que hacer (una frase). */
+export const SEGMENT_STATE: Record<
+  SegmentState,
+  { label: string; tone: "neutral" | "danger" | "warn" | "success"; dot: string; next: string }
+> = {
+  en_curso: {
+    label: "En curso",
+    tone: "neutral",
+    dot: "bg-slate-400",
+    next: "Se presenta al cerrar",
+  },
+  sin_generar: {
+    label: "Por presentar",
+    tone: "danger",
+    dot: "bg-red-500",
+    next: "Descargar y presentar",
+  },
+  vencido: { label: "Vencido", tone: "danger", dot: "bg-red-500", next: "Presentar cuanto antes" },
+  generado: {
+    label: "Por presentar",
+    tone: "warn",
+    dot: "bg-amber-500",
+    next: "Falta registrar la presentación",
+  },
+  sin_retenciones: {
+    label: "Sin retenciones",
+    tone: "neutral",
+    dot: "bg-slate-300",
+    next: "Nada que presentar",
+  },
+  presentado: {
+    label: "Presentado",
+    tone: "success",
+    dot: "bg-emerald-500",
+    next: "Falta registrar el pago",
+  },
+  pagado: {
+    label: "Completo",
+    tone: "success",
+    dot: "bg-emerald-600",
+    next: "Presentado y pagado",
+  },
+};
+
+/** Lo que pide accion, del mas urgente al menos. */
+export const NEEDS_ACTION: SegmentState[] = ["vencido", "sin_generar", "generado", "presentado"];
+
+/** Estado de un tramo: en curso, sin generar / vencido (rojo), generado (amarillo), presentado (verde). */
+export function segmentState(
+  s: Pick<
+    Segment,
+    "cerrado" | "filingId" | "sinArchivo" | "presentadoAt" | "pagadoAt" | "vencimiento"
+  > & { conRetenciones?: boolean },
+  today = todayAr(),
+): SegmentState {
+  if (s.pagadoAt) return "pagado";
+  // Sin retenciones no hay pago: presentada la declaracion sin movimiento, queda completo.
+  if (s.presentadoAt) return s.sinArchivo ? "sin_retenciones" : "presentado";
+  if (!s.cerrado) return "en_curso";
+  // Sin retenciones no hay nada que presentar ni pagar.
+  if (s.conRetenciones === false || (s.filingId && s.sinArchivo)) return "sin_retenciones";
+  if (s.vencimiento < today) return "vencido";
+  return s.filingId ? "generado" : "sin_generar";
+}

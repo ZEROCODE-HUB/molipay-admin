@@ -209,7 +209,7 @@ export function ConfirmCreditModal({ lote: batch, onClose, onAcreditado: onCredi
                   label="Tasa de interés MoliPay"
                   value={`- ${formatMoney(calc.tasa_monto)}`}
                   tone="subtract"
-                  hint={`${calc.tasa_pct}% sobre el importe bruto`}
+                  hint={`${calc.tasa_pct}% sobre el neto de Payway`}
                 />
                 {calc.iva_tasa_monto > 0 && (
                   <CalcRow
@@ -223,7 +223,7 @@ export function ConfirmCreditModal({ lote: batch, onClose, onAcreditado: onCredi
                   label="Comisión cierre de lote"
                   value={`- ${formatMoney(calc.cierre_monto)}`}
                   tone="subtract"
-                  hint={`${calc.cierre_pct}% sobre el importe bruto`}
+                  hint={`${calc.cierre_pct}% sobre el neto de Payway`}
                 />
                 {calc.impuestos
                   .filter((i) => Number(i.monto) > 0)

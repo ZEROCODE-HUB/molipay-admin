@@ -1,13 +1,13 @@
-import { AppError,userMessage } from "@/shared/lib/errors";
+import { AppError, userMessage } from "@/shared/lib/errors";
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import type { StatusRegistry } from "@/infrastructure/supabase/legacy/types";
 import {
-readRegistry,
-normalizeCuit,
-type ErrorRegistry,
-type RowRegistry,
-type SummaryLectura,
+  readRegistry,
+  normalizeCuit,
+  type ErrorRegistry,
+  type RowRegistry,
+  type SummaryLectura,
 } from "@/features/taxes/importers/iibb-registry";
 
 /**

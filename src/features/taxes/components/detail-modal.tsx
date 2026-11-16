@@ -5,7 +5,7 @@ import { Badge } from "@/shared/ui/badge";
 import { Link } from "@tanstack/react-router";
 import { BtnOutline } from "@/shared/ui/button";
 import { Field } from "@/shared/ui/labeled-field";
-import { HELP_AMBITO,HELP_SOURCE,statusTone } from "@/features/taxes/taxes.rules";
+import { HELP_AMBITO, HELP_SOURCE, statusTone } from "@/features/taxes/taxes.rules";
 import { RatesSection } from "./rates-section";
 import { RegistrySection } from "./registry-section";
 

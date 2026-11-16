@@ -307,12 +307,12 @@ export const TEST_STEPS: TestStep[] = [
         { label: "Bruto", value: money(calc.bruto) },
         { label: "Neto Payway", value: money(calc.neto_payway) },
         {
-          label: `Tasa MoliPay (${pct(calc.tasa_pct)} s/ bruto)`,
+          label: `Tasa MoliPay (${pct(calc.tasa_pct)} s/ neto Payway)`,
           value: `- ${money(calc.tasa_monto)}`,
         },
         { label: `IVA (${pct(calc.iva_pct)} s/ tasa)`, value: `- ${money(calc.iva_tasa_monto)}` },
         {
-          label: `Cierre (${pct(calc.cierre_pct)} s/ bruto)`,
+          label: `Cierre (${pct(calc.cierre_pct)} s/ neto Payway)`,
           value: `- ${money(calc.cierre_monto)}`,
         },
         { label: "Impuestos asignados e IIBB", value: `- ${money(calc.impuestos_monto)}` },

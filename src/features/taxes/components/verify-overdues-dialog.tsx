@@ -1,13 +1,13 @@
 import { Modal } from "@/shared/ui/modal";
 import { useQuery } from "@tanstack/react-query";
-import { type OverdueExemption,verifyOverdues } from "@/features/taxes/exemptions.supabase";
+import { type OverdueExemption, verifyOverdues } from "@/features/taxes/exemptions.supabase";
 import { useState } from "react";
 import { toast } from "sonner";
 import { userMessage } from "@/shared/lib/errors";
-import { DataTable,type Column } from "@/shared/ui/data-table";
-import { Loader2,X } from "lucide-react";
+import { DataTable, type Column } from "@/shared/ui/data-table";
+import { Loader2, X } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
 import { dateHour } from "@/features/taxes/debits-credits.rules";
 
 // ---------------------------------------------------------------------------

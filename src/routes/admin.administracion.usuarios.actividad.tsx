@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ActivityPage,type ActivityTab } from "@/features/activity/activity-page";
+import { ActivityPage, type ActivityTab } from "@/features/activity/activity-page";
 
 export const Route = createFileRoute("/admin/administracion/usuarios/actividad")({
   validateSearch: (s: Record<string, unknown>): { tab?: ActivityTab } =>

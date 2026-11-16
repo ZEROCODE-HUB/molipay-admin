@@ -1,29 +1,18 @@
 import { Modal } from "@/shared/ui/modal";
 import {
-listItemsFiling,
-markFiled,
-markPaid,
-type Filing,
-type ItemFiling,
+  listItemsFiling,
+  type Filing,
+  type ItemFiling,
 } from "@/features/taxes/iibb-reports.supabase";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
-import { toast } from "sonner";
 import { userMessage } from "@/shared/lib/errors";
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { Badge } from "@/shared/ui/badge";
-import { Loader2,X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 import { KpiCard } from "@/shared/ui/kpi-card";
-import { Input,Label } from "@/shared/ui/form-controls";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
-import {
-date,
-filedTxt,
-fmtCreacion,
-paidTxt,
-tierLabel,
-versionTxt,
-} from "@/features/taxes/tax-reports.rules";
+import { BtnOutline } from "@/shared/ui/button";
+import { FilingStatusControls } from "./filing-status-controls";
+import { date, fmtCreacion, tierLabel, versionTxt } from "@/features/taxes/tax-reports.rules";
 import { pct } from "@/features/taxes/components/iibb-normalization";
 import { money } from "@/features/taxes/components/iibb-normalization";
 
@@ -45,22 +34,6 @@ export function DetailReport({
     queryFn: () => listItemsFiling(r.id),
     enabled: r.registros > 0,
   });
-  const [referencia, setReferencia] = useState(r.referenciaPago ?? "");
-  const [saving, setSaving] = useState(false);
-
-  const run = async (fn: () => Promise<void>, ok: string) => {
-    setSaving(true);
-    try {
-      await fn();
-      toast.success(ok);
-      onChange();
-    } catch (e) {
-      toast.error(userMessage(e));
-    } finally {
-      setSaving(false);
-    }
-  };
-
   const columns: Column<ItemFiling>[] = [
     {
       key: "fecha",
@@ -106,8 +79,6 @@ export function DetailReport({
       ),
     },
   ];
-
-  const editable = canEdit && r.vigente;
 
   return (
     <Modal open onClose={onClose} size="custom" className="max-w-4xl">
@@ -163,76 +134,8 @@ export function DetailReport({
             />
           )}
 
-          <div className="grid gap-4 md:grid-cols-2 border-t pt-4">
-            <div className="space-y-2">
-              <Label>Presentado</Label>
-              <div className="flex items-center gap-2">
-                <Badge tone={r.presentadoAt ? "success" : "neutral"}>{filedTxt(r)}</Badge>
-                {r.presentadoAt && (
-                  <span className="text-xs text-muted-foreground">
-                    {fmtCreacion(r.presentadoAt)}
-                  </span>
-                )}
-              </div>
-              {editable && (
-                <BtnOutline
-                  disabled={saving || (!!r.presentadoAt && !!r.pagadoAt)}
-                  onClick={() =>
-                    run(
-                      () => markFiled(r.id, !r.presentadoAt),
-                      r.presentadoAt ? "Presentación desmarcada" : "Marcado como presentado",
-                    )
-                  }
-                >
-                  {r.presentadoAt ? "Desmarcar presentado" : "Marcar como presentado"}
-                </BtnOutline>
-              )}
-            </div>
-            <div className="space-y-2">
-              <Label>Pagado</Label>
-              {r.archivo === "Sin archivo" ? (
-                <p className="text-sm text-muted-foreground">N/A · tramo sin retenciones.</p>
-              ) : (
-                <>
-                  <div className="flex items-center gap-2">
-                    <Badge tone={r.pagadoAt ? "success" : "neutral"}>{paidTxt(r)}</Badge>
-                    {r.pagadoAt && (
-                      <span className="text-xs text-muted-foreground">
-                        {fmtCreacion(r.pagadoAt)}
-                        {r.referenciaPago ? ` · ref. ${r.referenciaPago}` : ""}
-                      </span>
-                    )}
-                  </div>
-                  {editable && !r.pagadoAt && (
-                    <div className="flex gap-2">
-                      <Input
-                        value={referencia}
-                        onChange={(e) => setReferencia(e.target.value)}
-                        placeholder="Referencia de la transferencia (opcional)"
-                        disabled={!r.presentadoAt || saving}
-                      />
-                      <BtnPrimary
-                        disabled={!r.presentadoAt || saving}
-                        title={!r.presentadoAt ? "Primero marcalo como presentado" : undefined}
-                        onClick={() =>
-                          run(() => markPaid(r.id, true, referencia), "Pago registrado")
-                        }
-                      >
-                        Registrar pago
-                      </BtnPrimary>
-                    </div>
-                  )}
-                  {editable && r.pagadoAt && (
-                    <BtnOutline
-                      disabled={saving}
-                      onClick={() => run(() => markPaid(r.id, false), "Pago desmarcado")}
-                    >
-                      Desmarcar pago
-                    </BtnOutline>
-                  )}
-                </>
-              )}
-            </div>
+          <div className="border-t pt-4">
+            <FilingStatusControls r={r} puedeEditar={canEdit} onCambio={onChange} />
           </div>
         </div>
         <div className="border-t px-6 py-3 flex justify-end">

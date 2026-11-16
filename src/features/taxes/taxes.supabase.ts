@@ -1,24 +1,24 @@
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
-import { toTax,toRate,toTaxAssignment } from "@/infrastructure/supabase/legacy/mappers";
+import { toTax, toRate, toTaxAssignment } from "@/infrastructure/supabase/legacy/mappers";
 import type {
-Tax,
-TaxInput,
-Rate,
-RateInput,
-TaxRow,
-TaxRateRow,
-SourceRate,
-AddressRate,
-KindCalculoRate,
-TaxAssignment,
-TaxAssignmentFilters,
-TaxAssignmentRow,
-OperationTax,
-RatePrevista,
-Page,
-Pagination,
-TaxAssignmentInput,
+  Tax,
+  TaxInput,
+  Rate,
+  RateInput,
+  TaxRow,
+  TaxRateRow,
+  SourceRate,
+  AddressRate,
+  KindCalculoRate,
+  TaxAssignment,
+  TaxAssignmentFilters,
+  TaxAssignmentRow,
+  OperationTax,
+  RatePrevista,
+  Page,
+  Pagination,
+  TaxAssignmentInput,
 } from "@/infrastructure/supabase/legacy/types";
 
 // ============================================================================

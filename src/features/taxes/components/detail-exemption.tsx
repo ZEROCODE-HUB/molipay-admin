@@ -2,8 +2,8 @@ import { Modal } from "@/shared/ui/modal";
 import { type Exemption } from "@/features/taxes/exemptions.supabase";
 import { X } from "lucide-react";
 import { BtnOutline } from "@/shared/ui/button";
-import { Field,SituacionBadge } from "./debits-credits-parts";
-import { dateHour,openCertificate } from "@/features/taxes/debits-credits.rules";
+import { Field, SituacionBadge } from "./debits-credits-parts";
+import { dateHour, openCertificate } from "@/features/taxes/debits-credits.rules";
 
 export function DetailExemption({ e, onClose }: { e: Exemption; onClose: () => void }) {
   return (

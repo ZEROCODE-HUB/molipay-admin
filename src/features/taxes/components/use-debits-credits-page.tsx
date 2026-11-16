@@ -1,27 +1,27 @@
-import { keepPreviousData,useQuery,useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCan } from "@/features/rbac/rbac.hooks";
 import { useTaxesForAssignment } from "@/features/taxes/taxes.hooks";
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import {
-QK_EXEMPTIONS,
-contarOverduesActivas,
-listExemptions,
-listExemptionsForExport,
-setStatusExemption,
-situacion,
-type AddressExemption,
-type Exemption,
-type ExemptionFilters,
-type SituacionExemption,
+  QK_EXEMPTIONS,
+  contarOverduesActivas,
+  listExemptions,
+  listExemptionsForExport,
+  setStatusExemption,
+  situacion,
+  type AddressExemption,
+  type Exemption,
+  type ExemptionFilters,
+  type SituacionExemption,
 } from "@/features/taxes/exemptions.supabase";
 import { toast } from "sonner";
 import { userMessage } from "@/shared/lib/errors";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
-import { Eye,Power,PowerOff } from "lucide-react";
+import { Eye, Power, PowerOff } from "lucide-react";
 import { type Column } from "@/shared/ui/data-table";
 import { Badge } from "@/shared/ui/badge";
-import { PAGE_SIZE,dateHour } from "@/features/taxes/debits-credits.rules";
+import { PAGE_SIZE, dateHour } from "@/features/taxes/debits-credits.rules";
 import { SituacionBadge } from "./debits-credits-parts";
 
 /** Estado y acciones de DebitsCreditsPage: el componente solo dibuja. */

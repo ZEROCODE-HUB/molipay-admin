@@ -1,8 +1,8 @@
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import {
-ADDRESSES_RATE,
-type AddressRate,
-type KindCalculoRate,
+  ADDRESSES_RATE,
+  type AddressRate,
+  type KindCalculoRate,
 } from "@/infrastructure/supabase/legacy/types";
 import { LABEL_ADDRESS } from "@/shared/lib/tax-format";
 import { type RateForm } from "@/features/taxes/taxes.types";

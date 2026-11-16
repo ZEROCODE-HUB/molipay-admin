@@ -1,31 +1,31 @@
 import { Pagination } from "@/shared/ui/pagination";
 import { LoadingBlock } from "@/shared/ui/loading-block";
 import { useQueryClient } from "@tanstack/react-query";
-import { useMemo,useState } from "react";
+import { useMemo, useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { useCan } from "@/features/rbac/rbac.hooks";
 import { useTaxes } from "@/features/taxes/taxes.hooks";
-import { type AmbitoTax,type Tax } from "@/infrastructure/supabase/legacy/types";
-import { isAppError,userMessage } from "@/shared/lib/errors";
-import { createTax,deleteTax,setTaxStatus,updateTax } from "@/features/taxes/taxes.supabase";
-import { pgErrorCode,technicalErrorText } from "@/infrastructure/supabase/errors";
-import { ActionsDropdown,type ActionItem } from "@/shared/ui/actions-dropdown";
-import { Edit3,Eye,Plus,Power,PowerOff,Trash2 } from "lucide-react";
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { type AmbitoTax, type Tax } from "@/infrastructure/supabase/legacy/types";
+import { isAppError, userMessage } from "@/shared/lib/errors";
+import { createTax, deleteTax, setTaxStatus, updateTax } from "@/features/taxes/taxes.supabase";
+import { pgErrorCode, technicalErrorText } from "@/infrastructure/supabase/errors";
+import { ActionsDropdown, type ActionItem } from "@/shared/ui/actions-dropdown";
+import { Edit3, Eye, Plus, Power, PowerOff, Trash2 } from "lucide-react";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { Badge } from "@/shared/ui/badge";
 import { SummaryRate } from "@/features/taxes/components/rate-summary";
 import { PermissionGuard } from "@/features/rbac/access-gate";
 import { PageHeader } from "@/shared/ui/page-header";
 import { BtnPrimary } from "@/shared/ui/button";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { StatusMessage } from "@/shared/ui/status-message";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import {
-HELP_AMBITO,
-PAGE_SIZE,
-aInput,
-selectCls,
-statusTone,
+  HELP_AMBITO,
+  PAGE_SIZE,
+  aInput,
+  selectCls,
+  statusTone,
 } from "@/features/taxes/taxes.rules";
 import { type TaxForm } from "@/features/taxes/taxes.types";
 import { DetailModal } from "./detail-modal";

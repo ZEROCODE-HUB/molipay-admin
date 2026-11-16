@@ -1,4 +1,4 @@
-import { situacion,type Exemption } from "@/features/taxes/exemptions.supabase";
+import { situacion, type Exemption } from "@/features/taxes/exemptions.supabase";
 import { Badge } from "@/shared/ui/badge";
 import { TONE_SITUACION } from "@/features/taxes/debits-credits.rules";
 

@@ -1,7 +1,7 @@
 import {
-type AmbitoTax,
-type RateInput,
-type SourceRate,
+  type AmbitoTax,
+  type RateInput,
+  type SourceRate,
 } from "@/infrastructure/supabase/legacy/types";
 import { type RateForm } from "./taxes.types";
 

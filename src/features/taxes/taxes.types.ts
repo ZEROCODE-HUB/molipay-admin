@@ -1,8 +1,8 @@
 import {
-type AddressRate,
-type AmbitoTax,
-type KindCalculoRate,
-type SourceRate,
+  type AddressRate,
+  type AmbitoTax,
+  type KindCalculoRate,
+  type SourceRate,
 } from "@/infrastructure/supabase/legacy/types";
 
 // --- Alícuotas: formulario ----------------------------------------------------

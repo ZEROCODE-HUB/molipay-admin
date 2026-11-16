@@ -3,25 +3,25 @@ import { useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { useCan } from "@/features/rbac/rbac.hooks";
 import { useTaxesAssignments } from "@/features/taxes/taxes.hooks";
-import { isAppError,userMessage } from "@/shared/lib/errors";
+import { isAppError, userMessage } from "@/shared/lib/errors";
 import {
-ADDRESS_DE_OPERATION,
-type TaxAssignment,
-type TaxAssignmentInput,
+  ADDRESS_DE_OPERATION,
+  type TaxAssignment,
+  type TaxAssignmentInput,
 } from "@/infrastructure/supabase/legacy/types";
 import {
-createTaxAssignment,
-deleteTaxAssignment,
-setTaxAssignmentStatus,
-updateTaxAssignment,
+  createTaxAssignment,
+  deleteTaxAssignment,
+  setTaxAssignmentStatus,
+  updateTaxAssignment,
 } from "@/features/taxes/taxes.supabase";
 import { pgErrorCode } from "@/infrastructure/supabase/errors";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
-import { Edit3,Power,PowerOff,Trash2 } from "lucide-react";
+import { Edit3, Power, PowerOff, Trash2 } from "lucide-react";
 import { type Column } from "@/shared/ui/data-table";
 import { Badge } from "@/shared/ui/badge";
 import { SummaryRate } from "@/features/taxes/components/rate-summary";
-import { LABEL_SOURCE,PAGE_SIZE,ratePropiaLabel } from "@/features/taxes/tax-users.rules";
+import { LABEL_SOURCE, PAGE_SIZE, ratePropiaLabel } from "@/features/taxes/tax-users.rules";
 
 /** Estado y acciones de TaxUsersPage: el componente solo dibuja. */
 export function useTaxUsersPage() {

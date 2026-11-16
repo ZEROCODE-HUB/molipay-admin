@@ -2,15 +2,15 @@ import { useTaxesForAssignment } from "@/features/taxes/taxes.hooks";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
-CERTIFICATE_KINDS,
-KINDS_EXEMPTION,
-createExemption,
-searchCustomerByCuit,
-type KindExemption,
+  CERTIFICATE_KINDS,
+  KINDS_EXEMPTION,
+  createExemption,
+  searchCustomerByCuit,
+  type KindExemption,
 } from "@/features/taxes/exemptions.supabase";
 import { toast } from "sonner";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { type AltaForm } from "@/features/taxes/debits-credits.types";
 import { localAIso } from "@/features/taxes/debits-credits.rules";
 import { selectCls } from "@/features/taxes/taxes.rules";

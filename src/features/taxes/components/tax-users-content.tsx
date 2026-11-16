@@ -2,7 +2,7 @@ import { Pagination } from "@/shared/ui/pagination";
 import { LoadingBlock } from "@/shared/ui/loading-block";
 import { ActionsDropdown } from "@/shared/ui/actions-dropdown";
 import { DataTable } from "@/shared/ui/data-table";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
 import { StatusMessage } from "@/shared/ui/status-message";
 import { PAGE_SIZE } from "@/features/taxes/tax-users.rules";
 import { TaxesByCollectTab } from "./taxes-by-collect-tab";

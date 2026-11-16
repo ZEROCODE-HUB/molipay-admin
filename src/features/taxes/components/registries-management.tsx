@@ -1,23 +1,40 @@
 import { useState } from "react";
-import { generateRegistryDemo } from "@/features/taxes/iibb-registry.supabase";
+import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { AlertTriangle, Download, Loader2, Upload } from "lucide-react";
+import {
+  QK_REGISTRIES,
+  generateRegistryDemo,
+  listRegistriesIibb,
+} from "@/features/taxes/iibb-registry.supabase";
 import { userMessage } from "@/shared/lib/errors";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
-import { Download,Loader2 } from "lucide-react";
-import { Badge } from "@/shared/ui/badge";
-import { NormalizationIibbDialog } from "@/features/taxes/components/iibb-normalization";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
+// Normalizacion retroactiva desactivada por ahora: se abria desde aca.
+// import { NormalizationIibbDialog } from "@/features/taxes/components/iibb-normalization";
 import { n } from "@/features/taxes/iibb-registry.rules";
-import { download as downloadBlob } from "@/features/taxes/tax-reports.rules";
-import { latin1 } from "@/features/taxes/tax-reports.rules";
+import { download as downloadBlob, latin1, monthEnCurso } from "@/features/taxes/tax-reports.rules";
 import { TarjetaAction } from "./iibb-registry-parts";
 import { RegistriesIibbTable } from "./iibb-registry";
-import { LoadRegistryDialog } from "./load-registry-dialog";
 
-export function RegistriesManagement({ puedeEditar: canEdit }: { puedeEditar: boolean }) {
-  const [load, setLoad] = useState(false);
-  const [normalize, setNormalize] = useState(false);
-  const [verAll, setVerAll] = useState(false);
+/**
+ * Gestion de padrones: cargar el padron SIRCUPA del mes y las cargas hechas.
+ */
+export function RegistriesManagement({
+  puedeEditar: canEdit,
+  onCargar,
+}: {
+  puedeEditar: boolean;
+  onCargar: () => void;
+}) {
   const [generatingDemo, setGeneratingDemo] = useState(false);
+  const period = monthEnCurso();
+  const registries = useQuery({ queryKey: QK_REGISTRIES, queryFn: listRegistriesIibb });
+  const missing =
+    registries.isSuccess &&
+    !registries.data.some(
+      (r) =>
+        r.estado === "Vigente" && r.periodo === period && (r.organismo ?? "SIRCUPA") === "SIRCUPA",
+    );
 
   // Padron de prueba con los clientes cargados: se descarga y se vuelve a subir.
   const downloadDemo = async () => {
@@ -53,17 +70,26 @@ export function RegistriesManagement({ puedeEditar: canEdit }: { puedeEditar: bo
       <div className="mb-4">
         <h3 className="font-display font-semibold text-base">Gestión de padrones</h3>
         <p className="text-sm text-muted-foreground">
-          Carga del padrón y normalización de lo ya cobrado
+          Un padrón por mes: de él salen la alícuota y el CRC de cada CUIT
         </p>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 mb-6">
+
+      {missing && (
+        <div className="mb-4 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-800">
+          <AlertTriangle size={16} className="shrink-0" />
+          Falta el padrón SIRCUPA de {period}: sin él las retenciones y el reporte no tienen
+          alícuota ni CRC.
+        </div>
+      )}
+
+      <div className="mb-6">
         <TarjetaAction
           titulo="Cargar padrón"
-          texto="Subí el padrón SIRCUPA (.txt, hasta 100 MB) y seguí el procesamiento en tiempo real."
+          texto="Subí el padrón SIRCUPA del mes (.txt, hasta 100 MB) y seguí el procesamiento en tiempo real."
         >
           <div className="flex flex-wrap items-center gap-2">
-            <BtnPrimary onClick={() => setLoad(true)} disabled={!canEdit}>
-              Cargar padrón
+            <BtnPrimary onClick={onCargar} disabled={!canEdit}>
+              <Upload size={14} /> Cargar padrón
             </BtnPrimary>
             <BtnOutline
               onClick={downloadDemo}
@@ -71,52 +97,23 @@ export function RegistriesManagement({ puedeEditar: canEdit }: { puedeEditar: bo
               title="Arma un padrón SIRCUPA con los CUIT de los clientes cargados, vigente este mes, para probar la carga"
             >
               {generatingDemo ? (
-                <>
-                  <Loader2 size={14} className="animate-spin" /> Generando…
-                </>
+                <Loader2 size={14} className="animate-spin" />
               ) : (
-                <>
-                  <Download size={14} /> TXT de prueba
-                </>
+                <Download size={14} />
               )}
+              Padrón de prueba
             </BtnOutline>
-            <Badge tone="neutral">Demo</Badge>
           </div>
         </TarjetaAction>
-        <TarjetaAction
-          titulo="Normalización retroactiva"
-          texto="Generá un preview de los cambios retroactivos y confirmalo para aplicar la normalización sobre los registros históricos."
-        >
-          <BtnOutline onClick={() => setNormalize(true)} disabled={!canEdit}>
-            Ver preview y aplicar
-          </BtnOutline>
-        </TarjetaAction>
       </div>
 
-      <div className="flex items-center justify-between mb-2">
-        <h4 className="font-semibold text-sm">
-          {verAll ? "Todos los padrones" : "Ejecuciones recientes"}
-        </h4>
-        <button
-          type="button"
-          className="text-xs font-semibold text-primary hover:underline"
-          onClick={() => setVerAll((v) => !v)}
-        >
-          {verAll ? "Ver solo recientes" : "Ver todos"}
-        </button>
-      </div>
-      {verAll ? (
-        <RegistriesIibbTable puedeEditar={canEdit} />
-      ) : (
+      <div className="border-t pt-4">
+        <h4 className="mb-3 text-sm font-semibold">Padrones cargados</h4>
         <RegistriesIibbTable
           puedeEditar={canEdit}
-          limite={5}
-          vacio="Todavía no cargaste padrones. Al cargar uno, su ejecución aparece acá."
+          vacio="Todavía no cargaste padrones. Al cargar uno, aparece acá."
         />
-      )}
-
-      {load && <LoadRegistryDialog onClose={() => setLoad(false)} />}
-      {normalize && <NormalizationIibbDialog onClose={() => setNormalize(false)} />}
+      </div>
     </>
   );
 }

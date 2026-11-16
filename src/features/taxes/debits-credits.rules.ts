@@ -1,4 +1,4 @@
-import { type SituacionExemption,urlCertificate } from "@/features/taxes/exemptions.supabase";
+import { type SituacionExemption, urlCertificate } from "@/features/taxes/exemptions.supabase";
 import { toast } from "sonner";
 import { userMessage } from "@/shared/lib/errors";
 

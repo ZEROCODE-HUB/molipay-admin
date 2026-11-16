@@ -211,6 +211,8 @@ export type Filing = {
   presentadoAt: string | null;
   pagadoAt: string | null;
   referenciaPago: string | null;
+  acuseNumero: string | null;
+  acusePath: string | null;
 };
 
 export type ItemFiling = {
@@ -228,7 +230,7 @@ export type ItemFiling = {
 
 const FILING_COLUMNS =
   "id, tax_id, period, segment, segment_from, segment_to, due_date, file_type, version, status, record_count, " +
-  "total_base, total_amount, generated_at, filed_at, paid_at, payment_reference, taxes(code)";
+  "total_base, total_amount, generated_at, filed_at, paid_at, payment_reference, receipt_number, receipt_path, taxes(code)";
 
 type FilingRow = {
   id: string;
@@ -248,6 +250,8 @@ type FilingRow = {
   filed_at: string | null;
   paid_at: string | null;
   payment_reference: string | null;
+  receipt_number: string | null;
+  receipt_path: string | null;
   taxes: { code: string } | { code: string }[] | null;
 };
 
@@ -272,6 +276,8 @@ const toFiling = (r: FilingRow): Filing => {
     presentadoAt: r.filed_at,
     pagadoAt: r.paid_at,
     referenciaPago: r.payment_reference,
+    acuseNumero: r.receipt_number,
+    acusePath: r.receipt_path,
   };
 };
 
@@ -352,8 +358,14 @@ export async function listItemsFiling(filingId: string, maximo = 50000): Promise
 export const generateFiling = (period: string, tier: 1 | 2 | 3) =>
   rpc<string>("tax_filing_generate", { p_period: period, p_segment: tier });
 
-export const markFiled = (id: string, filed: boolean) =>
-  rpc<void>("tax_filing_set_filed", { p_filing_id: id, p_filed: filed });
+/** Presentado, con el acuse (numero y archivo ya subido) si se tiene. */
+export const markFiled = (id: string, filed: boolean, acuse?: { numero?: string; path?: string }) =>
+  rpc<void>("tax_filing_set_filed", {
+    p_filing_id: id,
+    p_filed: filed,
+    p_receipt_number: acuse?.numero ?? null,
+    p_receipt_path: acuse?.path ?? null,
+  });
 
 export const markPaid = (id: string, paid: boolean, referencia?: string) =>
   rpc<void>("tax_filing_set_paid", {
@@ -361,3 +373,198 @@ export const markPaid = (id: string, paid: boolean, referencia?: string) =>
     p_paid: paid,
     p_reference: referencia?.trim() || null,
   });
+
+// ============================================================================
+// Acuse, tramos, vista previa y registro de descargas (20261106250000)
+// ============================================================================
+
+const RECEIPTS_BUCKET = "tax-filing-receipts";
+
+/** Sube el archivo del acuse y devuelve su ruta en el bucket. */
+export async function uploadReceipt(filing: Filing, file: File): Promise<string> {
+  const ext = file.name.includes(".") ? file.name.split(".").pop() : "pdf";
+  const path = `${filing.periodo}/tramo-${filing.tramo}-v${filing.version}-${Date.now()}.${ext}`;
+  const { error } = await requireSupabase()
+    .storage.from(RECEIPTS_BUCKET)
+    .upload(path, file, { contentType: file.type || undefined });
+  if (error) throw toAppError(error);
+  return path;
+}
+
+export async function receiptUrl(path: string): Promise<string> {
+  const { data, error } = await requireSupabase()
+    .storage.from(RECEIPTS_BUCKET)
+    .createSignedUrl(path, 300);
+  if (error) throw toAppError(error);
+  return data.signedUrl;
+}
+
+export type Segment = {
+  periodo: string;
+  tramo: 1 | 2 | 3;
+  desde: string;
+  hasta: string;
+  vencimiento: string;
+  cerrado: boolean;
+  filingId: string | null;
+  version: number | null;
+  sinArchivo: boolean;
+  registros: number;
+  totalBase: number;
+  totalRetenido: number;
+  generadoAt: string | null;
+  presentadoAt: string | null;
+  pagadoAt: string | null;
+  acuseNumero: string | null;
+  versiones: number;
+  /** Hubo retenciones en el tramo (sin ellas no hay nada que presentar). */
+  conRetenciones: boolean;
+};
+
+export const QK_SEGMENTS = ["tax_filing_segments"] as const;
+
+export async function listSegments(months = 6): Promise<Segment[]> {
+  const rows = await rpc<
+    {
+      period: string;
+      segment: 1 | 2 | 3;
+      date_from: string;
+      date_to: string;
+      due_date: string;
+      closed: boolean;
+      filing_id: string | null;
+      version: number | null;
+      file_type: string | null;
+      record_count: number | null;
+      total_base: number | string | null;
+      total_amount: number | string | null;
+      generated_at: string | null;
+      filed_at: string | null;
+      paid_at: string | null;
+      receipt_number: string | null;
+      versions: number;
+      has_withholdings: boolean;
+    }[]
+  >("tax_filing_segments", { p_months: months });
+  return rows.map((r) => ({
+    periodo: r.period,
+    tramo: r.segment,
+    desde: r.date_from,
+    hasta: r.date_to,
+    vencimiento: r.due_date,
+    cerrado: r.closed,
+    filingId: r.filing_id,
+    version: r.version,
+    sinArchivo: r.file_type === "none",
+    registros: r.record_count ?? 0,
+    totalBase: num(r.total_base),
+    totalRetenido: num(r.total_amount),
+    generadoAt: r.generated_at,
+    presentadoAt: r.filed_at,
+    pagadoAt: r.paid_at,
+    acuseNumero: r.receipt_number,
+    versiones: r.versions,
+    conRetenciones: r.has_withholdings,
+  }));
+}
+
+export type SegmentPreview = {
+  desde: string;
+  hasta: string;
+  vencimiento: string;
+  cerrado: boolean;
+  totalBase: number;
+  totalRetenido: number;
+  contribuyentes: number;
+  movimientos: number;
+  filas: number;
+  sinCuit: number;
+  sinCvu: number;
+  sinCrc: number;
+  padronCargado: boolean;
+};
+
+export async function previewSegment(period: string, tier: number): Promise<SegmentPreview> {
+  const r = await rpc<{
+    date_from: string;
+    date_to: string;
+    due_date: string;
+    closed: boolean;
+    total_base: number | string;
+    total_amount: number | string;
+    taxpayers: number;
+    movements: number;
+    rows: number;
+    missing_cuit: number;
+    missing_cvu: number;
+    missing_crc: number;
+    registry_loaded: boolean;
+  }>("tax_filing_preview", { p_period: period, p_segment: tier });
+  return {
+    desde: r.date_from,
+    hasta: r.date_to,
+    vencimiento: r.due_date,
+    cerrado: r.closed,
+    totalBase: num(r.total_base),
+    totalRetenido: num(r.total_amount),
+    contribuyentes: r.taxpayers,
+    movimientos: num(r.movements),
+    filas: r.rows,
+    sinCuit: r.missing_cuit,
+    sinCvu: r.missing_cvu,
+    sinCrc: r.missing_crc,
+    padronCargado: r.registry_loaded,
+  };
+}
+
+export type ExportKind = "zip" | "txt" | "csv";
+
+export const logExport = (filingId: string, kind: ExportKind) =>
+  rpc<void>("tax_filing_log_export", { p_filing_id: filingId, p_kind: kind });
+
+export type FilingExport = {
+  id: string;
+  filingId: string;
+  archivo: ExportKind;
+  fecha: string;
+  usuario: string | null;
+  periodo: string;
+  tramo: 1 | 2 | 3;
+  version: number;
+  vigente: boolean;
+  registros: number;
+  totalRetenido: number;
+};
+
+export const QK_EXPORTS = ["tax_filing_exports"] as const;
+
+export async function listExports(limit = 200): Promise<FilingExport[]> {
+  const rows = await rpc<
+    {
+      id: string;
+      filing_id: string;
+      kind: ExportKind;
+      exported_at: string;
+      exported_by: string | null;
+      period: string;
+      segment: 1 | 2 | 3;
+      version: number;
+      status: string;
+      record_count: number;
+      total_amount: number | string;
+    }[]
+  >("tax_filing_exports_list", { p_limit: limit });
+  return rows.map((r) => ({
+    id: r.id,
+    filingId: r.filing_id,
+    archivo: r.kind,
+    fecha: r.exported_at,
+    usuario: r.exported_by,
+    periodo: r.period,
+    tramo: r.segment,
+    version: r.version,
+    vigente: r.status === "current",
+    registros: r.record_count,
+    totalRetenido: num(r.total_amount),
+  }));
+}

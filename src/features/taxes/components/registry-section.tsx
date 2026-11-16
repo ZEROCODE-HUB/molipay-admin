@@ -1,17 +1,17 @@
 import { type Tax } from "@/infrastructure/supabase/legacy/types";
-import { useMemo,useState } from "react";
+import { useMemo, useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { useQuery } from "@tanstack/react-query";
 import {
-QK_REGISTRIES,
-listRegistriesIibb,
-searchEnRegistry,
+  QK_REGISTRIES,
+  listRegistriesIibb,
+  searchEnRegistry,
 } from "@/features/taxes/iibb-registry.supabase";
 import { Link } from "@tanstack/react-router";
-import { ExternalLink,Search } from "lucide-react";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { ExternalLink, Search } from "lucide-react";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { Field } from "@/shared/ui/labeled-field";
-import { dateCorta,num,selectCls } from "@/features/taxes/taxes.rules";
+import { dateCorta, num, selectCls } from "@/features/taxes/taxes.rules";
 import { RatesSection } from "./rates-section";
 
 // --- Padrón: sección del detalle (impuestos con fuente Padrón) ----------------

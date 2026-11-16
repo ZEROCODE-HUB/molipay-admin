@@ -1,29 +1,32 @@
 import { useConfirm } from "@/shared/ui/confirm-provider";
-import { useQuery,useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-QK_REGISTRIES,
-confirmRegistry,
-descartarRegistry,
-exportRegistryTxt,
-listErrorsRegistry,
-listRegistriesIibb,
-type RegistryIibb,
+  QK_REGISTRIES,
+  confirmRegistry,
+  descartarRegistry,
+  exportRegistryTxt,
+  listErrorsRegistry,
+  listRegistriesIibb,
+  type RegistryIibb,
 } from "@/features/taxes/iibb-registry.supabase";
 import { useTaxesForAssignment } from "@/features/taxes/taxes.hooks";
-import { useMemo,useState } from "react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { userMessage } from "@/shared/lib/errors";
 import { Badge } from "@/shared/ui/badge";
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { createZip } from "@/shared/lib/zip-store";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
-import { CheckCircle2,Download } from "lucide-react";
-import { downloadErrors,n } from "@/features/taxes/iibb-registry.rules";
-import { download as downloadBlob } from "@/features/taxes/tax-reports.rules";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
+import { CheckCircle2, Download, Search, X } from "lucide-react";
+import { Input } from "@/shared/ui/form-controls";
+import { downloadErrors, n } from "@/features/taxes/iibb-registry.rules";
+import {
+  download as downloadBlob,
+  periodLabel,
+  selectCls,
+} from "@/features/taxes/tax-reports.rules";
 import { fmtCreacion as dateHour } from "@/features/taxes/tax-reports.rules";
 import { RegistryDetail } from "./registry-detail";
-import { TaxModal } from "./tax-modal";
-import { SummaryRegistry } from "./summary-registry";
 
 // ---------------------------------------------------------------------------
 // Lista de padrones
@@ -39,8 +42,6 @@ export function RegistriesIibbTable({
   limite?: number;
   vacio?: string;
 }) {
-  const askConfirm = useConfirm();
-  const qc = useQueryClient();
   const q = useQuery({
     queryKey: QK_REGISTRIES,
     queryFn: listRegistriesIibb,
@@ -50,39 +51,27 @@ export function RegistriesIibbTable({
   });
   const { rows: taxes } = useTaxesForAssignment();
   const [detail, setDetail] = useState<RegistryIibb | null>(null);
-  const [revisar, setRevisar] = useState<RegistryIibb | null>(null);
-
-  const remove = async (p: RegistryIibb) => {
-    const ok = await askConfirm({
-      title: "Eliminar padrón",
-      message: `¿Eliminar "${p.nombre}"? Se borran sus ${n(p.filasValidas)} filas.`,
-      confirmLabel: "Eliminar",
-      variant: "danger",
-    });
-    if (!ok) return;
-    try {
-      await descartarRegistry(p.id);
-      toast.success("Padrón eliminado.");
-      void qc.invalidateQueries({ queryKey: QK_REGISTRIES });
-    } catch (e) {
-      toast.error(userMessage(e));
-    }
-  };
-
-  const confirm = async (p: RegistryIibb) => {
-    try {
-      const r = await confirmRegistry(p.id);
-      toast.success(
-        r.reemplazado
-          ? `Padrón ${p.periodo} vigente. El anterior quedó como Reemplazado.`
-          : `Padrón ${p.periodo} vigente.`,
+  const [search, setSearch] = useState("");
+  const [period, setPeriod] = useState("");
+  const [status, setStatus] = useState("");
+  const all = useMemo(() => q.data ?? [], [q.data]);
+  const periods = useMemo(
+    () => [...new Set(all.map((p) => p.periodo).filter((x): x is string => !!x))].sort().reverse(),
+    [all],
+  );
+  const statuses = useMemo(() => [...new Set(all.map((p) => p.estado))], [all]);
+  const filtered = useMemo(() => {
+    const text = search.trim().toLowerCase();
+    return all
+      .filter((p) => !period || p.periodo === period)
+      .filter((p) => !status || p.estado === status)
+      .filter(
+        (p) =>
+          !text ||
+          [p.nombre, p.archivo, p.organismo ?? ""].some((v) => v.toLowerCase().includes(text)),
       );
-      setRevisar(null);
-      void qc.invalidateQueries({ queryKey: QK_REGISTRIES });
-    } catch (e) {
-      toast.error(userMessage(e));
-    }
-  };
+  }, [all, search, period, status]);
+  const hasFilters = !!(search || period || status);
 
   // Version por organismo y periodo (v1, v2...), igual que los reportes.
   const versiones = useMemo(() => {
@@ -226,76 +215,157 @@ export function RegistriesIibbTable({
     </div>
   );
 
-  const actionsDetail = (p: RegistryIibb) => (
-    <>
-      {p.filasError > 0 && (
-        <BtnOutline onClick={() => void downloadErrors(p)}>
-          <Download size={14} /> Errores
-        </BtnOutline>
-      )}
-      {canEdit && !["Vigente", "Reemplazado"].includes(p.estado) && (
-        <BtnOutline
-          className="text-red-600"
-          onClick={() => {
-            setDetail(null);
-            void remove(p);
-          }}
-        >
-          Eliminar
-        </BtnOutline>
-      )}
-      {p.estado === "Borrador" && canEdit && (
-        <BtnPrimary
-          onClick={() => {
-            setDetail(null);
-            void confirm(p);
-          }}
-        >
-          <CheckCircle2 size={14} /> Confirmar carga
-        </BtnPrimary>
-      )}
-    </>
-  );
-
   return (
     <>
       {q.isError && <p className="mb-3 text-sm text-red-600">{userMessage(q.error)}</p>}
+      {!limit && (
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <div className="relative w-full sm:w-64">
+            <Search
+              size={14}
+              className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Buscar por nombre o archivo…"
+              className="pl-8"
+              aria-label="Buscar padrón"
+            />
+          </div>
+          <select
+            className={selectCls}
+            value={period}
+            onChange={(e) => setPeriod(e.target.value)}
+            aria-label="Período"
+          >
+            <option value="">Todos los períodos</option>
+            {periods.map((x) => (
+              <option key={x} value={x}>
+                {periodLabel(x)}
+              </option>
+            ))}
+          </select>
+          <select
+            className={selectCls}
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            aria-label="Estado"
+          >
+            <option value="">Todos los estados</option>
+            {statuses.map((x) => (
+              <option key={x} value={x}>
+                {x}
+              </option>
+            ))}
+          </select>
+          {hasFilters && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setPeriod("");
+                setStatus("");
+              }}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+            >
+              <X size={12} /> Limpiar
+            </button>
+          )}
+        </div>
+      )}
       <DataTable
         columns={columns}
-        data={limit ? (q.data ?? []).slice(0, limit) : (q.data ?? [])}
+        data={limit ? all.slice(0, limit) : filtered}
         loading={q.isLoading}
         keyExtractor={(p) => p.id}
         pageSize={limit ?? 10}
         showDownloadButton={false}
-        showGlobalFilter={!limit}
+        showGlobalFilter={false}
         dateFilterColumns={[]}
-        emptyMessage={empty}
+        emptyMessage={hasFilters ? "No hay padrones con esos filtros." : empty}
         actions={actions}
       />
       {detail && (
-        <RegistryDetail
-          p={detail}
-          onClose={() => setDetail(null)}
-          acciones={actionsDetail(detail)}
-        />
-      )}
-      {revisar && (
-        <TaxModal
-          title="Vista previa del padrón"
-          subtitle={`${revisar.nombre} · ${revisar.organismo} · ${revisar.archivo}`}
-          onClose={() => setRevisar(null)}
-          footer={
-            <>
-              <BtnOutline onClick={() => setRevisar(null)}>Cerrar</BtnOutline>
-              <BtnPrimary onClick={() => void confirm(revisar)}>
-                <CheckCircle2 size={14} /> Confirmar carga
-              </BtnPrimary>
-            </>
-          }
-        >
-          <SummaryRegistry p={revisar} />
-        </TaxModal>
+        <RegistryDetailDialog p={detail} puedeEditar={canEdit} onClose={() => setDetail(null)} />
       )}
     </>
+  );
+}
+
+/**
+ * Detalle de un padron con sus acciones: confirmar un borrador, eliminar uno
+ * que no quedo vigente y bajar los errores de lectura.
+ */
+export function RegistryDetailDialog({
+  p,
+  puedeEditar: canEdit,
+  onClose,
+}: {
+  p: RegistryIibb;
+  puedeEditar: boolean;
+  onClose: () => void;
+}) {
+  const askConfirm = useConfirm();
+  const qc = useQueryClient();
+  const refresh = () => void qc.invalidateQueries({ queryKey: QK_REGISTRIES });
+
+  const remove = async () => {
+    const ok = await askConfirm({
+      title: "Eliminar padrón",
+      message: `¿Eliminar "${p.nombre}"? Se borran sus ${n(p.filasValidas)} filas.`,
+      confirmLabel: "Eliminar",
+      variant: "danger",
+    });
+    if (!ok) return;
+    try {
+      await descartarRegistry(p.id);
+      toast.success("Padrón eliminado.");
+      refresh();
+      onClose();
+    } catch (e) {
+      toast.error(userMessage(e));
+    }
+  };
+
+  const confirm = async () => {
+    try {
+      const r = await confirmRegistry(p.id);
+      toast.success(
+        r.reemplazado
+          ? `Padrón ${p.periodo} vigente. El anterior quedó como Reemplazado.`
+          : `Padrón ${p.periodo} vigente.`,
+      );
+      refresh();
+      onClose();
+    } catch (e) {
+      toast.error(userMessage(e));
+    }
+  };
+
+  return (
+    <RegistryDetail
+      p={p}
+      onClose={onClose}
+      acciones={
+        <>
+          {p.filasError > 0 && (
+            <BtnOutline onClick={() => void downloadErrors(p)}>
+              <Download size={14} /> Errores
+            </BtnOutline>
+          )}
+          {canEdit && !["Vigente", "Reemplazado"].includes(p.estado) && (
+            <BtnOutline className="text-red-600" onClick={() => void remove()}>
+              Eliminar
+            </BtnOutline>
+          )}
+          {p.estado === "Borrador" && canEdit && (
+            <BtnPrimary onClick={() => void confirm()}>
+              <CheckCircle2 size={14} /> Confirmar carga
+            </BtnPrimary>
+          )}
+        </>
+      }
+    />
   );
 }

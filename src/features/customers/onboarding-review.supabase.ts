@@ -58,6 +58,29 @@ export type ReviewCompany = {
   company_type: string | null;
   identification_type: string | null;
   registration_date: string | null;
+  constitution_date: string | null;
+  activity_code: string | null;
+  activity_description: string | null;
+  phone: string | null;
+  email: string | null;
+  legal_street: string | null;
+  legal_number: string | null;
+  legal_floor: string | null;
+  legal_unit: string | null;
+  legal_locality: string | null;
+  legal_neighborhood: string | null;
+  legal_province: string | null;
+  legal_postal_code: string | null;
+  registry_body: string | null;
+  registry_province: string | null;
+  registry_number: string | null;
+  registry_book: string | null;
+  registry_volume: string | null;
+  registry_folio: string | null;
+  vat_condition: string | null;
+  income_tax_condition: string | null;
+  iibb_regime: string | null;
+  iibb_number: string | null;
 };
 export type ReviewRequirement = {
   subject_kind: string;
@@ -86,6 +109,10 @@ export type MatchCandidate = {
 
 const context = (operation: string) => ({ feature: "customers", operation });
 
+/** Datos Generales del F.0186 (20261106190000_onboarding_pj_datos_generales). */
+const COMPANY_COLUMNS =
+  "legal_name, trade_name, company_type, identification_type, registration_date, constitution_date, activity_code, activity_description, phone, email, legal_street, legal_number, legal_floor, legal_unit, legal_locality, legal_neighborhood, legal_province, legal_postal_code, registry_body, registry_province, registry_number, registry_book, registry_volume, registry_folio, vat_condition, income_tax_condition, iibb_regime, iibb_number";
+
 export async function getOnboardingReview(customerId: string): Promise<OnboardingReview> {
   const sb = requireSupabase();
   const relation =
@@ -103,7 +130,7 @@ export async function getOnboardingReview(customerId: string): Promise<Onboardin
         .maybeSingle(),
       sb
         .from("company_profiles")
-        .select("legal_name, trade_name, company_type, identification_type, registration_date")
+        .select(COMPANY_COLUMNS)
         .eq("customer_id", customerId)
         .maybeSingle(),
       sb

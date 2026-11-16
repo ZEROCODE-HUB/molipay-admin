@@ -1,14 +1,24 @@
-import { keepPreviousData,useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
-listTaxes,
-listRates,
-listTaxesAssignments,
-listTaxesForAssignment,
-type TaxFilters,
-type RateFilters,
-type ImpuestoAsignacionFilters,
+  listTaxes,
+  listRates,
+  listTaxesAssignments,
+  listTaxesForAssignment,
+  type TaxFilters,
+  type RateFilters,
+  type ImpuestoAsignacionFilters,
 } from "@/features/taxes/taxes.supabase";
-import type { Rate,Tax,TaxAssignment,Page } from "@/infrastructure/supabase/legacy/types";
+import type { Rate, Tax, TaxAssignment, Page } from "@/infrastructure/supabase/legacy/types";
+import { listReceivableTaxes } from "@/features/taxes/receivable-taxes.supabase";
+
+/** Impuestos de lotes y transferencias desde `desde` (YYYY-MM-DD). */
+export function useReceivableTaxes(desde: string) {
+  return useQuery({
+    queryKey: ["impuestos_por_cobrar", desde],
+    queryFn: () => listReceivableTaxes(desde),
+    staleTime: 30_000,
+  });
+}
 
 export function useTaxes(filters: TaxFilters) {
   const query = useQuery<Page<Tax>>({

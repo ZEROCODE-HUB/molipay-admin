@@ -1,22 +1,22 @@
 import {
-ADDRESS_DE_OPERATION,
-OPERATIONS_TAX,
-type KindCalculoRate,
-type OperationTax,
-type SourceRate,
-type TaxAssignment,
-type TaxAssignmentInput,
+  ADDRESS_DE_OPERATION,
+  OPERATIONS_TAX,
+  type KindCalculoRate,
+  type OperationTax,
+  type SourceRate,
+  type TaxAssignment,
+  type TaxAssignmentInput,
 } from "@/infrastructure/supabase/legacy/types";
 import { useTaxesForAssignment } from "@/features/taxes/taxes.hooks";
 import { useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { useCustomersForSelect } from "@/features/merchants/merchants.hooks";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { Search } from "lucide-react";
 import { formatValue } from "@/shared/lib/tax-format";
 import { type AssignmentForm } from "@/features/taxes/tax-users.types";
-import { LABEL_SOURCE,LEGAJO_RE,aInput } from "@/features/taxes/tax-users.rules";
+import { LABEL_SOURCE, LEGAJO_RE, aInput } from "@/features/taxes/tax-users.rules";
 import { selectCls } from "@/features/taxes/taxes.rules";
 import { PrevisionRate } from "./prevision-rate";
 

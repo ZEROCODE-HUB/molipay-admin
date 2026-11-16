@@ -20,9 +20,10 @@ export function verifyProjection(p: BatchProjection): CalcMismatch[] {
   const arancel = round2((p.bruto * p.paywayPct) / 100);
   const taxes = round2((p.bruto * p.impuestosPct) / 100);
   const neto = round2(p.bruto - arancel - taxes);
-  const tasa = round2((p.bruto * p.tasaPct) / 100);
+  // Tasa y cierre sobre el neto de Payway.
+  const tasa = round2((Math.max(neto, 0) * p.tasaPct) / 100);
   const iva = round2((tasa * p.ivaPct) / 100);
-  const cierre = round2((p.bruto * p.cierrePct) / 100);
+  const cierre = round2((Math.max(neto, 0) * p.cierrePct) / 100);
   const iibb = p.iibb?.monto ?? 0;
   const dyc = p.dyc?.monto ?? 0;
   return compare([
@@ -41,9 +42,9 @@ export function verifyProjection(p: BatchProjection): CalcMismatch[] {
 }
 
 export function verifySettlement(c: CalculoBatch): CalcMismatch[] {
-  const tasa = round2((c.bruto * c.tasa_pct) / 100);
+  const tasa = round2((c.neto_payway * c.tasa_pct) / 100);
   const iva = round2((tasa * c.iva_pct) / 100);
-  const cierre = round2((c.bruto * c.cierre_pct) / 100);
+  const cierre = round2((c.neto_payway * c.cierre_pct) / 100);
   return compare([
     ["Tasa MoliPay", tasa, c.tasa_monto],
     ["IVA sobre tasa", iva, c.iva_tasa_monto],

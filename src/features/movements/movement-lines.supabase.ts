@@ -52,10 +52,14 @@ export type LineMovement = {
 
 /** "Impuesto · Débitos y Créditos 0,6%" para las lineas de impuesto; si no, la etiqueta del tipo. */
 export function labelLine(
-  l: Pick<LineMovement, "tipoLinea" | "detalle">,
+  l: Pick<LineMovement, "tipoLinea" | "detalle"> & { tipoOperacion?: string },
   labelKind: string,
 ): string {
-  return l.tipoLinea === "impuesto" && l.detalle ? l.detalle : labelKind;
+  // En una acreditacion de lote la comision trae su etiqueta ("Comisión cierre de lote (0,45%)").
+  const conEtiqueta =
+    l.tipoLinea === "impuesto" ||
+    (l.tipoLinea === "comision" && l.tipoOperacion === "acreditacion_lote");
+  return conEtiqueta && l.detalle ? l.detalle : labelKind;
 }
 
 type LineRow = {

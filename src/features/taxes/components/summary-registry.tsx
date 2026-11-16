@@ -1,7 +1,7 @@
 import { type RegistryIibb } from "@/features/taxes/iibb-registry.supabase";
 import { KpiCard } from "@/shared/ui/kpi-card";
 import { AlertTriangle } from "lucide-react";
-import { date,n,pct } from "@/features/taxes/iibb-registry.rules";
+import { date, n, pct } from "@/features/taxes/iibb-registry.rules";
 import { RegistryEntriesTable } from "./registry-entries-table";
 
 // ---------------------------------------------------------------------------

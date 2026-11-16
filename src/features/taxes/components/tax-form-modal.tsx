@@ -1,22 +1,22 @@
 import {
-AMBITOS_TAX,
-SOURCES_RATE,
-type AmbitoTax,
-type SourceRate,
-type Tax,
+  AMBITOS_TAX,
+  SOURCES_RATE,
+  type AmbitoTax,
+  type SourceRate,
+  type Tax,
 } from "@/infrastructure/supabase/legacy/types";
 import { useState } from "react";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { BtnOutline } from "@/shared/ui/button";
-import { Plus,Trash2 } from "lucide-react";
-import { type RateForm,type TaxForm } from "@/features/taxes/taxes.types";
+import { Plus, Trash2 } from "lucide-react";
+import { type RateForm, type TaxForm } from "@/features/taxes/taxes.types";
 import {
-HELP_AMBITO,
-HELP_SOURCE,
-errorRate,
-rateVacia,
-selectCls,
+  HELP_AMBITO,
+  HELP_SOURCE,
+  errorRate,
+  rateVacia,
+  selectCls,
 } from "@/features/taxes/taxes.rules";
 import { FieldsRate } from "./fields-rate";
 

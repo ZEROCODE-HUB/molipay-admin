@@ -1,4 +1,4 @@
-import { type AddressExemption,type KindExemption } from "@/features/taxes/exemptions.supabase";
+import { type AddressExemption, type KindExemption } from "@/features/taxes/exemptions.supabase";
 
 // ---------------------------------------------------------------------------
 // Alta

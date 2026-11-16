@@ -2,7 +2,7 @@ import { type Rate } from "@/infrastructure/supabase/legacy/types";
 import { useState } from "react";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { type RateForm } from "@/features/taxes/taxes.types";
-import { errorRate,rateVacia } from "@/features/taxes/taxes.rules";
+import { errorRate, rateVacia } from "@/features/taxes/taxes.rules";
 import { FieldsRate } from "./fields-rate";
 
 export function RateFormModal({
