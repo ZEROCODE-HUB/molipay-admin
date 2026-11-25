@@ -1,7 +1,7 @@
-import { useInfiniteQuery,useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth/auth.hooks";
 import { activityQueries } from "./activity.queries";
-import type { RbacAuditFilters,SecurityEventFilters } from "./activity.types";
+import type { RbacAuditFilters, SecurityEventFilters } from "./activity.types";
 
 /** Usuario de la sesion para las keys privadas; las consultas esperan a tenerlo. */
 function useSessionUserId(): string {

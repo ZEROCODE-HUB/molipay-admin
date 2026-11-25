@@ -1,9 +1,9 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {
-createSubaccount,
-type SubaccountInput,
-type SubaccountKind,
+  createSubaccount,
+  type SubaccountInput,
+  type SubaccountKind,
 } from "@/features/customers/subaccounts.supabase";
 import { userMessage } from "@/shared/lib/errors";
 import { ModalDialog } from "@/shared/ui/modal-dialog";

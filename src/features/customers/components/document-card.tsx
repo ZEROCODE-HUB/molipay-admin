@@ -1,6 +1,6 @@
-import { DOCUMENT_LABELS,type Document } from "@/features/customers/documents.supabase";
+import { DOCUMENT_LABELS, type Document } from "@/features/customers/documents.supabase";
 import { useState } from "react";
-import { Download,Eye,ImageOff } from "lucide-react";
+import { Download, Eye, ImageOff } from "lucide-react";
 import { esUrlImagen } from "@/features/customers/customer-detail.rules";
 
 export function DocumentCard({
@@ -40,7 +40,7 @@ export function DocumentCard({
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card p-0">
+    <div className="overflow-hidden rounded-lg border border-border bg-card p-0">
       <div className="h-32 w-full bg-muted">
         {!resolved ? (
           <div className="flex h-full w-full items-center justify-center text-xs text-muted-foreground">
@@ -78,7 +78,7 @@ export function DocumentCard({
         )}
       </div>
       <div className="flex items-center justify-between gap-2 px-4 py-2">
-        <p className="text-sm font-semibold">
+        <p className="text-sm font-medium">
           {DOCUMENT_LABELS[doc.tipo] ?? doc.label ?? "Documento"}
         </p>
         <div className="flex items-center gap-1">
@@ -87,7 +87,7 @@ export function DocumentCard({
             target="_blank"
             rel="noreferrer"
             title="Ver documento"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-input text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-40"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-input text-muted-foreground transition hover:bg-muted hover:text-foreground disabled:opacity-40"
             aria-disabled={!resolved}
             onClick={(e) => {
               if (!resolved) e.preventDefault();
@@ -100,7 +100,7 @@ export function DocumentCard({
             title="Descargar documento"
             onClick={download}
             disabled={!resolved}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-input text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-40"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-input text-muted-foreground transition hover:bg-muted hover:text-foreground disabled:opacity-40"
           >
             <Download size={14} />
           </button>

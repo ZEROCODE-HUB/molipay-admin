@@ -17,12 +17,55 @@ import {
  *   que este presentada.
  */
 
-export const TIERS: { n: 1 | 2 | 3; label: string }[] = [
-  { n: 1, label: "Tramo 1 (1-10)" },
-  { n: 2, label: "Tramo 2 (11-20)" },
-  { n: 3, label: "Tramo 3 (21-fin)" },
-];
-export const tierLabel = (n: number) => TIERS.find((t) => t.n === n)?.label ?? `Tramo ${n}`;
+/** Configuracion de tramos vigente desde un periodo (la define la base: iibb_segment_configs). */
+export type SegmentConfig = {
+  id: string;
+  validFrom: string;
+  /** Dia de fin de cada tramo salvo el ultimo (que llega a fin de mes). [10, 20] = decenal. */
+  ends: number[];
+  dueBusinessDays: number;
+  note: string | null;
+  createdAt: string;
+  createdBy: string | null;
+  /** false si ya hay reportes generados desde su vigencia. */
+  editable: boolean;
+};
+
+export const DEFAULT_ENDS = [10, 20];
+
+/** La configuracion que rige para un periodo (la mas nueva con vigencia <= periodo). */
+export function configFor(configs: SegmentConfig[] | undefined, period: string) {
+  return (configs ?? [])
+    .filter((c) => c.validFrom <= period)
+    .sort((a, b) => b.validFrom.localeCompare(a.validFrom))[0];
+}
+
+/** Tramos a partir de los dias de fin: [10, 20] -> 1 (1-10), 2 (11-20), 3 (21-fin). */
+export function tiersFor(
+  ends: number[] = DEFAULT_ENDS,
+): { n: number; label: string; range: string }[] {
+  const out: { n: number; label: string; range: string }[] = [];
+  let from = 1;
+  ends.forEach((end, i) => {
+    out.push({ n: i + 1, range: `${from}-${end}`, label: `Tramo ${i + 1} (${from}-${end})` });
+    from = end + 1;
+  });
+  out.push({
+    n: ends.length + 1,
+    range: `${from}-fin`,
+    label: `Tramo ${ends.length + 1} (${from}-fin)`,
+  });
+  return out;
+}
+
+/** Tramos decenales (los de siempre); se usan si todavia no cargo la configuracion. */
+export const TIERS = tiersFor(DEFAULT_ENDS);
+
+/** "Tramo 2 (11-20)": con las fechas del reporte si se conocen, si no solo el numero. */
+export const tierLabel = (n: number, from?: string, to?: string) =>
+  from && to
+    ? `Tramo ${n} (${Number(from.slice(8, 10))}-${Number(to.slice(8, 10))})`
+    : `Tramo ${n}`;
 
 export const fmtCreacion = (iso: string) =>
   new Date(iso).toLocaleString("en-US", {
@@ -149,7 +192,7 @@ export function contentCsv(r: Filing, items: ItemFiling[]) {
       .map((c) => `"${String(c).replace(/"/g, '""')}"`)
       .join(";"),
   );
-  const summary = `"${r.impuestoCodigo} ${r.periodo} ${tierLabel(r.tramo)} ${versionTxt(r)}";"Registros: ${r.registros}";"Total: ${r.totalRetenido.toFixed(2)}"`;
+  const summary = `"${r.impuestoCodigo} ${r.periodo} ${tierLabel(r.tramo, r.desde, r.hasta)} ${versionTxt(r)}";"Registros: ${r.registros}";"Total: ${r.totalRetenido.toFixed(2)}"`;
   return "﻿" + [summary, cab.join(";"), ...rows].join("\n") + "\n";
 }
 

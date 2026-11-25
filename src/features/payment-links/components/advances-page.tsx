@@ -1,5 +1,4 @@
 import { StatusMessage } from "@/shared/ui/status-message";
-import { LoadingBlock } from "@/shared/ui/loading-block";
 import { AdvancesKpis } from "./advances-kpis";
 import { useAdvancesPage } from "./use-advances-page";
 import { type StatusAdvance } from "@/infrastructure/supabase/legacy/types";
@@ -45,7 +44,7 @@ export function AdvancesPage() {
     <PermissionGuard recurso="comercios">
       <PageHeader
         title="Adelantos de Dinero"
-        description="Solicitudes de comercios para recibir fondos antes de que Payway liquide. Se fondean desde la recaudadora de Payway hacia la Operativa del comercio y se compensan solos con sus próximos lotes."
+        description="Fondos que los comercios reciben antes de que Payway liquide; se compensan con sus lotes"
       />
 
       {filtradoByMerchant && (
@@ -115,7 +114,7 @@ export function AdvancesPage() {
                 <span>{label(s)}</span>
                 <Badge tone={tone(s)}>{t.cantidad}</Badge>
               </div>
-              <div className="font-mono text-lg font-semibold mt-1">
+              <div className="font-mono text-lg font-medium mt-1 tabular-nums">
                 {t.monto > 0 ? formatMoney(t.monto) : "—"}
               </div>
             </Card>
@@ -123,12 +122,11 @@ export function AdvancesPage() {
         })}
       </div>
 
-      {isLoading ? (
-        <LoadingBlock label="Cargando adelantos…" />
-      ) : isError ? (
+      {isError ? (
         <StatusMessage kind="error" message={err?.message ?? "Error"} onRetry={() => refetch()} />
       ) : (
         <DataTable
+          loading={isLoading}
           columns={columns}
           data={rowsVisibles}
           keyExtractor={(r) => r.fullId}

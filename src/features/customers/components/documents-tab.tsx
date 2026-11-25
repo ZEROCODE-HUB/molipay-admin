@@ -43,17 +43,17 @@ export function DocumentsTab({ legajo }: { legajo: string }) {
           {imagenesDemo.map((img) => (
             <div
               key={img.url}
-              className="overflow-hidden rounded-xl border border-border bg-card p-0"
+              className="overflow-hidden rounded-lg border border-border bg-card p-0"
             >
               <div className="h-32 w-full bg-muted">
                 <img src={img.url} alt={img.label} className="h-full w-full object-cover" />
               </div>
-              <p className="px-4 py-2 text-sm font-semibold">{img.label}</p>
+              <p className="px-4 py-2 text-sm font-medium">{img.label}</p>
             </div>
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-border bg-card p-6 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-dashed border-border bg-card p-6 text-center text-sm text-muted-foreground">
           Fotos no agregadas
         </div>
       )}

@@ -36,7 +36,7 @@ export function BatchFinancialSection({
   return (
     <Card className="p-4">
       <div className="mb-3">
-        <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <h4 className="font-display text-sm font-medium text-foreground">
           Detalle financiero del lote — {batch.bandera} (Acredita: {fmtDateCorta(accredits)})
         </h4>
         <div className="mt-1.5 flex items-center gap-2 text-xs text-muted-foreground">
@@ -60,7 +60,7 @@ export function BatchFinancialSection({
           <span className="text-muted-foreground">
             {est ? "Importe bruto acumulado (ventas)" : "Importe bruto total (suma Payway)"}
           </span>
-          <span className={`font-mono font-semibold ${faded}`}>{formatMoney(fin.bruto)}</span>
+          <span className={`font-mono font-medium ${faded}`}>{formatMoney(fin.bruto)}</span>
         </div>
         <RowDescuento
           icon={<Percent size={12} />}
@@ -140,7 +140,7 @@ export function BatchFinancialSection({
             monto={x.monto}
           />
         ))}
-        <div className="flex justify-between text-xs font-semibold border-t pt-2">
+        <div className="flex justify-between text-xs font-medium border-t pt-2">
           <span>{est ? "Total descuentos estimados" : "Total descuentos reales"}</span>
           <span className={`font-mono ${est ? faded : "text-red-600"}`}>
             - {formatMoney(fin.totalDescuentos)}
@@ -162,7 +162,7 @@ export function BatchFinancialSection({
                 retenido
               </Badge>
             </span>
-            <span className="font-mono text-red-600">- {formatMoney(fin.retencion)}</span>
+            <span className="font-mono text-muted-foreground">− {formatMoney(fin.retencion)}</span>
           </div>
         )}
         {fin.recuperacion > 0 && (
@@ -173,7 +173,7 @@ export function BatchFinancialSection({
           />
         )}
         <div className="border-t-2 my-2" />
-        <div className="flex justify-between text-base font-semibold">
+        <div className="flex justify-between text-base font-medium">
           <span>
             {est
               ? "Estimado final a acreditar"

@@ -33,7 +33,7 @@ export function RegistryEntriesTable({ registryId }: { registryId: string }) {
 
   return (
     <div>
-      <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
+      <h4 className="font-display text-sm font-medium text-foreground mb-2">
         Contribuyentes del padrón
       </h4>
       <div className="relative mb-3">
@@ -56,11 +56,11 @@ export function RegistryEntriesTable({ registryId }: { registryId: string }) {
         <table className="w-full text-xs">
           <thead className="bg-muted/60 border-b text-left text-muted-foreground">
             <tr>
-              <th className="px-3 py-2 font-medium">CUIT</th>
-              <th className="px-3 py-2 font-medium">Razón social</th>
-              <th className="px-3 py-2 font-medium">Jurisdicción</th>
-              <th className="px-3 py-2 font-medium">CRC</th>
-              <th className="px-3 py-2 font-medium text-right">Alícuota</th>
+              <th className="px-3 py-2">CUIT</th>
+              <th className="px-3 py-2">Razón social</th>
+              <th className="px-3 py-2">Jurisdicción</th>
+              <th className="px-3 py-2">CRC</th>
+              <th className="px-3 py-2 text-right">Alícuota</th>
             </tr>
           </thead>
           <tbody className="divide-y">
@@ -77,7 +77,7 @@ export function RegistryEntriesTable({ registryId }: { registryId: string }) {
                 <td className="px-3 py-1.5">{f.razonSocial || "—"}</td>
                 <td className="px-3 py-1.5 font-mono">{f.jurisdiccion ?? "—"}</td>
                 <td className="px-3 py-1.5 font-mono">{f.crc ?? "—"}</td>
-                <td className="px-3 py-1.5 text-right font-mono font-semibold whitespace-nowrap">
+                <td className="px-3 py-1.5 text-right font-mono font-medium whitespace-nowrap">
                   {pct(f.alicuotaRetencion)}
                   {f.letra && ` (${f.letra})`}
                 </td>

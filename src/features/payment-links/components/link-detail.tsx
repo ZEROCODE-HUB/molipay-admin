@@ -22,7 +22,7 @@ export function LinkDetail({
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="sticky top-0 bg-card border-b px-6 py-4 flex justify-between items-start">
           <div className="min-w-0">
-            <h3 className="font-display text-lg font-semibold flex items-center gap-2">
+            <h3 className="font-display text-lg font-medium flex items-center gap-2">
               <Link2 size={18} /> Enlace de pago
             </h3>
             <p className="text-sm text-muted-foreground break-all">{link.url ?? "—"}</p>
@@ -34,9 +34,7 @@ export function LinkDetail({
         <div className="p-6 space-y-4">
           {/* Enlace */}
           <Card className="p-4">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">
-              Enlace
-            </h4>
+            <h4 className="font-display text-sm font-medium text-foreground mb-3">Enlace</h4>
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div className="col-span-2">
                 <span className="text-muted-foreground">URL</span>
@@ -57,11 +55,11 @@ export function LinkDetail({
               </div>
               <div>
                 <span className="text-muted-foreground">Comercio</span>
-                <div className="font-semibold">{link.comercioNombre}</div>
+                <div className="font-medium">{link.comercioNombre}</div>
               </div>
               <div>
                 <span className="text-muted-foreground">Usuario / Legajo</span>
-                <div className="font-semibold break-all">{link.usuario ?? link.clienteLegajo}</div>
+                <div className="font-medium break-all">{link.usuario ?? link.clienteLegajo}</div>
               </div>
               <div>
                 <span className="text-muted-foreground">Estado</span>
@@ -71,7 +69,7 @@ export function LinkDetail({
               </div>
               <div>
                 <span className="text-muted-foreground">Monto</span>
-                <div className="font-mono font-semibold">{fmtMoney(link.monto)}</div>
+                <div className="font-mono font-medium">{fmtMoney(link.monto)}</div>
               </div>
               <div>
                 <span className="text-muted-foreground">Referencia</span>
@@ -104,8 +102,8 @@ export function LinkDetail({
                 <div className="font-mono">{link.pagos}</div>
               </div>
               <div className="col-span-2 text-xs text-muted-foreground border-t pt-3 mt-1">
-                <span className="font-semibold">Ciclo:</span> PayWay crea → Pendiente de aprobación
-                → Activado (sin cobro) → Pagado / Expirado (24h) / Desactivado (comercio) /
+                <span className="font-medium">Ciclo:</span> PayWay crea → Pendiente de aprobación →
+                Activado (sin cobro) → Pagado / Expirado (24h) / Desactivado (comercio) /
                 Contracargo (comprador desconoce)
               </div>
             </div>
@@ -114,7 +112,7 @@ export function LinkDetail({
           {/* Pago — solo si Pagado o Contracargo, como pide el spec */}
           {(esPaid || esChargeback) && payment && (
             <Card className="p-4 border-primary/20">
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3 flex items-center gap-1.5">
+              <h4 className="font-display text-sm font-medium text-foreground mb-3 flex items-center gap-1.5">
                 <CheckCircle size={14} className="text-emerald-600" /> Información del pago{" "}
                 {esChargeback && (
                   <Badge tone="danger" className="ml-2">
@@ -125,25 +123,25 @@ export function LinkDetail({
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div>
                   <span className="text-muted-foreground">Método de pago</span>
-                  <div className="font-semibold">{payment.metodoPago}</div>
+                  <div className="font-medium">{payment.metodoPago}</div>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Tipo</span>
-                  <div className="font-semibold">{payment.tipoTarjeta}</div>
+                  <div className="font-medium">{payment.tipoTarjeta}</div>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Marca / Tarjeta</span>
-                  <div className="font-semibold">{payment.marcaTarjeta ?? "—"}</div>
+                  <div className="font-medium">{payment.marcaTarjeta ?? "—"}</div>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Cuotas</span>
-                  <div className="font-mono font-semibold">
+                  <div className="font-mono font-medium">
                     {payment.cuotas} {payment.cuotas === 1 ? "cuota (pago único)" : "cuotas"}
                   </div>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Importe pagado</span>
-                  <div className="font-mono font-semibold">{fmtMoney(payment.importePagado)}</div>
+                  <div className="font-mono font-medium">{fmtMoney(payment.importePagado)}</div>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Fecha de pago</span>

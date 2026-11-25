@@ -1,7 +1,7 @@
-import { describe,expect,it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { AppError } from "@/shared/lib/errors";
-import { changedPermissions,matrixFromServer,parseIpList } from "./external-apis.rules";
-import { toApiEndpoint,toApiIntegration } from "./external-apis.supabase";
+import { changedPermissions, matrixFromServer, parseIpList } from "./external-apis.rules";
+import { toApiEndpoint, toApiIntegration } from "./external-apis.supabase";
 import type { EndpointPermission } from "./external-apis.types";
 
 const integrationRow = {

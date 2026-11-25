@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Lock } from "lucide-react";
 import { RouteSkeleton } from "@/shared/ui/route-skeleton";
-import { LEGACY_PERMISSION_MAP,type PermissionCode } from "./permission-codes";
+import { LEGACY_PERMISSION_MAP, type PermissionCode } from "./permission-codes";
 import { usePermissions } from "./rbac.hooks";
 
 /*
@@ -17,7 +17,7 @@ export function NoAccess({
   message?: string;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
+    <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
       <Lock size={28} />
       <p>{message}</p>
       <p className="text-xs">Si lo necesitás, pedile a un administrador que te dé el permiso.</p>

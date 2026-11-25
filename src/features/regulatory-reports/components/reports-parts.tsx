@@ -1,6 +1,6 @@
 import { Modal } from "@/shared/ui/modal";
 import { BtnOutline } from "@/shared/ui/button";
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { downloadXlsx } from "@/shared/lib/download";
 import { Download } from "lucide-react";
 
@@ -15,7 +15,7 @@ export function BlpNoRequiereModal({
     <Modal open onClose={onClose} size="custom" className="max-w-md">
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="p-6">
-          <h3 className="font-display font-semibold text-lg">Análisis de conciliación</h3>
+          <h3 className="font-display font-medium text-lg">Análisis de conciliación</h3>
           <p className="text-sm text-muted-foreground mt-3">
             El archivo <span className="font-mono">{file}</span> no requiere análisis.
           </p>
@@ -78,7 +78,7 @@ export function ReportUnidadNegocio() {
       key: "unidad",
       label: "Unidad de negocio",
       filterable: true,
-      render: (r) => <span className="font-semibold">{r.unidad}</span>,
+      render: (r) => <span className="font-medium">{r.unidad}</span>,
     },
     {
       key: "generaMoliPay",
@@ -93,7 +93,7 @@ export function ReportUnidadNegocio() {
     {
       key: "neto",
       label: "Neto",
-      render: (r) => <span className="font-mono font-semibold">{r.neto}</span>,
+      render: (r) => <span className="font-mono font-medium">{r.neto}</span>,
     },
     {
       key: "impuestos",
@@ -103,7 +103,7 @@ export function ReportUnidadNegocio() {
     {
       key: "total",
       label: "Total",
-      render: (r) => <span className="font-mono font-semibold">{r.total}</span>,
+      render: (r) => <span className="font-mono font-medium">{r.total}</span>,
     },
     {
       key: "xls",
@@ -111,7 +111,7 @@ export function ReportUnidadNegocio() {
       render: (r) => (
         <button
           onClick={() => downloadXlsx(`unidad_${r.unidad}.xlsx`, [r])}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
         >
           <Download size={14} /> XLS
         </button>

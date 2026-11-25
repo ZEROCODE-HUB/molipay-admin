@@ -1,17 +1,17 @@
-import { BCRA_FILE_LABEL,type BcraFiling } from "@/features/regulatory-reports/bcra.supabase";
+import { BCRA_FILE_LABEL, type BcraFiling } from "@/features/regulatory-reports/bcra.supabase";
 import { useState } from "react";
 import {
-AlertTriangle,
-Download,
-FileArchive,
-FileSpreadsheet,
-FileText,
-Loader2,
+  AlertTriangle,
+  Download,
+  FileArchive,
+  FileSpreadsheet,
+  FileText,
+  Loader2,
 } from "lucide-react";
-import { NAME_EN_PACKAGE,namePackage } from "@/features/regulatory-reports/bcra/files";
+import { NAME_EN_PACKAGE, namePackage } from "@/features/regulatory-reports/bcra/files";
 import { formatDateTime } from "@/shared/lib/format";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
-import { Modal,ModalHeader,StatusBadge } from "./bcra-reports-parts";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
+import { Modal, ModalHeader, StatusBadge } from "./bcra-reports-parts";
 import { labelPeriod } from "@/features/regulatory-reports/bcra-reports.rules";
 
 /* ---------- Confirmación del paquete ---------- */
@@ -45,7 +45,7 @@ export function PackageModal({
         <p className="text-sm text-muted-foreground">
           Se van a incluir estos {filings.length} archivos (la última versión de cada uno):
         </p>
-        <ul className="rounded-xl border border-border divide-y divide-border">
+        <ul className="rounded-lg border border-border divide-y divide-border">
           {filings.map((p) => (
             <li key={p.id} className="flex items-center justify-between gap-3 px-4 py-3">
               <div className="flex items-center gap-3 min-w-0">
@@ -53,7 +53,7 @@ export function PackageModal({
                   {p.archivo === "I" ? <FileText size={16} /> : <FileSpreadsheet size={16} />}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold font-mono truncate">
+                  <div className="text-sm font-medium font-mono truncate">
                     {NAME_EN_PACKAGE[p.archivo]}
                   </div>
                   <div className="text-[11px] text-muted-foreground">
@@ -65,7 +65,7 @@ export function PackageModal({
               <div className="flex items-center gap-2 shrink-0">
                 {p.avisos.length > 0 && (
                   <span
-                    className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-amber-700"
+                    className="inline-flex items-center gap-0.5 text-[11px] font-medium text-amber-700"
                     title={p.avisos.join("\n")}
                   >
                     <AlertTriangle size={12} /> {p.avisos.length}
@@ -78,8 +78,8 @@ export function PackageModal({
         </ul>
 
         {withNotices.length > 0 && (
-          <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800">
-            <div className="flex items-center gap-1.5 font-semibold mb-1">
+          <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800">
+            <div className="flex items-center gap-1.5 font-medium mb-1">
               <AlertTriangle size={13} /> Revisá los avisos antes de presentar
             </div>
             <ul className="list-disc pl-5 space-y-0.5">

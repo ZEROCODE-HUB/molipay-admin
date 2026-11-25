@@ -29,7 +29,7 @@ function Stepper({ c }: { c: Contra }) {
         return (
           <li key={label} className="flex flex-1 items-center gap-2">
             <span
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold ${
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-medium ${
                 i === 2 && lost
                   ? "border-red-600 bg-red-600 text-white"
                   : done
@@ -41,7 +41,7 @@ function Stepper({ c }: { c: Contra }) {
             >
               {i === 2 && lost ? <X size={12} /> : done ? <Check size={12} /> : i + 1}
             </span>
-            <span className={active || done ? "font-semibold" : "text-muted-foreground"}>
+            <span className={active || done ? "font-medium" : "text-muted-foreground"}>
               {finalLabel}
             </span>
             {i < STEPS.length - 1 && <span className="h-px flex-1 bg-border" />}
@@ -66,7 +66,7 @@ export function Detail(props: { c: Contra; onClose: () => void }) {
         <div className="sticky top-0 z-10 space-y-3 border-b bg-card px-6 py-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h3 className="flex items-center gap-2 font-display text-lg font-semibold">
+              <h3 className="flex items-center gap-2 font-display text-lg font-medium">
                 <AlertTriangle
                   size={18}
                   className={c.esSimulacion ? "text-blue-600" : "text-red-600"}
@@ -97,7 +97,7 @@ export function Detail(props: { c: Contra; onClose: () => void }) {
             <div className="flex items-start gap-3">
               <div className="text-right">
                 <div className="text-[11px] text-muted-foreground">Reclamado</div>
-                <div className="font-mono text-lg font-semibold text-red-600">
+                <div className="font-mono text-lg font-medium text-red-600 tabular-nums">
                   -{formatMoney(c.importe)}
                 </div>
               </div>

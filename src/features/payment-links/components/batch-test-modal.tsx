@@ -26,7 +26,7 @@ export function BatchTestModal({ onClose }: { onClose: () => void }) {
     <Modal open onClose={onClose} dismissible={!running} size="custom" className="max-w-3xl">
       <div className="min-h-0 flex-1 overflow-y-auto p-6 space-y-4">
         <div>
-          <h3 className="font-display text-lg font-semibold flex items-center gap-2">
+          <h3 className="font-display text-lg font-medium flex items-center gap-2">
             <FlaskConical size={18} /> Prueba de punta a punta
           </h3>
           <p className="text-sm text-muted-foreground">
@@ -97,7 +97,7 @@ export function BatchTestModal({ onClose }: { onClose: () => void }) {
             </div>
             <div className="h-2 rounded-full bg-muted overflow-hidden">
               <div
-                className={`h-full transition-all ${vm.failed ? "bg-red-500" : "bg-emerald-500"}`}
+                className={`h-full transition-[width] ${vm.failed ? "bg-red-500" : "bg-emerald-500"}`}
                 style={{ width: `${vm.progress}%` }}
               />
             </div>

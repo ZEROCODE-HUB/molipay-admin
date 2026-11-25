@@ -1,9 +1,9 @@
-import { createContext,useContext,useState,type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import {
-merchantsInitials,
-type Merchant,
-type StatusGeneral,
-type LinkPaymentStatus,
+  merchantsInitials,
+  type Merchant,
+  type StatusGeneral,
+  type LinkPaymentStatus,
 } from "@/features/merchants/merchants.data";
 
 type MerchantsContextValue = {

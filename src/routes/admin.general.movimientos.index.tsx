@@ -9,7 +9,7 @@ export const Route = createFileRoute("/admin/general/movimientos/")({
       { title: "Todos los movimientos — Movimientos — Admin Molly" },
       {
         name: "description",
-        content: "Movimientos por concepto (ingreso, comisión, impuesto) desde el ledger.",
+        content: "Movimientos por concepto (ingreso, comision, impuesto) desde el ledger.",
       },
     ],
   }),

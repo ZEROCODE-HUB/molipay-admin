@@ -74,7 +74,7 @@ export function NewBlockDialog({
       open
       onClose={onClose}
       title="Nuevo bloqueo manual"
-      description="Suspende los egresos y retiene los depósitos del alcance elegido."
+      description="Suspende los egresos y retiene los depósitos del alcance elegido"
       onSubmit={() => void save()}
       submitLabel={sending ? "Bloqueando…" : "Bloquear"}
     >
@@ -87,7 +87,7 @@ export function NewBlockDialog({
           </div>
         ) : (
           <div className="relative">
-            <label className="text-xs font-semibold mb-1.5 block">Cliente</label>
+            <label className="text-xs font-medium mb-1.5 block">Cliente</label>
             <div className="relative">
               <Search
                 size={14}
@@ -103,7 +103,7 @@ export function NewBlockDialog({
                 }}
                 onFocus={() => setOpen(true)}
                 onBlur={() => setTimeout(() => setOpen(false), 150)}
-                placeholder="Buscar por legajo, correo o nombre…"
+                placeholder="Buscar por legajo, correo o nombre"
                 className={`${inputCls} pl-9`}
                 autoComplete="off"
               />
@@ -120,7 +120,7 @@ export function NewBlockDialog({
                       setElegido({ legajo: c.legajo, correo: c.correo });
                       setOpen(false);
                     }}
-                    className="w-full text-left px-3 py-2 text-sm hover:bg-accent flex flex-col"
+                    className="w-full text-left px-3 py-2 text-sm hover:bg-muted flex flex-col"
                   >
                     <span className="font-medium">{c.correo}</span>
                     <span className="text-xs text-muted-foreground font-mono">
@@ -133,7 +133,7 @@ export function NewBlockDialog({
           </div>
         )}
         <div>
-          <label className="text-xs font-semibold mb-1.5 block">Alcance</label>
+          <label className="text-xs font-medium mb-1.5 block">Alcance</label>
           <select
             value={subaccount}
             onChange={(e) => setSubaccount(e.target.value)}
@@ -149,7 +149,7 @@ export function NewBlockDialog({
           </select>
         </div>
         <div>
-          <label className="text-xs font-semibold mb-1.5 block">Motivo</label>
+          <label className="text-xs font-medium mb-1.5 block">Motivo</label>
           <textarea
             value={reason}
             onChange={(e) => setReason(e.target.value)}

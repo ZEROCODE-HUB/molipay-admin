@@ -2,11 +2,11 @@ import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import { toChannelNotification } from "@/infrastructure/supabase/legacy/mappers";
 import type {
-ChannelNotification,
-ChannelNotificationInput,
-ChannelNotificationRow,
-Page,
-Pagination,
+  ChannelNotification,
+  ChannelNotificationInput,
+  ChannelNotificationRow,
+  Page,
+  Pagination,
 } from "@/infrastructure/supabase/legacy/types";
 import { escapeLike } from "@/infrastructure/supabase/query-helpers";
 

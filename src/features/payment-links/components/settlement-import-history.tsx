@@ -5,13 +5,14 @@ import { Amount, date, errMsg } from "@/features/payment-links/components/credit
 import { formatDateTime } from "@/shared/lib/format";
 
 import type { SettlementsPageVm } from "./use-settlements-page";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 export function SettlementImportHistory({ history }: Pick<SettlementsPageVm, "history">) {
   return (
     <Card className="mt-6">
-      <h3 className="text-sm font-semibold mb-3">Últimas importaciones</h3>
+      <h3 className="text-sm font-medium mb-3">Últimas importaciones</h3>
       {history.isLoading ? (
-        <p className="text-sm text-muted-foreground">Cargando…</p>
+        <LoadingLines label="Cargando…" />
       ) : history.isError ? (
         <p className="text-sm text-red-700">{errMsg(history.error)}</p>
       ) : (history.data ?? []).length === 0 ? (
@@ -20,7 +21,7 @@ export function SettlementImportHistory({ history }: Pick<SettlementsPageVm, "hi
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-xs text-muted-foreground">
-              <tr className="text-left">
+              <tr className="">
                 <th className="py-1.5 pr-3">Fecha de carga</th>
                 <th className="py-1.5 pr-3">Archivo</th>
                 <th className="py-1.5 pr-3">Rango</th>

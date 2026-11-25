@@ -1,12 +1,12 @@
-import { useCallback,useEffect,useMemo,useState,type ReactNode } from "react";
-import { useQuery,useQueryClient } from "@tanstack/react-query";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { rbacRepository } from "@/app/dependencies";
 import { createKeyValueStore } from "@/infrastructure/browser-storage/key-value-store";
 import { useAuth } from "@/features/auth/auth.hooks";
 import type { PermissionCode } from "./permission-codes";
-import { PermissionsContext,type PermissionsContextValue } from "./permissions-context";
-import { createRbacQueries,rbacKeys } from "./rbac.queries";
-import type { PermissionsStatus,SessionPermissions } from "./rbac.types";
+import { PermissionsContext, type PermissionsContextValue } from "./permissions-context";
+import { createRbacQueries, rbacKeys } from "./rbac.queries";
+import type { PermissionsStatus, SessionPermissions } from "./rbac.types";
 
 /**
  * Permisos de la sesion del backoffice.

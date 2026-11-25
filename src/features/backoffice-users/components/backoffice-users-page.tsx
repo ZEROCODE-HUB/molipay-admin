@@ -1,33 +1,39 @@
 import { Pagination } from "@/shared/ui/pagination";
-import { LoadingBlock } from "@/shared/ui/loading-block";
+import {
+  ClearFiltersButton,
+  FilterBar,
+  FilterField,
+  SearchInput,
+  filterControlCls,
+} from "@/shared/ui/filter-bar";
 import { selectClass } from "@/shared/ui/field-classes";
 import { userMessage } from "@/shared/lib/errors";
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import {
-KeyRound,
-Mail,
-Pencil,
-Power,
-PowerOff,
-Search,
-ShieldCheck,
-UserPlus,
+  KeyRound,
+  Mail,
+  Pencil,
+  Power,
+  PowerOff,
+  Search,
+  ShieldCheck,
+  UserPlus,
 } from "lucide-react";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Badge } from "@/shared/ui/badge";
 import { BtnPrimary } from "@/shared/ui/button";
-import { Input,Label } from "@/shared/ui/form-controls";
-import { DataTable,type Column } from "@/shared/ui/data-table";
-import { ActionsDropdown,type ActionItem } from "@/shared/ui/actions-dropdown";
+import { Input, Label } from "@/shared/ui/form-controls";
+import { DataTable, type Column } from "@/shared/ui/data-table";
+import { ActionsDropdown, type ActionItem } from "@/shared/ui/actions-dropdown";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { formatDateTime } from "@/shared/lib/format";
-import { useBackofficeUserActions,useBackofficeUsers } from "../backoffice-users.hooks";
-import type { BackofficeUser,BackofficeUserStatus } from "../backoffice-users.types";
+import { useBackofficeUserActions, useBackofficeUsers } from "../backoffice-users.hooks";
+import type { BackofficeUser, BackofficeUserStatus } from "../backoffice-users.types";
 import { EditUserDialog } from "./edit-user-dialog";
 import { InviteUserDialog } from "./invite-user-dialog";
-import { UserActionDialog,type UserAction } from "./user-action-dialog";
+import { UserActionDialog, type UserAction } from "./user-action-dialog";
 import { Can } from "@/features/rbac/access-gate";
-import { useCan,usePermissions,useRoles,useRoleActions } from "@/features/rbac/rbac.hooks";
+import { useCan, usePermissions, useRoles, useRoleActions } from "@/features/rbac/rbac.hooks";
 
 const PAGE_SIZE = 20;
 
@@ -94,7 +100,7 @@ export function BackofficeUsersPage() {
     }
     if (user.isActive && user.status === "active" && has("backoffice.users.update")) {
       items.push({
-        label: "Resetear contraseña",
+        label: "Resetear contrasena",
         icon: KeyRound,
         onClick: () => setPending({ kind: "password", user }),
       });
@@ -144,7 +150,7 @@ export function BackofficeUsersPage() {
       label: "Rol",
       render: (u) =>
         u.roleIsSuperadmin ? (
-          <span className="inline-flex items-center gap-1 rounded bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+          <span className="inline-flex items-center gap-1 rounded bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
             <ShieldCheck size={12} /> {u.roleName}
           </span>
         ) : (
@@ -158,7 +164,7 @@ export function BackofficeUsersPage() {
     },
     {
       key: "lastLogin",
-      label: "Último acceso",
+      label: "Ultimo acceso",
       render: (u) => <span className="text-xs">{formatDateTime(u.lastLoginAt)}</span>,
     },
     {
@@ -185,28 +191,18 @@ export function BackofficeUsersPage() {
         }
       />
 
-      <div className="mb-4 flex flex-wrap items-end gap-3">
-        <div className="min-w-[220px] flex-1">
-          <Label htmlFor="users-search">Buscar</Label>
-          <div className="relative">
-            <Search
-              size={14}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-            />
-            <Input
-              id="users-search"
-              className="pl-8"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Nombre, email o legajo…"
-            />
-          </div>
-        </div>
-        <div className="min-w-[180px]">
-          <Label htmlFor="users-role">Rol</Label>
+      <FilterBar>
+        <SearchInput
+          id="users-search"
+          value={searchInput}
+          onChange={setSearchInput}
+          placeholder="Nombre, email o legajo"
+          className="max-w-md"
+        />
+        <FilterField label="Rol" htmlFor="users-role">
           <select
             id="users-role"
-            className={selectClass}
+            className={`${filterControlCls} min-w-[180px]`}
             value={roleId}
             onChange={(e) => setRoleId(e.target.value)}
           >
@@ -217,12 +213,11 @@ export function BackofficeUsersPage() {
               </option>
             ))}
           </select>
-        </div>
-        <div className="min-w-[160px]">
-          <Label htmlFor="users-status">Estado</Label>
+        </FilterField>
+        <FilterField label="Estado" htmlFor="users-status">
           <select
             id="users-status"
-            className={selectClass}
+            className={`${filterControlCls} min-w-[160px]`}
             value={status}
             onChange={(e) => setStatus(e.target.value as BackofficeUserStatus | "")}
           >
@@ -231,12 +226,19 @@ export function BackofficeUsersPage() {
             <option value="invited">Invitados</option>
             <option value="inactive">Inactivos</option>
           </select>
-        </div>
-      </div>
+        </FilterField>
+        {(searchInput || roleId || status) && (
+          <ClearFiltersButton
+            onClick={() => {
+              setSearchInput("");
+              setRoleId("");
+              setStatus("");
+            }}
+          />
+        )}
+      </FilterBar>
 
-      {usersQuery.isLoading ? (
-        <LoadingBlock label="Cargando usuarios…" />
-      ) : usersQuery.isError ? (
+      {usersQuery.isError ? (
         <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {userMessage(usersQuery.error)}
         </p>
@@ -246,6 +248,8 @@ export function BackofficeUsersPage() {
             columns={columns}
             data={usersQuery.data?.rows ?? []}
             keyExtractor={(u) => u.id}
+            loading={usersQuery.isLoading}
+            refreshing={usersQuery.isFetching && !usersQuery.isLoading}
             pageSize={PAGE_SIZE}
             showGlobalFilter={false}
             showDownloadButton={false}

@@ -175,7 +175,7 @@ export function useTaxUsersPage() {
     },
     {
       key: "operacion",
-      label: "Operación",
+      label: "Operacion",
       sortable: true,
       render: (r) =>
         r.operacion ? (

@@ -1,60 +1,37 @@
-import { Badge } from "@/shared/ui/badge";
 import { formatMoney } from "@/shared/lib/format";
-import { Card } from "@/shared/ui/card";
+import { StatItem, StatStrip } from "@/shared/ui/stat-strip";
 
 import type { BatchesPageVm } from "./use-batches-page";
 
+const dot = (c: string) => <span className={`h-1.5 w-1.5 rounded-full ${c}`} aria-hidden />;
+
 export function BatchesKpis({ summary }: Pick<BatchesPageVm, "summary">) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-      <Card className="p-3">
-        <div className="text-xs text-muted-foreground flex items-center justify-between">
-          <span>Programados</span>
-          <Badge tone="neutral">est.</Badge>
-        </div>
-        <div className="font-mono text-xl font-semibold mt-1">
-          {summary?.programados.cantidad ?? 0}
-        </div>
-        <div className="text-[11px] text-muted-foreground mt-0.5 font-mono">
-          {formatMoney(summary?.programados.monto ?? 0)}
-        </div>
-      </Card>
-      <Card className="p-3">
-        <div className="text-xs text-muted-foreground flex items-center justify-between">
-          <span>Pendientes</span>
-          <Badge tone="warn">Pend.</Badge>
-        </div>
-        <div className="font-mono text-xl font-semibold mt-1 text-amber-700">
-          {summary?.pendientes.cantidad ?? 0}
-        </div>
-        <div className="text-[11px] text-muted-foreground mt-0.5 font-mono">
-          {formatMoney(summary?.pendientes.monto ?? 0)}
-        </div>
-      </Card>
-      <Card className="p-3">
-        <div className="text-xs text-muted-foreground flex items-center justify-between">
-          <span>Acreditados (Mes)</span>
-          <Badge tone="success">OK</Badge>
-        </div>
-        <div className="font-mono text-xl font-semibold mt-1 text-emerald-700">
-          {summary?.acreditados.cantidad ?? 0}
-        </div>
-        <div className="text-[11px] text-muted-foreground mt-0.5 font-mono">
-          {formatMoney(summary?.acreditados.monto ?? 0)}
-        </div>
-      </Card>
-      <Card className="p-3">
-        <div className="text-xs text-muted-foreground flex items-center justify-between">
-          <span>Contracargo</span>
-          <Badge tone="danger">Disc.</Badge>
-        </div>
-        <div className="font-mono text-xl font-semibold mt-1 text-red-600">
-          {summary?.contracargo.cantidad ?? 0}
-        </div>
-        <div className="text-[11px] text-muted-foreground mt-0.5 font-mono">
-          {formatMoney(summary?.contracargo.monto ?? 0)}
-        </div>
-      </Card>
-    </div>
+    <StatStrip>
+      <StatItem
+        icon={dot("bg-slate-400")}
+        label="Programados (estimado)"
+        value={summary?.programados.cantidad ?? 0}
+        sub={<span className="font-mono">{formatMoney(summary?.programados.monto ?? 0)}</span>}
+      />
+      <StatItem
+        icon={dot("bg-amber-500")}
+        label="Pendientes"
+        value={summary?.pendientes.cantidad ?? 0}
+        sub={<span className="font-mono">{formatMoney(summary?.pendientes.monto ?? 0)}</span>}
+      />
+      <StatItem
+        icon={dot("bg-emerald-500")}
+        label="Acreditados del mes"
+        value={summary?.acreditados.cantidad ?? 0}
+        sub={<span className="font-mono">{formatMoney(summary?.acreditados.monto ?? 0)}</span>}
+      />
+      <StatItem
+        icon={dot("bg-red-500")}
+        label="Con contracargo"
+        value={summary?.contracargo.cantidad ?? 0}
+        sub={<span className="font-mono">{formatMoney(summary?.contracargo.monto ?? 0)}</span>}
+      />
+    </StatStrip>
   );
 }

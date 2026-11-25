@@ -1,7 +1,7 @@
 import { type Resolver } from "@/infrastructure/supabase/legacy/types";
 import { useState } from "react";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { type ResolverForm } from "@/features/external-apis/resolvers.types";
 
 export function ResolverFormModal({
@@ -83,7 +83,7 @@ export function ResolverFormModal({
             id="res-formato-web"
             value={form.formatoWeb}
             onChange={(e) => setForm((f) => ({ ...f, formatoWeb: e.target.value }))}
-            placeholder="https://..."
+            placeholder="https://"
           />
         </div>
         <div>
@@ -110,7 +110,7 @@ export function ResolverFormModal({
             id="res-url"
             value={form.url}
             onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))}
-            placeholder="https://..."
+            placeholder="https://"
           />
           <p className="text-xs text-muted-foreground mt-1">Si no se coloca URL, no llevará IEP.</p>
         </div>

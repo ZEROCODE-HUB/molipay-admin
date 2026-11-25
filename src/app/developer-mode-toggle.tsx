@@ -8,10 +8,10 @@ export function DeveloperModeToggle() {
     <button
       type="button"
       onClick={() => setDevMode(!devMode)}
-      className={`inline-flex items-center gap-2 h-10 px-4 rounded-lg border text-sm font-semibold transition-colors ${
+      className={`inline-flex items-center gap-2 h-10 px-4 rounded-lg border text-sm font-medium transition-colors ${
         devMode
           ? "border-primary/30 bg-primary/10 text-primary"
-          : "border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground"
+          : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
       }`}
       aria-pressed={devMode}
     >

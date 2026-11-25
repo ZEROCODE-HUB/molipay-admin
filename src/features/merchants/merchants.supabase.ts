@@ -1,18 +1,18 @@
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
-import { toMerchant,toPointSale } from "@/infrastructure/supabase/legacy/mappers";
+import { toMerchant, toPointSale } from "@/infrastructure/supabase/legacy/mappers";
 import type {
-CustomerSelect,
-Merchant,
-MerchantInput,
-MerchantRow,
-StatusMerchant,
-LevelMerchant,
-Page,
-Pagination,
-PointSale,
-PointSaleRow,
-KindPerson,
+  CustomerSelect,
+  Merchant,
+  MerchantInput,
+  MerchantRow,
+  StatusMerchant,
+  LevelMerchant,
+  Page,
+  Pagination,
+  PointSale,
+  PointSaleRow,
+  KindPerson,
 } from "@/infrastructure/supabase/legacy/types";
 import { escapeLike } from "@/infrastructure/supabase/query-helpers";
 

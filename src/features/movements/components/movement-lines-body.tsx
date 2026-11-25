@@ -1,5 +1,4 @@
 import { StatusMessage } from "@/shared/ui/status-message";
-import { LoadingBlock } from "@/shared/ui/loading-block";
 import { DataTable } from "@/shared/ui/data-table";
 import { ActionsDropdown } from "@/shared/ui/actions-dropdown";
 import { Pagination } from "@/shared/ui/pagination";
@@ -48,9 +47,7 @@ export function MovementLinesBody({
 >) {
   return (
     <>
-      {isLoading ? (
-        <LoadingBlock label="Cargando movimientos…" />
-      ) : isError ? (
+      {isError ? (
         <StatusMessage
           kind={err?.kind === "permission" ? "permission" : "error"}
           errorTitle="Ocurrió un error al cargar los movimientos"
@@ -60,6 +57,8 @@ export function MovementLinesBody({
       ) : (
         <>
           <DataTable
+            loading={isLoading}
+            refreshing={isFetching && !isLoading}
             columns={columns}
             data={rows}
             keyExtractor={(r) => r.lineId + ":" + r.lineNo}

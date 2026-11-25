@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { IibbReconciliation } from "./iibb-reconciliation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
@@ -54,7 +55,7 @@ export function IibbSegmentPanel({
   onClose,
 }: {
   periodo: string;
-  tramo: 1 | 2 | 3;
+  tramo: number;
   puedeEditar: boolean;
   onClose: () => void;
 }) {
@@ -145,7 +146,7 @@ export function IibbSegmentPanel({
           <div>
             <p className="text-xs text-muted-foreground">Ingresos Brutos · SIRCUPA</p>
             <div className="flex items-center gap-2">
-              <h3 className="font-display text-lg font-semibold">
+              <h3 className="font-display text-lg font-medium">
                 Tramo {tramo} de {monthName(periodo)}
               </h3>
               {state && (
@@ -194,31 +195,33 @@ export function IibbSegmentPanel({
                     <table className="w-full text-xs">
                       <thead className="bg-muted/40 text-muted-foreground">
                         <tr>
-                          <th className="px-3 py-2 text-left font-medium">Desglose del mes</th>
-                          <th className="px-3 py-2 text-right font-medium">Registros</th>
-                          <th className="px-3 py-2 text-right font-medium">Base imponible</th>
-                          <th className="px-3 py-2 text-right font-medium">Retenciones</th>
+                          <th className="px-3 py-2 text-left">Desglose del mes</th>
+                          <th className="px-3 py-2 text-right">Registros</th>
+                          <th className="px-3 py-2 text-right">Base imponible</th>
+                          <th className="px-3 py-2 text-right">Retenciones</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y">
-                        {([1, 2, 3] as const).map((t) => {
-                          const s = month.find((x) => x.tramo === t);
-                          const generated = !!s?.filingId;
-                          return (
-                            <tr key={t} className={t === tramo ? "bg-primary/5 font-semibold" : ""}>
-                              <td className="px-3 py-2">{tierLabel(t)}</td>
-                              <td className="px-3 py-2 text-right tabular-nums">
-                                {generated ? n(s?.registros ?? 0) : "—"}
-                              </td>
-                              <td className="px-3 py-2 text-right tabular-nums">
-                                {generated ? money(s?.totalBase ?? 0) : "—"}
-                              </td>
-                              <td className="px-3 py-2 text-right tabular-nums">
-                                {generated ? money(s?.totalRetenido ?? 0) : "—"}
-                              </td>
-                            </tr>
-                          );
-                        })}
+                        {[...month]
+                          .sort((x, y) => x.tramo - y.tramo)
+                          .map((s) => {
+                            const t = s.tramo;
+                            const generated = !!s.filingId;
+                            return (
+                              <tr key={t} className={t === tramo ? "bg-primary/5 font-medium" : ""}>
+                                <td className="px-3 py-2">{tierLabel(t, s.desde, s.hasta)}</td>
+                                <td className="px-3 py-2 text-right tabular-nums">
+                                  {generated ? n(s.registros ?? 0) : "—"}
+                                </td>
+                                <td className="px-3 py-2 text-right tabular-nums">
+                                  {generated ? money(s.totalBase ?? 0) : "—"}
+                                </td>
+                                <td className="px-3 py-2 text-right tabular-nums">
+                                  {generated ? money(s.totalRetenido ?? 0) : "—"}
+                                </td>
+                              </tr>
+                            );
+                          })}
                       </tbody>
                     </table>
                   </div>
@@ -234,6 +237,8 @@ export function IibbSegmentPanel({
                   ))}
                 </ul>
               )}
+
+              {!empty && <IibbReconciliation periodo={periodo} tramo={tramo} />}
 
               {!empty && (
                 <ol className="space-y-5">
@@ -287,7 +292,7 @@ export function IibbSegmentPanel({
               {/* Lo secundario, a pedido */}
               {current && !empty && (
                 <details className="rounded-md border px-4 py-2 text-sm">
-                  <summary className="cursor-pointer text-xs font-semibold text-muted-foreground">
+                  <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
                     Más opciones
                   </summary>
                   <div className="mt-3 space-y-3">
@@ -317,7 +322,7 @@ export function IibbSegmentPanel({
                             </span>
                             <button
                               type="button"
-                              className="font-semibold text-primary hover:underline"
+                              className="font-medium text-primary hover:underline"
                               onClick={() => setDetailId(v.id)}
                             >
                               Ver
@@ -359,14 +364,14 @@ function Step({
   return (
     <li className="flex gap-3">
       <span
-        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
           done ? "bg-emerald-600 text-white" : "bg-primary/10 text-primary"
         }`}
       >
         {done ? <Check size={14} /> : num}
       </span>
       <div className="min-w-0 flex-1 space-y-2">
-        <div className="text-sm font-semibold">{title}</div>
+        <div className="text-sm font-medium">{title}</div>
         {children}
       </div>
     </li>
@@ -377,7 +382,7 @@ function Total({ label, value, strong }: { label: string; value: string; strong?
   return (
     <div className="rounded-lg border bg-muted/30 px-3 py-2">
       <div className="text-[11px] text-muted-foreground">{label}</div>
-      <div className={`tabular-nums ${strong ? "text-base font-semibold" : "text-sm font-medium"}`}>
+      <div className={`tabular-nums ${strong ? "text-base font-medium" : "text-sm font-medium"}`}>
         {value}
       </div>
     </div>

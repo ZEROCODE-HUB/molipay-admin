@@ -5,7 +5,7 @@ import { BatchSimulationActions } from "./batch-simulation-actions";
 import { useBatchDetail } from "./use-batch-detail";
 import { Modal } from "@/shared/ui/modal";
 import { type BatchCredit } from "@/infrastructure/supabase/legacy/types";
-import { CheckCircle2, Download, Gavel, Receipt } from "lucide-react";
+import { CheckCircle2, Download, Gavel, Receipt, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { parseDateLocal } from "@/features/payment-links/batches.rules";
 
@@ -23,7 +23,7 @@ export function BatchDetail(props: {
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="sticky top-0 bg-card border-b px-6 py-4 flex justify-between items-start">
           <div className="min-w-0">
-            <h3 className="font-display text-lg font-semibold flex items-center gap-2">
+            <h3 className="font-display text-lg font-medium flex items-center gap-2">
               <Receipt size={18} /> Detalle del lote
             </h3>
             <p className="text-sm font-mono text-muted-foreground">
@@ -41,7 +41,7 @@ export function BatchDetail(props: {
               <Download size={18} />
             </button>
             <button onClick={onClose} className="p-1.5 hover:bg-muted rounded-md">
-              ✕
+              <X size={16} aria-hidden />
             </button>
           </div>
         </div>
@@ -63,7 +63,7 @@ export function BatchDetail(props: {
                     ? undefined
                     : (batch.motivoNoElegible ?? "No se puede acreditar todavía")
                 }
-                className="h-9 px-4 rounded-md text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50"
+                className="h-9 px-4 rounded-md text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50"
               >
                 <CheckCircle2 size={14} className="inline mr-1.5" /> Acreditar
               </button>
@@ -71,7 +71,7 @@ export function BatchDetail(props: {
             {batch.contracargos > 0 && (
               <Link
                 to="/admin/comercios/link-pago/contracargos"
-                className="h-9 px-4 rounded-md text-sm font-semibold bg-card border text-foreground hover:bg-muted inline-flex items-center"
+                className="h-9 px-4 rounded-md text-sm font-medium bg-card border text-foreground hover:bg-muted inline-flex items-center"
               >
                 <Gavel size={14} className="inline mr-1.5" /> Ver contracargo
               </Link>

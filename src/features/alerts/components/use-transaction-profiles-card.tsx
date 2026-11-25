@@ -1,20 +1,20 @@
 import { parseMoneyInput } from "@/shared/lib/money";
 import { userMessage } from "@/shared/lib/errors";
-import { useMemo,useState } from "react";
-import { keepPreviousData,useQuery,useQueryClient } from "@tanstack/react-query";
-import { Edit3,Trash2 } from "lucide-react";
+import { useMemo, useState } from "react";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Edit3, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { type Column,type TableServerFilters } from "@/shared/ui/data-table";
+import { type Column, type TableServerFilters } from "@/shared/ui/data-table";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
 import { LegajoCell } from "@/shared/ui/legajo-label";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import {
-deleteTransactionProfile,
-downloadCsv,
-listAllTransactionProfiles,
-listTransactionProfiles,
-saveTransactionProfile,
-type TransactionProfile,
+  deleteTransactionProfile,
+  downloadCsv,
+  listAllTransactionProfiles,
+  listTransactionProfiles,
+  saveTransactionProfile,
+  type TransactionProfile,
 } from "@/features/alerts/alert-rules.supabase";
 import { formatMoney } from "@/shared/lib/format";
 import { type Draft } from "@/features/alerts/transaction-profiles-card.types";

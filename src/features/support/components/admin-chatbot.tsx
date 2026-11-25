@@ -1,7 +1,7 @@
-import { useState,useRef,useEffect } from "react";
-import { MessageCircle,Bot,Send,X,User } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { MessageCircle, Bot, Send, X, User } from "lucide-react";
 import { KB } from "@/features/support/knowledge-base.data";
-import { KB_NAVIGATION,KB_ROUTES } from "@/features/support/kb-navigation.data";
+import { KB_NAVIGATION, KB_ROUTES } from "@/features/support/kb-navigation.data";
 
 type Message = { role: "user" | "bot"; text: string };
 
@@ -122,18 +122,18 @@ export function AdminChatbot() {
     <>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-moli-blue text-white shadow-lg flex items-center justify-center hover:bg-moli-blue-dark transition-all cursor-pointer"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-moli-blue text-white shadow-lg flex items-center justify-center hover:bg-moli-blue-dark transition-colors cursor-pointer"
         aria-label="Abrir chat"
       >
         {open ? <X size={24} /> : <MessageCircle size={24} />}
       </button>
 
       {open && (
-        <div className="fixed bottom-24 right-6 z-50 w-[calc(100vw-2rem)] max-w-[380px] h-[520px] max-h-[calc(100vh-8rem)] bg-card border rounded-xl shadow-2xl flex flex-col overflow-hidden">
+        <div className="fixed bottom-24 right-6 z-50 w-[calc(100vw-2rem)] max-w-[380px] h-[520px] max-h-[calc(100vh-8rem)] bg-card border rounded-lg shadow-2xl flex flex-col overflow-hidden">
           <div className="bg-moli-blue text-white px-4 py-3 flex items-center gap-3 shrink-0">
             <Bot size={20} />
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-semibold">Asistente Moli</div>
+              <div className="text-sm font-medium">Asistente Moli</div>
               <div className="text-[11px] text-white/70">Soporte administrativo</div>
             </div>
             <button
@@ -217,7 +217,7 @@ export function AdminChatbot() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Escribí tu consulta..."
+              placeholder="Escribí tu consulta"
               className="flex-1 h-10 px-3 rounded-md border border-input bg-card text-sm outline-none focus:ring-2 focus:ring-ring/40 focus:border-ring"
             />
             <button

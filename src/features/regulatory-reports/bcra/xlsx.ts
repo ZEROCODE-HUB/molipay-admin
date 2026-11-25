@@ -9,7 +9,7 @@
 
 import * as XLSX from "xlsx";
 import type { RowRegistry } from "@/features/regulatory-reports/bcra/registry";
-import { ANCHO_CP,ANCHO_RAZON_SOCIAL } from "@/features/regulatory-reports/bcra/registry";
+import { ANCHO_CP, ANCHO_RAZON_SOCIAL } from "@/features/regulatory-reports/bcra/registry";
 
 /** Orden de columnas del padrón, tal como lo exige el régimen. */
 const COLUMNS_REGISTRY: (keyof RowRegistry)[] = [

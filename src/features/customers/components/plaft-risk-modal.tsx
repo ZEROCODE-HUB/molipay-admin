@@ -1,6 +1,6 @@
 import { Modal } from "@/shared/ui/modal";
-import { type EvaluacionRiskRow,type RiskPLD } from "@/features/customers/customers.supabase";
-import { useEffect,useState } from "react";
+import { type EvaluacionRiskRow, type RiskPLD } from "@/features/customers/customers.supabase";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 // ============================================================================
@@ -52,7 +52,7 @@ export function PlaftRiskModal({
     <Modal open onClose={() => undefined} size="custom" className="max-w-lg" dismissible={false}>
       <div className="min-h-0 flex-1 overflow-y-auto border p-6 space-y-4">
         <div>
-          <h3 className="font-display font-semibold text-lg">Nivel de riesgo PLAFT</h3>
+          <h3 className="font-display font-medium text-lg">Nivel de riesgo PLAFT</h3>
           <p className="text-xs text-muted-foreground mt-1">
             Legajo <span className="font-mono">{legajo}</span>. La evaluación vigente anterior se
             cierra automáticamente; toda la historia queda registrada.
@@ -67,7 +67,7 @@ export function PlaftRiskModal({
                 key={n}
                 type="button"
                 onClick={() => setLevel(n)}
-                className={`h-9 rounded-md border text-xs font-semibold transition-colors ${
+                className={`h-9 rounded-md border text-xs font-medium transition-colors ${
                   nivel === n
                     ? n === "bajo"
                       ? "bg-emerald-500 text-white border-emerald-500"
@@ -76,7 +76,7 @@ export function PlaftRiskModal({
                         : n === "alto"
                           ? "bg-orange-500 text-white border-orange-500"
                           : "bg-red-500 text-white border-red-500"
-                    : "bg-card hover:bg-accent text-foreground"
+                    : "bg-card hover:bg-muted text-foreground"
                 }`}
               >
                 {n.charAt(0).toUpperCase() + n.slice(1)}
@@ -117,7 +117,7 @@ export function PlaftRiskModal({
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="h-9 rounded-md border border-input bg-card px-3 text-sm font-medium hover:bg-accent disabled:opacity-50"
+            className="h-9 rounded-md border border-input bg-card px-3 text-sm font-medium hover:bg-muted disabled:opacity-50"
           >
             Cancelar
           </button>

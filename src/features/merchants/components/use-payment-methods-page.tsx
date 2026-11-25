@@ -1,18 +1,18 @@
-import { useState,useEffect } from "react";
-import { Edit3,Eye } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Edit3, Eye } from "lucide-react";
 import { type Column } from "@/shared/ui/data-table";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
 import { Badge } from "@/shared/ui/badge";
 import {
-listBrands,
-createBrand,
-updateBrand,
-deleteBrand,
-type Brand,
+  listBrands,
+  createBrand,
+  updateBrand,
+  deleteBrand,
+  type Brand,
 } from "@/features/merchants/card-brands.supabase";
 import { toast } from "sonner";
 import { type MethodPaymentForm } from "@/features/merchants/payment-methods.types";
-import { KINDS_METHOD,STATUSES } from "@/features/merchants/payment-methods.rules";
+import { KINDS_METHOD, STATUSES } from "@/features/merchants/payment-methods.rules";
 
 /** Estado y acciones de PaymentMethodsPage: el componente solo dibuja. */
 export function usePaymentMethodsPage() {
@@ -84,7 +84,7 @@ export function usePaymentMethodsPage() {
       label: "Nombre",
       sortable: true,
       filterable: true,
-      render: (r) => <span className="font-semibold">{r.nombre}</span>,
+      render: (r) => <span className="font-medium">{r.nombre}</span>,
     },
     {
       key: "tipo",
@@ -104,7 +104,7 @@ export function usePaymentMethodsPage() {
     },
     {
       key: "diasHabiles",
-      label: "Días háb.",
+      label: "Dias háb.",
       sortable: true,
       render: (r) => <span className="font-mono">{r.diasHabilesAcreditacion}</span>,
     },

@@ -1,4 +1,4 @@
-import type { StatusMovement,Movement } from "@/infrastructure/supabase/legacy/types";
+import type { StatusMovement, Movement } from "@/infrastructure/supabase/legacy/types";
 
 export interface StatusResuelto {
   /** Código legible del estado (p. ej. "APROBADO"). Nunca es un id numérico suelto. */

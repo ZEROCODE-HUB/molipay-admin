@@ -1,5 +1,5 @@
 import { Search } from "lucide-react";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import type { SubaccountKind } from "@/features/customers/subaccounts.supabase";
 import { KIND_SUBACCOUNT_META } from "@/features/customers/customer-cvu.rules";
@@ -42,7 +42,7 @@ export function NewCvuDialog({
       open={showNew}
       onClose={() => setShowNew(false)}
       title="Nuevo CVU"
-      description="Crear CVU asociado a un usuario existente (búsqueda rápida por email, funciona con miles)."
+      description="Crear CVU asociado a un usuario existente (búsqueda rápida por email, funciona con miles)"
       onSubmit={create}
       submitLabel={saving ? "Creando..." : "Crear CVU"}
     >
@@ -62,7 +62,7 @@ export function NewCvuDialog({
             }}
             onFocus={() => setFormOpen(true)}
             onBlur={() => setTimeout(() => setFormOpen(false), 150)}
-            placeholder="Buscar por email, legajo o nombre..."
+            placeholder="Buscar por email, legajo o nombre"
             className="pl-9"
             autoComplete="off"
           />
@@ -79,7 +79,7 @@ export function NewCvuDialog({
                   setFormSearch(c.correo);
                   setFormOpen(false);
                 }}
-                className="w-full text-left px-3 py-2 text-sm hover:bg-accent flex flex-col"
+                className="w-full text-left px-3 py-2 text-sm hover:bg-muted flex flex-col"
               >
                 <span className="font-medium">{c.correo}</span>
                 <span className="text-xs text-muted-foreground font-mono">

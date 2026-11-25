@@ -1,17 +1,17 @@
-import { useEffect,useMemo,useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import type { PermissionCode } from "../permission-codes";
-import type { PermissionModule,Role } from "../rbac.types";
+import type { PermissionModule, Role } from "../rbac.types";
 import {
-useCan,
-usePermissionCatalog,
-useRoleActions,
-useRolePermissions,
-useRoles,
+  useCan,
+  usePermissionCatalog,
+  useRoleActions,
+  useRolePermissions,
+  useRoles,
 } from "../rbac.hooks";
 import { userMessage } from "@/shared/lib/errors";
 import { useConfirm } from "@/shared/ui/confirm-provider";
-import { sameSet,buildMatrix } from "@/features/rbac/roles.rules";
+import { sameSet, buildMatrix } from "@/features/rbac/roles.rules";
 
 /** Estado y acciones de RolesPage: el componente solo dibuja. */
 export function useRolesPage() {

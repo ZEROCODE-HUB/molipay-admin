@@ -1,7 +1,7 @@
 import { ErrorNotice } from "@/shared/ui/error-notice";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { LogIn,Eye,EyeOff,Mail,Lock,ShieldCheck } from "lucide-react";
+import { LogIn, Eye, EyeOff, Mail, Lock, ShieldCheck } from "lucide-react";
 import { MollyLogo } from "@/shared/ui/molly-logo";
 import { useDemoMode } from "@/app/demo-mode";
 import { applyServerErrors } from "@/shared/forms/apply-server-errors";
@@ -58,7 +58,7 @@ export function LoginPage() {
           <div className="flex justify-center mb-4">
             <MollyLogo size={44} variant="light" />
           </div>
-          <h1 className="font-display text-2xl md:text-3xl font-semibold text-white tracking-tight">
+          <h1 className="font-display text-2xl md:text-3xl font-medium text-white tracking-tight">
             Panel de Administración
           </h1>
           <p className="text-base text-white/50 mt-2">Inicia sesión para continuar.</p>
@@ -91,7 +91,7 @@ export function LoginPage() {
           />
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
             <div>
-              <label htmlFor="email" className="block text-xs font-semibold text-foreground mb-1.5">
+              <label htmlFor="email" className="block text-xs font-medium text-foreground mb-1.5">
                 Correo electrónico
               </label>
               <div className="relative">
@@ -107,7 +107,7 @@ export function LoginPage() {
                   aria-describedby="email-error"
                   placeholder="admin@moli.com"
                   autoComplete="email"
-                  className="w-full h-11 pl-9 pr-3.5 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground/50 outline-none transition-all duration-200 focus:border-ring focus:ring-2 focus:ring-ring/20"
+                  className="w-full h-11 pl-9 pr-3.5 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground/50 outline-none transition-colors duration-200 focus:border-ring focus:ring-2 focus:ring-ring/20"
                 />
               </div>
               <FieldError id="email-error" message={errors.email?.message} />
@@ -116,7 +116,7 @@ export function LoginPage() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-xs font-semibold text-foreground mb-1.5"
+                className="block text-xs font-medium text-foreground mb-1.5"
               >
                 Contraseña
               </label>
@@ -133,7 +133,7 @@ export function LoginPage() {
                   aria-describedby="password-error"
                   placeholder="Ingresa tu contraseña"
                   autoComplete="current-password"
-                  className="w-full h-11 pl-9 pr-10 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground/50 outline-none transition-all duration-200 focus:border-ring focus:ring-2 focus:ring-ring/20"
+                  className="w-full h-11 pl-9 pr-10 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground/50 outline-none transition-colors duration-200 focus:border-ring focus:ring-2 focus:ring-ring/20"
                 />
                 <button
                   type="button"
@@ -156,7 +156,7 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full h-11 rounded-lg bg-primary text-primary-foreground text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all duration-200 hover:bg-moli-red-dark active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full h-11 rounded-lg bg-primary text-primary-foreground text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors duration-200 hover:bg-moli-red-dark active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {isSubmitting ? (
                 <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -172,9 +172,7 @@ export function LoginPage() {
           <div className="mt-6 flex flex-col items-center gap-4 pt-4 border-t border-gray-100">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-muted">
               <ShieldCheck size={12} className="text-moli-blue" />
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-moli-blue">
-                Registrado ante BCRA
-              </span>
+              <span className="text-[11px] font-medium text-moli-blue">Registrado ante BCRA</span>
             </div>
             <p className="text-center text-[11px] text-muted-foreground leading-relaxed">
               Solo administradores autorizados.

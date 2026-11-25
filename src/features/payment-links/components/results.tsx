@@ -11,6 +11,7 @@ import { Amount, date } from "@/features/payment-links/components/credits-common
 import { BtnOutline } from "@/shared/ui/button";
 import { RotateCcw } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 export function Results({
   ejecucionId: executionId,
@@ -33,7 +34,7 @@ export function Results({
   return (
     <Card className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold">Resultados</h3>
+        <h3 className="font-medium">Resultados</h3>
         <div className="flex flex-wrap gap-2 text-xs">
           <Badge tone="success">Acreditados: {account("acreditado")}</Badge>
           <Badge tone="danger">Con error: {account("error")}</Badge>
@@ -63,12 +64,12 @@ export function Results({
         )}
       </div>
       {q.isLoading ? (
-        <p className="text-sm text-muted-foreground">Cargando…</p>
+        <LoadingLines label="Cargando…" />
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-xs text-muted-foreground">
-              <tr className="text-left">
+              <tr className="">
                 <th className="py-1.5 pr-2 w-8" />
                 <th className="py-1.5 pr-3">Lote</th>
                 <th className="py-1.5 pr-3">Bandera</th>

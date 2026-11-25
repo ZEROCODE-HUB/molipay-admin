@@ -1,5 +1,4 @@
 import { StatusMessage } from "@/shared/ui/status-message";
-import { LoadingBlock } from "@/shared/ui/loading-block";
 import { Inbox } from "lucide-react";
 import { DataTable } from "@/shared/ui/data-table";
 import { ActionsDropdown } from "@/shared/ui/actions-dropdown";
@@ -49,18 +48,18 @@ export function CvuTable({
 >) {
   return (
     <>
-      {isLoading ? (
-        <LoadingBlock label="Cargando CVU…" />
-      ) : isError ? (
+      {isError ? (
         <StatusMessage kind="error" message={err?.message ?? "Error"} onRetry={() => refetch()} />
-      ) : rows.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
+      ) : !isLoading && rows.length === 0 ? (
+        <div className="flex flex-col items-center gap-3 rounded-lg border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
           <Inbox size={28} />
           <p>No hay CVU que coincidan.</p>
         </div>
       ) : (
         <>
           <DataTable
+            loading={isLoading}
+            refreshing={isFetching && !isLoading}
             columns={columns}
             data={rows.map((r) => ({
               ...r,

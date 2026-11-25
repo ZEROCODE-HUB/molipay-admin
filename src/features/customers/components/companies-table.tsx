@@ -59,7 +59,8 @@ export function CompaniesTable({
         data={data}
         keyExtractor={(r) => r.legajo}
         actions={(r) => <ActionsDropdown actions={getActions(r)} />}
-        loading={isLoading || isRefreshing}
+        loading={isLoading}
+        refreshing={isRefreshing || (isFetching && !isLoading)}
         emptyMessage="No hay personas jurídicas que coincidan con la búsqueda."
         hidePagination
         showGlobalFilter={false}

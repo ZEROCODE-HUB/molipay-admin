@@ -26,7 +26,7 @@ export function ReportsBCRA() {
               key={k}
               type="button"
               onClick={() => setTab(k)}
-              className={`px-3 h-8 rounded-md text-xs font-semibold transition-colors ${
+              className={`px-3 h-8 rounded-md text-xs font-medium transition-colors ${
                 tab === k
                   ? "bg-card shadow-sm text-foreground"
                   : "text-muted-foreground hover:text-foreground"

@@ -1,11 +1,11 @@
-import { useCallback,useContext } from "react";
-import { useQuery,useQueryClient } from "@tanstack/react-query";
+import { useCallback, useContext } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { rbacRepository } from "@/app/dependencies";
 import { useAuth } from "@/features/auth/auth.hooks";
 import { LEGACY_PERMISSION_MAP } from "./permission-codes";
-import { PermissionsContext,type PermissionsContextValue } from "./permissions-context";
-import { createRbacQueries,rbacKeys } from "./rbac.queries";
-import type { LegacyAction,RoleInput } from "./rbac.types";
+import { PermissionsContext, type PermissionsContextValue } from "./permissions-context";
+import { createRbacQueries, rbacKeys } from "./rbac.queries";
+import type { LegacyAction, RoleInput } from "./rbac.types";
 
 const rbacQueries = createRbacQueries(rbacRepository);
 

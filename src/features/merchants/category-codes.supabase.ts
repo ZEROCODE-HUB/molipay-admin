@@ -2,11 +2,11 @@ import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import { toCodeCategory } from "@/infrastructure/supabase/legacy/mappers";
 import type {
-CodeCategory,
-CodeCategoryInput,
-CodeCategoryRow,
-Page,
-Pagination,
+  CodeCategory,
+  CodeCategoryInput,
+  CodeCategoryRow,
+  Page,
+  Pagination,
 } from "@/infrastructure/supabase/legacy/types";
 import { escapeLike } from "@/infrastructure/supabase/query-helpers";
 

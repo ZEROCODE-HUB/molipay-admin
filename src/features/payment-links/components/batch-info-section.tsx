@@ -22,7 +22,7 @@ export function BatchInfoSection({
         <div className="text-xs text-muted-foreground flex items-center gap-1">
           <Calendar size={12} /> {esDelFile(batch) ? "Fecha de pago Payway" : "Fecha estimada"}
         </div>
-        <div className="font-mono font-semibold mt-1">
+        <div className="font-mono font-medium mt-1">
           {parseDateLocal(batch.fecha).toLocaleDateString("es-AR")}
         </div>
         <div className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
@@ -41,7 +41,7 @@ export function BatchInfoSection({
         <div className="text-xs text-muted-foreground flex items-center gap-1">
           <Store size={12} /> Comercio
         </div>
-        <div className="font-semibold mt-1 truncate">
+        <div className="font-medium mt-1 truncate">
           {batch.comercio?.nombreComercio ?? batch.comercio?.usuario ?? "—"}
         </div>
         <div className="font-mono text-xs text-muted-foreground">
@@ -50,7 +50,7 @@ export function BatchInfoSection({
       </Card>
       <Card className="p-3">
         <div className="text-xs text-muted-foreground">Bandera</div>
-        <div className="font-semibold mt-1">{batch.bandera}</div>
+        <div className="font-medium mt-1">{batch.bandera}</div>
         <div className="text-xs text-muted-foreground">
           {esInstallments ? `${batch.cuotas} cuotas` : "Pago único"}
         </div>

@@ -1,7 +1,7 @@
-import { fmtPct,type Desglose } from "@/shared/lib/fee-schedule";
+import { fmtPct, type Desglose } from "@/shared/lib/fee-schedule";
 import { formatMoney } from "@/shared/lib/format";
 import { type Column } from "@/shared/ui/data-table";
-import { LEGAJO_TOOLTIP,LegajoCell } from "@/shared/ui/legajo-label";
+import { LegajoCell } from "@/shared/ui/legajo-label";
 import { Badge } from "@/shared/ui/badge";
 import { type Fee } from "@/features/customers/customer-fees.types";
 import { KINDS_FEE_USERS } from "@/features/customers/customer-fees.rules";
@@ -9,7 +9,7 @@ import { KINDS_FEE_USERS } from "@/features/customers/customer-fees.rules";
 export function DesglosePreview({ desglose }: { desglose: Desglose }) {
   return (
     <div className="rounded-lg border border-border bg-muted/30 p-3 space-y-1.5 text-sm">
-      <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <div className="text-xs font-medium text-muted-foreground">
         Desglose del cobro (sobre $ 100.000 de operación)
       </div>
       <div className="flex justify-between">
@@ -20,7 +20,7 @@ export function DesglosePreview({ desglose }: { desglose: Desglose }) {
         <span className="text-muted-foreground">Impuesto ({desglose.porcentajeImpuesto}%)</span>
         <span className="font-mono tabular-nums">{formatMoney(desglose.impuesto)}</span>
       </div>
-      <div className="flex justify-between border-t border-border pt-1.5 font-semibold">
+      <div className="flex justify-between border-t border-border pt-1.5 font-medium">
         <span>Monto cobrado al cliente</span>
         <span className="font-mono tabular-nums">{formatMoney(desglose.total)}</span>
       </div>
@@ -30,38 +30,32 @@ export function DesglosePreview({ desglose }: { desglose: Desglose }) {
 
 export const columns: Column<Fee>[] = [
   {
-    key: "legajo",
-    label: "Legajo",
-    hint: LEGAJO_TOOLTIP,
-    filterable: true,
-    render: (r) => <LegajoCell legajo={r.legajo} />,
-  },
-  { key: "correo", label: "Usuario", filterable: true, render: (r) => r.correo },
-  {
     key: "cvu",
-    label: "Alcance / CVU",
+    label: "CVU",
     minWidth: 220,
     render: (r) =>
-      r.subcuentaId ? (
-        <div className="flex flex-col gap-0.5">
-          <Badge tone="warn">CVU</Badge>
-          <span className="font-mono tabular-nums text-xs">{r.cvu ?? "CVU sin número"}</span>
-        </div>
+      r.cvu ? (
+        <span className="font-mono text-xs tabular-nums text-foreground">{r.cvu}</span>
       ) : (
-        <div className="flex flex-col gap-0.5">
-          <Badge tone="neutral">Toda la cuenta</Badge>
-          <span className="text-[11px] text-muted-foreground">Respaldo de todos sus CVU</span>
-        </div>
+        <span className="text-xs text-muted-foreground">
+          {r.subcuentaId ? "CVU sin número" : "Sin CVU todavía"}
+        </span>
       ),
   },
   {
-    key: "cuit",
-    label: "CUIT",
-    render: (r) => <span className="font-mono tabular-nums">{r.cuit}</span>,
+    key: "legajo",
+    label: "Cliente",
+    minWidth: 200,
+    render: (r) => (
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <LegajoCell legajo={r.legajo} />
+        <span className="truncate text-xs text-muted-foreground">{r.correo}</span>
+      </div>
+    ),
   },
   {
     key: "operacion",
-    label: "Código de operación",
+    label: "Código",
     filterable: true,
     render: (r) => <span className="font-mono tabular-nums">{r.operacion}</span>,
   },

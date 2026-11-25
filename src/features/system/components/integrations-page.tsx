@@ -1,6 +1,6 @@
 import { LoadingBlock } from "@/shared/ui/loading-block";
 import { useIntegrationsPage } from "@/features/system/components/use-integrations-page";
-import { AlertTriangle,ShieldCheck } from "lucide-react";
+import { AlertTriangle, ShieldCheck } from "lucide-react";
 import { healthMeta } from "@/features/system/integrations.rules";
 import { Card } from "@/shared/ui/card";
 import { Badge } from "@/shared/ui/badge";
@@ -17,17 +17,17 @@ export function IntegrationsPage() {
     }
     if (isError) {
       return (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-red-200 bg-red-50 px-6 py-12 text-center text-sm text-red-700">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-red-200 bg-red-50 px-6 py-12 text-center text-sm text-red-700">
           <AlertTriangle size={28} />
           <div>
-            <p className="font-semibold">Error al cargar integraciones</p>
+            <p className="font-medium">Error al cargar integraciones</p>
           </div>
         </div>
       );
     }
     if (isEmpty) {
       return (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
           <ShieldCheck size={28} />
           <p>No hay integraciones configuradas.</p>
         </div>
@@ -43,7 +43,7 @@ export function IntegrationsPage() {
             <Card key={i.id} className="flex flex-col gap-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="font-display font-semibold text-base text-foreground truncate">
+                  <h3 className="font-display font-medium text-base text-foreground truncate">
                     {i.nombre}
                   </h3>
                   <div className="font-mono text-[11px] text-muted-foreground mt-0.5 truncate">
@@ -68,22 +68,18 @@ export function IntegrationsPage() {
 
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div className="rounded-lg bg-muted/50 p-3">
-                  <div className="text-[11px] text-muted-foreground uppercase tracking-wide">
-                    Última ejecución
-                  </div>
+                  <div className="text-[11px] text-muted-foreground">Última ejecución</div>
                   <div className="font-mono text-xs tabular-nums mt-1">{i.ultimaEjecucion}</div>
                 </div>
                 <div className="rounded-lg bg-muted/50 p-3">
-                  <div className="text-[11px] text-muted-foreground uppercase tracking-wide">
-                    Próxima ejecución
-                  </div>
+                  <div className="text-[11px] text-muted-foreground">Próxima ejecución</div>
                   <div className="font-mono text-xs tabular-nums mt-1">{i.proximaEjecucion}</div>
                 </div>
               </div>
 
               <div className="flex items-center justify-between border-t border-border pt-3">
                 <span className="text-xs text-muted-foreground">Ejecuciones totales</span>
-                <span className="font-display text-lg font-semibold tabular-nums">
+                <span className="font-display text-lg font-medium tabular-nums">
                   {i.ejecuciones.toLocaleString()}
                 </span>
               </div>

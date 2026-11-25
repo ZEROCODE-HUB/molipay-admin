@@ -1,44 +1,43 @@
-import { LoadingBlock } from "@/shared/ui/loading-block";
-import { useMemo,useState } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import {
-Ban,
-CheckCircle2,
-Eye,
-KeyRound,
-PauseCircle,
-Play,
-RotateCcw,
-ShieldCheck,
-XCircle,
+  Ban,
+  CheckCircle2,
+  Eye,
+  KeyRound,
+  PauseCircle,
+  Play,
+  RotateCcw,
+  ShieldCheck,
+  XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
 import { PermissionGuard } from "@/features/rbac/access-gate";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { formatDateTime } from "@/shared/lib/format";
-import { isAppError,userMessage } from "@/shared/lib/errors";
-import { ActionsDropdown,type ActionItem } from "@/shared/ui/actions-dropdown";
+import { isAppError, userMessage } from "@/shared/lib/errors";
+import { ActionsDropdown, type ActionItem } from "@/shared/ui/actions-dropdown";
 import { Badge } from "@/shared/ui/badge";
 import { BtnOutline } from "@/shared/ui/button";
 import { useConfirm } from "@/shared/ui/confirm-provider";
-import { DataTable,type Column } from "@/shared/ui/data-table";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
+import { DataTable, type Column } from "@/shared/ui/data-table";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
 import { PageHeader } from "@/shared/ui/page-header";
 import { StatusMessage } from "@/shared/ui/status-message";
 import {
-useApiIntegrations,
-useCanManageExternalApis,
-useExternalApiActions,
+  useApiIntegrations,
+  useCanManageExternalApis,
+  useExternalApiActions,
 } from "../external-apis.hooks";
 import {
-ENVIRONMENT_LABEL,
-INTEGRATION_STATUS_FILTER,
-INTEGRATION_STATUS_LABEL,
-REASON_ACTION_COPY,
-integrationStatusTone,
-reasonActionDescription,
+  ENVIRONMENT_LABEL,
+  INTEGRATION_STATUS_FILTER,
+  INTEGRATION_STATUS_LABEL,
+  REASON_ACTION_COPY,
+  integrationStatusTone,
+  reasonActionDescription,
 } from "../external-apis.rules";
-import type { ApiIntegration,IntegrationStatus,ReasonAction } from "../external-apis.types";
+import type { ApiIntegration, IntegrationStatus, ReasonAction } from "../external-apis.types";
 import { IntegrationDetailModal } from "./integration-detail-modal";
 import { ReasonDialog } from "./reason-dialog";
 
@@ -65,7 +64,7 @@ const columns: Column<ApiIntegration>[] = [
         <Badge tone={integrationStatusTone(r.status)}>{INTEGRATION_STATUS_LABEL[r.status]}</Badge>
         {r.status === "suspended" && r.suspensionReason && (
           <div
-            className="mt-0.5 max-w-[200px] truncate text-[10px] text-red-700"
+            className="mt-0.5 max-w-[200px] truncate text-[11px] text-red-700"
             title={r.suspensionReason}
           >
             {r.suspensionReason}
@@ -87,7 +86,7 @@ const columns: Column<ApiIntegration>[] = [
               <span
                 className={
                   k.environment === "production"
-                    ? "font-semibold text-emerald-700"
+                    ? "font-medium text-emerald-700"
                     : "text-muted-foreground"
                 }
               >
@@ -115,7 +114,7 @@ const columns: Column<ApiIntegration>[] = [
   },
   {
     key: "lastUsedAt",
-    label: "Último uso",
+    label: "Ultimo uso",
     sortable: true,
     render: (r) => (
       <span className="font-mono text-xs tabular-nums">{formatDateTime(r.lastUsedAt)}</span>
@@ -257,18 +256,18 @@ export function CredentialsPage() {
     <PermissionGuard recurso="apis_externas">
       <PageHeader
         title="Credenciales de API"
-        description="Integraciones de los comercios con la API de MoliPay: Sandbox, pase a producción, suspensión y revocación."
+        description="Integraciones de los comercios con la API: sandbox, producción, suspensión y revocación"
       />
 
       {pending.length > 0 && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           <span className="flex items-center gap-2">
             <ShieldCheck size={16} /> {pending.length} comercio(s) esperan la aprobación del pase a
             producción: <b>{pending.map((p) => p.merchantName).join(", ")}</b>
           </span>
           <button
             type="button"
-            className="text-xs font-semibold underline"
+            className="text-xs font-medium underline"
             onClick={() => setStatusFilter("pending_production")}
           >
             Ver solicitudes
@@ -276,14 +275,14 @@ export function CredentialsPage() {
         </div>
       )}
 
-      <div className="mb-4 flex flex-wrap items-end gap-3">
+      <div className="mb-3 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-card p-3">
         <div className="min-w-[200px] flex-1">
           <Label htmlFor="buscar">Buscar</Label>
           <Input
             id="buscar"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Comercio o legajo…"
+            placeholder="Comercio o legajo"
           />
         </div>
         <div>
@@ -306,9 +305,7 @@ export function CredentialsPage() {
         </BtnOutline>
       </div>
 
-      {query.isPending ? (
-        <LoadingBlock label="Cargando credenciales…" />
-      ) : query.isError ? (
+      {query.isError ? (
         <StatusMessage
           kind={
             isAppError(query.error) && query.error.kind === "permission" ? "permission" : "error"
@@ -317,7 +314,7 @@ export function CredentialsPage() {
           message={userMessage(query.error)}
           onRetry={() => void query.refetch()}
         />
-      ) : rows.length === 0 ? (
+      ) : !query.isPending && rows.length === 0 ? (
         <StatusMessage
           kind="empty"
           message={
@@ -328,6 +325,8 @@ export function CredentialsPage() {
         />
       ) : (
         <DataTable
+          loading={query.isPending}
+          refreshing={query.isFetching && !query.isPending}
           columns={columns}
           data={rows}
           keyExtractor={(r) => r.id}

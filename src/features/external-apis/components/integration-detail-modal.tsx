@@ -1,28 +1,29 @@
-import { useState,type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { formatDateTime } from "@/shared/lib/format";
 import { userMessage } from "@/shared/lib/errors";
 import { Badge } from "@/shared/ui/badge";
 import { BtnOutline } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
-import { Modal,ModalBody,ModalFooter,ModalHeader,useModalTitleId } from "@/shared/ui/modal";
-import { useApiIntegrationDetail,useExternalApiActions } from "../external-apis.hooks";
+import { Modal, ModalBody, ModalFooter, ModalHeader, useModalTitleId } from "@/shared/ui/modal";
+import { useApiIntegrationDetail, useExternalApiActions } from "../external-apis.hooks";
 import {
-DELIVERY_STATUS_LABEL,
-ENVIRONMENT_LABEL,
-INTEGRATION_STATUS_LABEL,
-deliveryStatusTone,
-historyStatusLabel,
-httpStatusClass,
-integrationStatusTone,
+  DELIVERY_STATUS_LABEL,
+  ENVIRONMENT_LABEL,
+  INTEGRATION_STATUS_LABEL,
+  deliveryStatusTone,
+  historyStatusLabel,
+  httpStatusClass,
+  integrationStatusTone,
 } from "../external-apis.rules";
 import type { IntegrationDetail } from "../external-apis.types";
 import { ReasonDialog } from "./reason-dialog";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 function Field({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div>
-      <div className="text-xs uppercase tracking-wide text-muted-foreground">{label}</div>
+      <div className="text-xs text-muted-foreground">{label}</div>
       <div className="mt-0.5 font-medium">{value}</div>
     </div>
   );
@@ -31,9 +32,7 @@ function Field({ label, value }: { label: string; value: ReactNode }) {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Card className="p-5">
-      <h4 className="mb-3 font-display text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {title}
-      </h4>
+      <h4 className="mb-3 font-display text-xs font-medium text-muted-foreground">{title}</h4>
       {children}
     </Card>
   );
@@ -95,7 +94,7 @@ function KeysSection({
       ) : (
         <table className="w-full text-sm">
           <thead className="text-xs text-muted-foreground">
-            <tr className="text-left">
+            <tr className="">
               <th className="py-1.5 pr-3">Ambiente</th>
               <th className="py-1.5 pr-3">API Key</th>
               <th className="py-1.5 pr-3">Secret</th>
@@ -116,7 +115,7 @@ function KeysSection({
                     {k.active ? "Activa" : "Revocada"}
                   </Badge>
                   {k.revokedReason && (
-                    <div className="text-[10px] text-muted-foreground">{k.revokedReason}</div>
+                    <div className="text-[11px] text-muted-foreground">{k.revokedReason}</div>
                   )}
                 </td>
                 <td className="py-1.5 pr-3 text-xs">{formatDateTime(k.createdAt)}</td>
@@ -180,7 +179,7 @@ function WebhooksSection({ detail, canManage }: { detail: IntegrationDetail; can
       {detail.deliveries.length > 0 && (
         <table className="mt-4 w-full text-xs">
           <thead className="text-muted-foreground">
-            <tr className="text-left">
+            <tr className="">
               <th className="py-1 pr-3">Fecha</th>
               <th className="py-1 pr-3">Evento</th>
               <th className="py-1 pr-3">Ambiente</th>
@@ -235,7 +234,7 @@ function RequestLogsSection({ logs }: { logs: IntegrationDetail["logs"] }) {
         <div className="max-h-72 overflow-y-auto">
           <table className="w-full text-xs">
             <thead className="sticky top-0 bg-card text-muted-foreground">
-              <tr className="text-left">
+              <tr className="">
                 <th className="py-1 pr-3">Fecha</th>
                 <th className="py-1 pr-3">Ambiente</th>
                 <th className="py-1 pr-3">Método</th>
@@ -253,10 +252,10 @@ function RequestLogsSection({ logs }: { logs: IntegrationDetail["logs"] }) {
                   <td className="py-1 pr-3">
                     {l.environment ? ENVIRONMENT_LABEL[l.environment] : "—"}
                   </td>
-                  <td className="py-1 pr-3 font-bold">{l.method}</td>
+                  <td className="py-1 pr-3 font-medium">{l.method}</td>
                   <td className="py-1 pr-3 font-mono">{l.path}</td>
                   <td
-                    className={`py-1 pr-3 text-right font-mono font-semibold ${httpStatusClass(l.status)}`}
+                    className={`py-1 pr-3 text-right font-mono font-medium ${httpStatusClass(l.status)}`}
                   >
                     {l.status}
                   </td>
@@ -323,7 +322,7 @@ export function IntegrationDetailModal({
       />
       <ModalBody className="space-y-5">
         {query.isPending ? (
-          <p className="text-sm text-muted-foreground">Cargando…</p>
+          <LoadingLines label="Cargando…" />
         ) : query.isError || !detail ? (
           <p className="text-sm text-red-700">
             {userMessage(query.error, "No se pudo cargar el detalle.")}

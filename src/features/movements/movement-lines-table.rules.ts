@@ -1,8 +1,8 @@
-import { KINDS_LINE,type KindLine } from "@/features/movements/movement-lines.supabase";
+import { KINDS_LINE, type KindLine } from "@/features/movements/movement-lines.supabase";
 import { formatMoney } from "@/shared/lib/format";
 import {
-type Movement as MovimientoDB,
-type StatusMovement,
+  type Movement as MovimientoDB,
+  type StatusMovement,
 } from "@/infrastructure/supabase/legacy/types";
 import { type Movimiento } from "@/features/movements/components/movement-detail";
 import { resolverStatusMovement } from "@/features/movements/statuses";

@@ -1,5 +1,5 @@
 import { Modal } from "@/shared/ui/modal";
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import { moneyInputToNumber } from "@/shared/lib/money";
 import { createPortal } from "react-dom";
 
@@ -66,7 +66,7 @@ export function PlaftProfileModal({
     <Modal open onClose={() => undefined} size="custom" className="max-w-lg" dismissible={false}>
       <div className="min-h-0 flex-1 overflow-y-auto border p-6 space-y-4">
         <div>
-          <h3 className="font-display font-semibold text-lg">Límites operativos declarados</h3>
+          <h3 className="font-display font-medium text-lg">Límites operativos declarados</h3>
           <p className="text-xs text-muted-foreground mt-1">
             Cliente <span className="font-mono">{customerId.slice(0, 8)}…</span> · CUIT {cuit}
           </p>
@@ -122,7 +122,7 @@ export function PlaftProfileModal({
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="h-9 rounded-md border border-input bg-card px-3 text-sm font-medium hover:bg-accent disabled:opacity-50"
+            className="h-9 rounded-md border border-input bg-card px-3 text-sm font-medium hover:bg-muted disabled:opacity-50"
           >
             Cancelar
           </button>

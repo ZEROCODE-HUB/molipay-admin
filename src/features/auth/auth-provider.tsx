@@ -1,7 +1,7 @@
-import { useCallback,useEffect,useMemo,useState,type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { authClient } from "@/app/dependencies";
 import type { AuthUser } from "@/infrastructure/auth/auth-client";
-import { AuthContext,type AuthContextValue } from "./auth-context";
+import { AuthContext, type AuthContextValue } from "./auth-context";
 
 /**
  * Sesion del backoffice (via AuthClient). Los datos del usuario del backoffice

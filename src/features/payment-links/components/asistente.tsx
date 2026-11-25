@@ -140,7 +140,7 @@ export function Asistente() {
         <div className="space-y-4">
           {rev.omitidos.length > 0 && (
             <Card className="border-amber-300 text-sm">
-              <div className="font-semibold mb-1 flex items-center gap-1.5">
+              <div className="font-medium mb-1 flex items-center gap-1.5">
                 <AlertTriangle size={14} /> {rev.omitidos.length} lote(s) quedaron fuera (dejaron de
                 ser elegibles)
               </div>
@@ -158,7 +158,7 @@ export function Asistente() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-muted/50 text-xs text-muted-foreground">
-                  <tr className="text-left">
+                  <tr className="">
                     <th className="px-3 py-2">Comercio</th>
                     <th className="px-3 py-2 text-right">Lotes</th>
                     <th className="px-3 py-2">Banderas</th>
@@ -188,7 +188,7 @@ export function Asistente() {
                         className={fuera ? "opacity-40" : alert ? "bg-amber-50/60" : ""}
                       >
                         <td className="px-3 py-2">
-                          <div className="text-sm font-semibold">{c.comercio}</div>
+                          <div className="text-sm font-medium">{c.comercio}</div>
                           <div className="text-[11px] font-mono text-muted-foreground">
                             {c.legajo}
                           </div>
@@ -248,7 +248,7 @@ export function Asistente() {
 
           <div className="grid lg:grid-cols-2 gap-4">
             <Card className="space-y-2 text-sm">
-              <h3 className="font-semibold">Resumen</h3>
+              <h3 className="font-medium">Resumen</h3>
               <Line
                 l="Lotes y comercios"
                 v={`${totalesEj.lotes} lote(s) · ${totalesEj.comercios} comercio(s)`}
@@ -277,7 +277,7 @@ export function Asistente() {
                 v={<Amount v={available} />}
               />
               <div
-                className={`rounded-md px-3 py-2 text-sm font-semibold ${alcanza ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-800"}`}
+                className={`rounded-md px-3 py-2 text-sm font-medium ${alcanza ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-800"}`}
               >
                 {alcanza ? "Alcanza" : "No alcanza: no se puede ejecutar"}
               </div>
@@ -286,7 +286,7 @@ export function Asistente() {
             <Card className="space-y-4">
               <div className="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold mb-1 block">
+                  <label className="text-xs font-medium mb-1 block">
                     Cuenta de origen de los fondos
                   </label>
                   <Select defaultValue="payway">
@@ -298,7 +298,7 @@ export function Asistente() {
                   </p>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold mb-1 block">Fecha de acreditación</label>
+                  <label className="text-xs font-medium mb-1 block">Fecha de acreditación</label>
                   <Input type="date" value={dateAcr} onChange={(e) => setDateAcr(e.target.value)} />
                 </div>
               </div>
@@ -332,7 +332,7 @@ export function Asistente() {
 
       {step === 3 && rev && (
         <Card className="space-y-4 max-w-2xl">
-          <h3 className="font-semibold">Confirmación</h3>
+          <h3 className="font-medium">Confirmación</h3>
           <div className="grid grid-cols-2 gap-2 text-sm">
             <Line l="Neto a acreditar" v={<Amount v={totalesEj.neto} strong />} />
             <Line l="Lotes / comercios" v={`${totalesEj.lotes} / ${totalesEj.comercios}`} />

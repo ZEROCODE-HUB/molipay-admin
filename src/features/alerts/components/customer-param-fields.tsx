@@ -25,7 +25,7 @@ export function CustomerParamFields({
   return (
     <div className="grid grid-cols-2 gap-3">
       <div className="col-span-2 relative">
-        <label className="text-xs font-semibold text-foreground mb-1.5 block">Cliente</label>
+        <label className="text-xs font-medium text-foreground mb-1.5 block">Cliente</label>
         {editing ? (
           <div className="h-9 flex items-center rounded-md border bg-muted px-3 text-sm">
             <span className="font-mono text-xs mr-2">{draft.legajo}</span>
@@ -47,7 +47,7 @@ export function CustomerParamFields({
                 }}
                 onFocus={() => setOpen(true)}
                 onBlur={() => setTimeout(() => setOpen(false), 150)}
-                placeholder="Buscar por legajo, correo o nombre…"
+                placeholder="Buscar por legajo, correo o nombre"
                 className={`${inputCls} pl-9`}
                 autoComplete="off"
               />
@@ -64,7 +64,7 @@ export function CustomerParamFields({
                       onChange({ ...draft, legajo: c.legajo, correo: c.correo });
                       setOpen(false);
                     }}
-                    className="w-full text-left px-3 py-2 text-sm hover:bg-accent flex flex-col"
+                    className="w-full text-left px-3 py-2 text-sm hover:bg-muted flex flex-col"
                   >
                     <span className="font-medium">{c.correo}</span>
                     <span className="text-xs text-muted-foreground font-mono">
@@ -83,7 +83,7 @@ export function CustomerParamFields({
         )}
       </div>
       <div>
-        <label className="text-xs font-semibold text-foreground mb-1.5 block">
+        <label className="text-xs font-medium text-foreground mb-1.5 block">
           Salarios mínimos por persona
         </label>
         <input
@@ -97,7 +97,7 @@ export function CustomerParamFields({
         />
       </div>
       <div>
-        <label className="text-xs font-semibold text-foreground mb-1.5 block">
+        <label className="text-xs font-medium text-foreground mb-1.5 block">
           Salarios mínimos por empresa
         </label>
         <input

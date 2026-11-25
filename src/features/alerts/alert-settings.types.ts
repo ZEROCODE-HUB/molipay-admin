@@ -1,8 +1,8 @@
 import {
-type AlertRuleCode,
-type MinorsPolicy,
-type RuleConditions,
-type ScheduleDay,
+  type AlertRuleCode,
+  type MinorsPolicy,
+  type RuleConditions,
+  type ScheduleDay,
 } from "@/features/alerts/alert-rules.supabase";
 
 export type NumberField = { key: string; label: string; integer?: boolean };

@@ -14,7 +14,7 @@
  * que cambiar nada.
  */
 
-import { userMessage,AppError } from "@/shared/lib/errors";
+import { userMessage, AppError } from "@/shared/lib/errors";
 import { env } from "@/app/env";
 
 export type SubaccountKind = "Operativa" | "Recaudacion" | "Garantias" | "Sueldos";

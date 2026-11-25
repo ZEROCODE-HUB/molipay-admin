@@ -1,5 +1,4 @@
 import { StatusMessage } from "@/shared/ui/status-message";
-import { LoadingBlock } from "@/shared/ui/loading-block";
 import { ActionsDropdown } from "@/shared/ui/actions-dropdown";
 import { Eye, Inbox, Upload } from "lucide-react";
 import { DataTable } from "@/shared/ui/data-table";
@@ -57,12 +56,10 @@ export function BatchesTable({
 >) {
   return (
     <>
-      {isLoading ? (
-        <LoadingBlock label="Cargando lotes…" />
-      ) : isError ? (
+      {isError ? (
         <StatusMessage kind="error" message={err?.message ?? "Error"} onRetry={() => refetch()} />
-      ) : batches.length === 0 && tab === "lotes" ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
+      ) : !isLoading && batches.length === 0 && tab === "lotes" ? (
+        <div className="flex flex-col items-center gap-3 rounded-lg border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
           <Inbox size={28} />
           <p>No hay lotes que coincidan con los filtros.</p>
           {canGestionar && (
@@ -72,9 +69,11 @@ export function BatchesTable({
             </BtnPrimary>
           )}
         </div>
-      ) : tab === "lotes" ? (
+      ) : !isLoading && tab === "lotes" ? (
         <>
           <DataTable
+            loading={isLoading}
+            refreshing={isFetching && !isLoading}
             columns={columns}
             data={batches}
             keyExtractor={(r) => r.id}

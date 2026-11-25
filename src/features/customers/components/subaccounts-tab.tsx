@@ -1,7 +1,7 @@
 import { type Subaccount } from "@/features/customers/subaccounts.supabase";
 import { useSubaccountsTab } from "@/features/customers/components/use-subaccounts-tab";
 import { ModalDialog } from "@/shared/ui/modal-dialog";
-import { CheckCircle,PauseCircle,PlayCircle,Trash2 } from "lucide-react";
+import { CheckCircle, PauseCircle, PlayCircle, Trash2 } from "lucide-react";
 import { SubaccountParametersSection } from "@/features/customers/components/subaccount-parameters-section";
 
 export function SubaccountDetailModal(props: {
@@ -56,7 +56,7 @@ export function SubaccountDetailModal(props: {
             onValidate(subaccount);
             onClose();
           }}
-          className={btnAction("hover:bg-accent")}
+          className={btnAction("hover:bg-muted")}
         >
           <CheckCircle size={16} /> Validar
         </button>
@@ -67,7 +67,7 @@ export function SubaccountDetailModal(props: {
             onSuspend(subaccount);
             onClose();
           }}
-          className={btnAction("hover:bg-accent")}
+          className={btnAction("hover:bg-muted")}
         >
           <PauseCircle size={16} /> Suspender
         </button>
@@ -78,7 +78,7 @@ export function SubaccountDetailModal(props: {
             onReactivate(subaccount);
             onClose();
           }}
-          className={btnAction("hover:bg-accent")}
+          className={btnAction("hover:bg-muted")}
         >
           <PlayCircle size={16} /> Reactivar
         </button>

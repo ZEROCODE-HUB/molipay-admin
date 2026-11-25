@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Card } from "@/shared/ui/card";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { BtnPrimary } from "@/shared/ui/button";
 import { type AfipParams } from "@/features/regulatory-reports/reports.types";
 import { afipParamsInitials } from "@/features/regulatory-reports/reports.rules";
@@ -19,7 +19,7 @@ export function ReportsAFIP() {
   return (
     <div className="space-y-6">
       <Card className="p-5">
-        <h4 className="font-display text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-4">
+        <h4 className="font-display text-xs font-medium text-muted-foreground mb-4">
           Parámetros para reportes
         </h4>
         <div className="grid sm:grid-cols-2 gap-4">

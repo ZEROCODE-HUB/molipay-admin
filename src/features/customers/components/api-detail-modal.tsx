@@ -1,10 +1,10 @@
-import { useMutation,useQuery,useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-getApiUser,
-listApiUserEndpoints,
-listApiUserLogs,
-setApiUserStatus,
-type ApiUserLog,
+  getApiUser,
+  listApiUserEndpoints,
+  listApiUserLogs,
+  setApiUserStatus,
+  type ApiUserLog,
 } from "@/features/external-apis/api-users.supabase";
 import { useState } from "react";
 import { type StatusApiUser } from "@/infrastructure/supabase/legacy/types";
@@ -13,6 +13,7 @@ import { Badge } from "@/shared/ui/badge";
 import { Eye } from "lucide-react";
 import { fmtDateHour } from "@/features/customers/customer-detail.rules";
 import { DetailJson } from "./customer-detail-parts";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 export function ApiDetailModal({
   open,
@@ -58,7 +59,7 @@ export function ApiDetailModal({
     <ModalDialog open={open} onClose={onClose} title="Detalle de API externa" size="xl">
       <div className="space-y-5">
         <section>
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <h4 className="mb-2 text-xs font-medium text-muted-foreground">
             Información del Usuario
           </h4>
           <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2 text-sm">
@@ -117,19 +118,19 @@ export function ApiDetailModal({
         </section>
 
         <section>
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <h4 className="mb-2 text-xs font-medium text-muted-foreground">
             Credenciales del usuario
           </h4>
           <div className="overflow-x-auto rounded-lg border border-border">
             <table className="w-full min-w-[760px] text-sm">
               <thead>
-                <tr className="border-b border-border bg-muted/40 text-left text-xs uppercase tracking-wide text-muted-foreground">
-                  <th className="px-3 py-2 font-medium">Nombre</th>
-                  <th className="px-3 py-2 font-medium">Clave pública</th>
-                  <th className="px-3 py-2 font-medium">Descripción</th>
-                  <th className="px-3 py-2 font-medium">Fecha de creación</th>
-                  <th className="px-3 py-2 font-medium">Estado</th>
-                  <th className="px-3 py-2 font-medium text-right">Acciones</th>
+                <tr className="border-b border-border bg-muted/40">
+                  <th className="px-3 py-2">Nombre</th>
+                  <th className="px-3 py-2">Clave pública</th>
+                  <th className="px-3 py-2">Descripción</th>
+                  <th className="px-3 py-2">Fecha de creación</th>
+                  <th className="px-3 py-2">Estado</th>
+                  <th className="px-3 py-2 text-right">Acciones</th>
                 </tr>
               </thead>
               <tbody>
@@ -153,7 +154,7 @@ export function ApiDetailModal({
                         type="button"
                         disabled={changeCredencial.isPending || !effectiveId}
                         onClick={() => changeCredencial.mutate("Suspendido")}
-                        className="inline-flex h-7 items-center rounded-md border border-input px-2 text-xs font-medium hover:bg-accent disabled:opacity-50"
+                        className="inline-flex h-7 items-center rounded-md border border-input px-2 text-xs font-medium hover:bg-muted disabled:opacity-50"
                       >
                         Desactivar
                       </button>
@@ -162,7 +163,7 @@ export function ApiDetailModal({
                         type="button"
                         disabled={changeCredencial.isPending || !effectiveId}
                         onClick={() => changeCredencial.mutate("Producción")}
-                        className="inline-flex h-7 items-center rounded-md border border-input px-2 text-xs font-medium hover:bg-accent disabled:opacity-50"
+                        className="inline-flex h-7 items-center rounded-md border border-input px-2 text-xs font-medium hover:bg-muted disabled:opacity-50"
                       >
                         Activar
                       </button>
@@ -175,11 +176,9 @@ export function ApiDetailModal({
         </section>
 
         <section>
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Endpoints del usuario
-          </h4>
+          <h4 className="mb-2 text-xs font-medium text-muted-foreground">Endpoints del usuario</h4>
           {endpointsQuery.isLoading ? (
-            <p className="text-sm text-muted-foreground">Cargando…</p>
+            <LoadingLines label="Cargando…" />
           ) : endpointsQuery.isError ? (
             <p className="text-sm text-muted-foreground">Sin endpoints configurados.</p>
           ) : (endpointsQuery.data?.length ?? 0) === 0 ? (
@@ -188,11 +187,11 @@ export function ApiDetailModal({
             <div className="overflow-x-auto rounded-lg border border-border">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="border-b border-border text-left uppercase tracking-wide text-muted-foreground">
-                    <th className="px-2 py-1.5 font-medium">Grupo</th>
-                    <th className="px-2 py-1.5 font-medium">Método</th>
-                    <th className="px-2 py-1.5 font-medium">Endpoint</th>
-                    <th className="px-2 py-1.5 font-medium">Estado</th>
+                  <tr className="border-b border-border">
+                    <th className="px-2 py-1.5">Grupo</th>
+                    <th className="px-2 py-1.5">Método</th>
+                    <th className="px-2 py-1.5">Endpoint</th>
+                    <th className="px-2 py-1.5">Estado</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -215,11 +214,9 @@ export function ApiDetailModal({
         </section>
 
         <section>
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Logs de actividad
-          </h4>
+          <h4 className="mb-2 text-xs font-medium text-muted-foreground">Logs de actividad</h4>
           {logsQuery.isLoading ? (
-            <p className="text-sm text-muted-foreground">Cargando…</p>
+            <LoadingLines label="Cargando…" />
           ) : logsQuery.isError ? (
             <p className="text-sm text-muted-foreground">Sin logs registrados.</p>
           ) : (logsQuery.data?.length ?? 0) === 0 ? (
@@ -228,15 +225,15 @@ export function ApiDetailModal({
             <div className="overflow-x-auto rounded-lg border border-border">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="border-b border-border text-left uppercase tracking-wide text-muted-foreground">
-                    <th className="px-2 py-1.5 font-medium">Fecha y hora</th>
-                    <th className="px-2 py-1.5 font-medium">IP</th>
-                    <th className="px-2 py-1.5 font-medium">ID de cliente</th>
-                    <th className="px-2 py-1.5 font-medium">Método</th>
-                    <th className="px-2 py-1.5 font-medium">Endpoint</th>
-                    <th className="px-2 py-1.5 font-medium">Status</th>
-                    <th className="px-2 py-1.5 font-medium">Tiempo</th>
-                    <th className="px-2 py-1.5 font-medium">Detalle</th>
+                  <tr className="border-b border-border">
+                    <th className="px-2 py-1.5">Fecha y hora</th>
+                    <th className="px-2 py-1.5">IP</th>
+                    <th className="px-2 py-1.5">ID de cliente</th>
+                    <th className="px-2 py-1.5">Método</th>
+                    <th className="px-2 py-1.5">Endpoint</th>
+                    <th className="px-2 py-1.5">Status</th>
+                    <th className="px-2 py-1.5">Tiempo</th>
+                    <th className="px-2 py-1.5">Detalle</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -257,7 +254,7 @@ export function ApiDetailModal({
                         <button
                           type="button"
                           onClick={() => setLogDetail(log)}
-                          className="inline-flex items-center gap-1 h-7 rounded-md border border-input px-2 text-xs font-medium text-foreground hover:bg-accent"
+                          className="inline-flex items-center gap-1 h-7 rounded-md border border-input px-2 text-xs font-medium text-foreground hover:bg-muted"
                         >
                           <Eye size={12} /> Ver
                         </button>
@@ -279,7 +276,7 @@ export function ApiDetailModal({
       >
         {logDetail && (
           <div className="space-y-3 text-sm">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <h4 className="font-display text-sm font-medium text-foreground">
               Información General
             </h4>
             <div className="grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2">

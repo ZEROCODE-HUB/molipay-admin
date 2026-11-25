@@ -1,7 +1,7 @@
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { downloadXlsx } from "@/shared/lib/download";
 import { Download } from "lucide-react";
-import { type AfipParams,type AfipRow } from "@/features/regulatory-reports/reports.types";
+import { type AfipParams, type AfipRow } from "@/features/regulatory-reports/reports.types";
 import { afipData } from "@/features/regulatory-reports/reports.rules";
 
 export function AfipTable({ params }: { params: AfipParams }) {
@@ -22,7 +22,7 @@ export function AfipTable({ params }: { params: AfipParams }) {
         <button
           type="button"
           onClick={() => downloadXlsx(r.b8125, [rowReport(r)])}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
         >
           <Download size={14} /> XLS
         </button>
@@ -37,7 +37,7 @@ export function AfipTable({ params }: { params: AfipParams }) {
         <button
           type="button"
           onClick={() => downloadXlsx(r.b8126, [rowReport(r)])}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
         >
           <Download size={14} /> XLS
         </button>

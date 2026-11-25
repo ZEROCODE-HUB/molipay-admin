@@ -144,7 +144,7 @@ export function useSettlementsPage() {
       key: "nro",
       label: "Fila",
       minWidth: 60,
-      hint: "Número de línea en el archivo de Payway.",
+      hint: "Numero de línea en el archivo de Payway.",
       render: (r) => <span className="font-mono text-xs">{r.nro}</span>,
     },
     {
@@ -157,7 +157,7 @@ export function useSettlementsPage() {
     {
       key: "establecimiento",
       label: "Establecimiento",
-      hint: "Número que Payway asigna por bandera. Es lo único que identifica al comercio en el archivo.",
+      hint: "Numero que Payway asigna por bandera. Es lo unico que identifica al comercio en el archivo.",
       render: (r) => <span className="font-mono text-xs">{r.establecimiento ?? "—"}</span>,
     },
     {
@@ -167,7 +167,7 @@ export function useSettlementsPage() {
       render: (r) =>
         r.comercio_id ? (
           <div className="leading-tight">
-            <div className="text-xs font-semibold">{r.comercio ?? "—"}</div>
+            <div className="text-xs font-medium">{r.comercio ?? "—"}</div>
             <div className="text-[11px] font-mono text-muted-foreground">{r.legajo}</div>
           </div>
         ) : (
@@ -190,7 +190,7 @@ export function useSettlementsPage() {
         <div className="flex flex-col gap-0.5">
           <Badge tone={RESULT_TONE[r.resultado]}>{RESULT_LABEL[r.resultado]}</Badge>
           {r.advertencias.map((a) => (
-            <span key={a} className="text-[10px] text-amber-700">
+            <span key={a} className="text-[11px] text-amber-700">
               {a === "posible_duplicado" ? "Posible duplicado" : a}
             </span>
           ))}

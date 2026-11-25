@@ -83,7 +83,7 @@ export function ResolverDialog({
           </>
         )}
         <div>
-          <label className="text-xs font-semibold mb-1.5 block">
+          <label className="text-xs font-medium mb-1.5 block">
             Motivo {action === "asignar" ? "(opcional)" : "(obligatorio)"}
           </label>
           <textarea

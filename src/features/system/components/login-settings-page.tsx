@@ -1,4 +1,4 @@
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { Badge } from "@/shared/ui/badge";
 
 type ConfiguracionLogin = { nombre: string; url: string; metodo: string };
@@ -26,7 +26,7 @@ const columns: Column<ConfiguracionLogin>[] = [
     label: "Nombre",
     sortable: true,
     filterable: true,
-    render: (r) => <span className="font-mono text-xs font-semibold">{r.nombre}</span>,
+    render: (r) => <span className="font-mono text-xs font-medium">{r.nombre}</span>,
   },
   {
     key: "url",
@@ -37,7 +37,7 @@ const columns: Column<ConfiguracionLogin>[] = [
   },
   {
     key: "metodo",
-    label: "Método",
+    label: "Metodo",
     sortable: true,
     filterable: "enum",
     filterOptions: ["GET", "POST", "PUT", "PATCH"],
@@ -48,7 +48,7 @@ const columns: Column<ConfiguracionLogin>[] = [
 export function LoginSettingsPage() {
   return (
     <div className="space-y-2">
-      <h3 className="font-display font-semibold text-lg">Configuraciones de Login</h3>
+      <h3 className="font-display font-medium text-lg">Configuraciones de Login</h3>
       <DataTable
         columns={columns}
         data={configuraciones}

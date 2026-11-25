@@ -1,9 +1,9 @@
 import { useCallback } from "react";
-import { useQuery,useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { backofficeUsersRepository } from "@/app/dependencies";
 import { useAuth } from "@/features/auth/auth.hooks";
-import { backofficeUserKeys,createBackofficeUserQueries } from "./backoffice-users.queries";
-import type { BackofficeUserFilters,InviteBackofficeUserInput } from "./backoffice-users.types";
+import { backofficeUserKeys, createBackofficeUserQueries } from "./backoffice-users.queries";
+import type { BackofficeUserFilters, InviteBackofficeUserInput } from "./backoffice-users.types";
 
 const queries = createBackofficeUserQueries(backofficeUsersRepository);
 

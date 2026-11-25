@@ -121,7 +121,7 @@ export function AssignmentFormModal({
                   }}
                   onFocus={() => setComboboxOpen(true)}
                   onBlur={() => setTimeout(() => setComboboxOpen(false), 150)}
-                  placeholder="Buscar por correo o legajo…"
+                  placeholder="Buscar por correo o legajo"
                   className="pl-9"
                   autoComplete="off"
                 />
@@ -145,7 +145,7 @@ export function AssignmentFormModal({
                           setCustomerSearchInput(`${c.correo} · ${c.legajo}`);
                           setComboboxOpen(false);
                         }}
-                        className={`w-full text-left px-3 py-2 text-sm hover:bg-accent flex flex-col ${c.legajo === form.clienteLegajo ? "bg-accent" : ""}`}
+                        className={`w-full text-left px-3 py-2 text-sm hover:bg-muted flex flex-col ${c.legajo === form.clienteLegajo ? "bg-accent" : ""}`}
                       >
                         <span className="font-medium">{c.correo}</span>
                         <span className="text-xs text-muted-foreground font-mono">

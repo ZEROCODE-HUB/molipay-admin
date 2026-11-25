@@ -36,9 +36,9 @@ export function HeaderHint({
           align="start"
           sideOffset={6}
           collisionPadding={12}
-          className="z-[60] w-80 max-w-[calc(100vw-24px)] rounded-xl border border-border bg-popover text-popover-foreground shadow-xl p-3.5 text-left normal-case tracking-normal font-normal animate-in fade-in-0 zoom-in-95"
+          className="z-[60] w-80 max-w-[calc(100vw-24px)] rounded-lg border border-border bg-popover text-popover-foreground shadow-md p-3 text-left normal-case tracking-normal font-normal animate-in fade-in-0 zoom-in-95"
         >
-          {title && <div className="text-xs font-semibold text-foreground mb-1">{title}</div>}
+          {title && <div className="text-xs font-medium text-foreground mb-1">{title}</div>}
           <div className="space-y-1.5 text-xs leading-relaxed text-muted-foreground">
             {text.split("\n").map((l, i) => (
               <p key={i}>{l}</p>

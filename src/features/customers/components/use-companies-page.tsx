@@ -174,7 +174,7 @@ export function useCompaniesPage() {
         onClick: () =>
           setConfirmAction({
             title: "Activar persona jurídica",
-            message: `¿Activar a ${row.razonSocial}? Requiere CVU y comisión.`,
+            message: `¿Activar a ${row.razonSocial}? Requiere CVU y comision.`,
             confirmLabel: "Activar",
             variant: "default",
             onConfirm: () => run(row.legajo, "activar"),

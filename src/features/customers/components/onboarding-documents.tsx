@@ -14,6 +14,7 @@ import type { ReviewDocument } from "@/features/customers/onboarding-review.supa
 import { Badge } from "@/shared/ui/badge";
 import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
 import { Modal } from "@/shared/ui/modal";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 export type ViewerDocument = { document: ReviewDocument; label: string; owner: string };
 
@@ -117,7 +118,7 @@ export function DocumentViewer({
       <div className="flex min-h-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-3 border-b p-4">
           <div className="min-w-0">
-            <h3 className="truncate font-semibold">{label}</h3>
+            <h3 className="truncate font-medium">{label}</h3>
             <p className="truncate text-xs text-muted-foreground">
               {owner} · versión {document.version} ·{" "}
               {new Date(document.created_at).toLocaleDateString("es-AR")}
@@ -138,7 +139,7 @@ export function DocumentViewer({
 
         <div className="flex min-h-[20rem] flex-1 items-center justify-center overflow-auto bg-muted p-3">
           {!url ? (
-            <p className="text-sm text-muted-foreground">Cargando el documento…</p>
+            <LoadingLines label="Cargando el documento…" />
           ) : esUrlImagen(document.url) ? (
             <button
               type="button"
@@ -187,7 +188,7 @@ export function DocumentViewer({
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="ml-2 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                className="ml-2 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
               >
                 <ExternalLink size={14} aria-hidden /> Abrir en otra pestaña
               </a>

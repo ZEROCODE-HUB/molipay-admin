@@ -1,5 +1,5 @@
 import { Select } from "@/shared/ui/form-controls";
-import { ServerCog,Database,Layers,Timer,Play,FileCog,RotateCw,Zap } from "lucide-react";
+import { ServerCog, Database, Layers, Timer, Play, FileCog, RotateCw, Zap } from "lucide-react";
 import { Card } from "@/shared/ui/card";
 import { Badge } from "@/shared/ui/badge";
 import { BtnOutline } from "@/shared/ui/button";
@@ -44,7 +44,7 @@ export function IntegrationConfigModal({
       <div className="rounded-lg border border-amber-200 bg-amber-50 dark:bg-amber-950/20 p-3 text-sm text-amber-800 dark:text-amber-300">
         Vista de desarrollador: información técnica de infraestructura. Se accede con permiso
         "gestor_integraciones" (lectura sobre este recurso).{" "}
-        <span className="font-semibold">Nota:</span> métricas operativas (semáforo, última/próxima
+        <span className="font-medium">Nota:</span> métricas operativas (semáforo, última/próxima
         ejecución, conexiones) son datos de REFERENCIA (mock) — provendrían de un sistema de
         monitoreo/cron real que aún no existe.
       </div>
@@ -53,12 +53,12 @@ export function IntegrationConfigModal({
         <Card>
           <div className="flex items-center gap-2 mb-4">
             <ServerCog size={18} className="text-moli-blue" />
-            <h3 className="font-display font-semibold">Estado del Servicio</h3>
+            <h3 className="font-display font-medium">Estado del Servicio</h3>
           </div>
           <div className="space-y-3 text-sm">
             <div className="flex justify-between py-2 border-b">
               <span className="text-muted-foreground">Servicio</span>
-              <span className="font-mono text-xs font-semibold">ms-login-providers</span>
+              <span className="font-mono text-xs font-medium">ms-login-providers</span>
             </div>
             <div className="flex justify-between py-2 border-b">
               <span className="text-muted-foreground">Versión</span>
@@ -66,7 +66,7 @@ export function IntegrationConfigModal({
             </div>
             <div className="flex justify-between py-2">
               <span className="text-muted-foreground">Cron</span>
-              <span className="font-semibold flex items-center gap-1.5">
+              <span className="font-medium flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
                 Ejecutándose
               </span>
@@ -77,12 +77,12 @@ export function IntegrationConfigModal({
         <Card>
           <div className="flex items-center gap-2 mb-4">
             <Database size={18} className="text-moli-blue" />
-            <h3 className="font-display font-semibold">Conexiones</h3>
+            <h3 className="font-display font-medium">Conexiones</h3>
           </div>
           <div className="space-y-3 text-sm">
             <div className="flex justify-between py-2 border-b">
               <span className="text-muted-foreground">Redis</span>
-              <span className="font-semibold flex items-center gap-1.5">
+              <span className="font-medium flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
                 Conectado
               </span>
@@ -92,7 +92,7 @@ export function IntegrationConfigModal({
             </div>
             <div className="flex justify-between py-2 border-b">
               <span className="text-muted-foreground">Base de Datos</span>
-              <span className="font-semibold flex items-center gap-1.5">
+              <span className="font-medium flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
                 Conectada
               </span>
@@ -102,7 +102,7 @@ export function IntegrationConfigModal({
             </div>
             <div className="flex justify-between py-2">
               <span className="text-muted-foreground">Servicio de login</span>
-              <span className="font-mono text-[11px] font-semibold">10.116.0.7:8083</span>
+              <span className="font-mono text-[11px] font-medium">10.116.0.7:8083</span>
             </div>
           </div>
         </Card>
@@ -111,21 +111,21 @@ export function IntegrationConfigModal({
           <Card>
             <div className="flex items-center gap-2 mb-4">
               <Layers size={18} className="text-moli-blue" />
-              <h3 className="font-display font-semibold">Estadísticas paralelas</h3>
+              <h3 className="font-display font-medium">Estadísticas paralelas</h3>
             </div>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between py-2 border-b">
                 <span className="text-muted-foreground">Total de logins</span>
-                <span className="font-semibold tabular-nums">6</span>
+                <span className="font-medium tabular-nums">6</span>
               </div>
               <div className="flex justify-between py-2 border-b">
                 <span className="text-muted-foreground">Grupos de ejecución</span>
-                <span className="font-semibold tabular-nums">2</span>
+                <span className="font-medium tabular-nums">2</span>
               </div>
               <div className="py-2">
                 <div className="text-muted-foreground">Próximo grupo a ejecutar</div>
                 <div className="mt-2 rounded-lg bg-muted/50 p-3">
-                  <div className="font-semibold flex items-center gap-1.5">
+                  <div className="font-medium flex items-center gap-1.5">
                     <Timer size={14} className="text-moli-blue" /> Grupo A — en 45 s
                   </div>
                   <div className="flex flex-wrap gap-1.5 mt-2">
@@ -149,7 +149,7 @@ export function IntegrationConfigModal({
         <Card>
           <div className="flex items-center gap-2 mb-4">
             <Zap size={18} className="text-moli-blue" />
-            <h3 className="font-display font-semibold">Próxima ejecución</h3>
+            <h3 className="font-display font-medium">Próxima ejecución</h3>
           </div>
           <div className="space-y-3 text-sm">
             <div className="flex justify-between py-2 border-b">
@@ -158,7 +158,7 @@ export function IntegrationConfigModal({
             </div>
             <div className="flex justify-between py-2">
               <span className="text-muted-foreground">Logins en paralelo</span>
-              <span className="font-semibold tabular-nums">3</span>
+              <span className="font-medium tabular-nums">3</span>
             </div>
           </div>
         </Card>
@@ -166,7 +166,7 @@ export function IntegrationConfigModal({
         <Card>
           <div className="flex items-center gap-2 mb-4">
             <FileCog size={18} className="text-moli-blue" />
-            <h3 className="font-display font-semibold">Controles técnicos</h3>
+            <h3 className="font-display font-medium">Controles técnicos</h3>
           </div>
           <div className="flex flex-wrap gap-2">
             <BtnOutline onClick={() => setShowLogs(true)}>
@@ -189,7 +189,7 @@ export function IntegrationConfigModal({
         open={showLogs}
         onClose={() => setShowLogs(false)}
         title="Configurar Logs"
-        description="Nivel de registro del servicio ms-login-providers."
+        description="Nivel de registro del servicio ms-login-providers"
         submitLabel="Guardar"
         onSubmit={() => {
           setShowLogs(false);
@@ -197,7 +197,7 @@ export function IntegrationConfigModal({
         }}
       >
         <div>
-          <label className="text-xs font-semibold text-foreground mb-1.5 block">Nivel de log</label>
+          <label className="text-xs font-medium text-foreground mb-1.5 block">Nivel de log</label>
           <Select value={logLevel} onChange={(e) => setLogLevel(e.target.value)}>
             {["DEBUG", "INFO", "WARN", "ERROR"].map((n) => (
               <option key={n} value={n}>
@@ -207,7 +207,7 @@ export function IntegrationConfigModal({
           </Select>
         </div>
         <div>
-          <label className="text-xs font-semibold text-foreground mb-1.5 block">
+          <label className="text-xs font-medium text-foreground mb-1.5 block">
             Retención (días)
           </label>
           <Select value={logRetencion} onChange={(e) => setLogRetencion(e.target.value)}>
@@ -224,7 +224,7 @@ export function IntegrationConfigModal({
         open={showRunEspecifico}
         onClose={() => setShowRunEspecifico(false)}
         title="Ejecutar Específico"
-        description="Ejecutar manualmente un login configurado."
+        description="Ejecutar manualmente un login configurado"
         submitLabel="Ejecutar"
         onSubmit={() => {
           setShowRunEspecifico(false);
@@ -232,7 +232,7 @@ export function IntegrationConfigModal({
         }}
       >
         <div>
-          <label className="text-xs font-semibold text-foreground mb-1.5 block">Login</label>
+          <label className="text-xs font-medium text-foreground mb-1.5 block">Login</label>
           <Select value={loginSeleccionado} onChange={(e) => setLoginSeleccionado(e.target.value)}>
             {integrations.map((i) => (
               <option key={i.id} value={i.id}>

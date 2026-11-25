@@ -1,22 +1,22 @@
-import { isAppError,userMessage } from "@/shared/lib/errors";
+import { isAppError, userMessage } from "@/shared/lib/errors";
 import { pgErrorCode } from "@/infrastructure/supabase/errors";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { CheckCircle,XCircle,Edit3,Trash2 } from "lucide-react";
+import { CheckCircle, XCircle, Edit3, Trash2 } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
 import { type Column } from "@/shared/ui/data-table";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
 import { useCodesCategory } from "@/features/merchants/category-codes.hooks";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import {
-createCodeCategory,
-deleteCodeCategory,
-setCodeCategoryStatus,
-updateCodeCategory,
+  createCodeCategory,
+  deleteCodeCategory,
+  setCodeCategoryStatus,
+  updateCodeCategory,
 } from "@/features/merchants/category-codes.supabase";
 import type { CodeCategory } from "@/infrastructure/supabase/legacy/types";
 import { useCan } from "@/features/rbac/rbac.hooks";
-import { PAGE_SIZE,statusBadgeTone } from "@/features/merchants/merchant-category.rules";
+import { PAGE_SIZE, statusBadgeTone } from "@/features/merchants/merchant-category.rules";
 import { type CategoryForm } from "@/features/merchants/merchant-category.types";
 
 /** Estado y acciones de MerchantCategoryPage: el componente solo dibuja. */
@@ -156,7 +156,7 @@ export function useMerchantCategoryPage() {
   const columns: Column<CodeCategory>[] = [
     {
       key: "codigo",
-      label: "Código",
+      label: "Codigo",
       sortable: true,
       render: (r) => <span className="font-mono text-xs">{r.codigo}</span>,
     },
@@ -164,11 +164,11 @@ export function useMerchantCategoryPage() {
       key: "nombre",
       label: "Nombre",
       sortable: true,
-      render: (r) => <span className="font-semibold">{r.nombre}</span>,
+      render: (r) => <span className="font-medium">{r.nombre}</span>,
     },
     {
       key: "descripcion",
-      label: "Descripción",
+      label: "Descripcion",
       sortable: true,
       render: (r) => <span className="text-sm text-muted-foreground">{r.descripcion}</span>,
     },

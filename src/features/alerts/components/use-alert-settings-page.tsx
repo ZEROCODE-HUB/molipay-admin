@@ -1,14 +1,14 @@
-import { useQuery,useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-listAlertRules,
-listFichaValues,
-saveAlertRules,
+  listAlertRules,
+  listFichaValues,
+  saveAlertRules,
 } from "@/features/alerts/alert-rules.supabase";
-import { useEffect,useMemo,useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { userMessage } from "@/shared/lib/errors";
 import { type Draft } from "@/features/alerts/alert-settings.types";
-import { CODES,construir,toDraft } from "@/features/alerts/alert-settings.rules";
+import { CODES, construir, toDraft } from "@/features/alerts/alert-settings.rules";
 
 /** Estado y acciones de AlertSettingsPage: el componente solo dibuja. */
 export function useAlertSettingsPage() {

@@ -17,14 +17,14 @@ export function PrivacyPage() {
         </div>
       </header>
       <article className="max-w-3xl mx-auto px-6 py-16">
-        <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight">
+        <h1 className="font-display text-3xl md:text-4xl font-medium tracking-tight">
           Politica de Privacidad
         </h1>
-        <p className="text-sm text-muted-foreground mt-2">ultima actualizacion: 01/06/2026</p>
+        <p className="text-sm text-muted-foreground mt-2">última actualizacion: 01/06/2026</p>
 
         <section className="mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground">
           <div>
-            <h2 className="font-display text-lg font-semibold text-foreground mb-2">
+            <h2 className="font-display text-lg font-medium text-foreground mb-2">
               1. Responsable del tratamiento
             </h2>
             <p>
@@ -34,7 +34,7 @@ export function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-foreground mb-2">
+            <h2 className="font-display text-lg font-medium text-foreground mb-2">
               2. Datos recolectados
             </h2>
             <p>
@@ -44,16 +44,14 @@ export function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-foreground mb-2">
-              3. Finalidad
-            </h2>
+            <h2 className="font-display text-lg font-medium text-foreground mb-2">3. Finalidad</h2>
             <p>
               Los datos se utilizan para prestar el servicio, cumplir obligaciones regulatorias (Ley
               25.246 de Prevencion de Lavado de Activos) y comunicaciones vinculadas al servicio.
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-foreground mb-2">
+            <h2 className="font-display text-lg font-medium text-foreground mb-2">
               4. Derechos del titular
             </h2>
             <p>
@@ -63,11 +61,11 @@ export function PrivacyPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-foreground mb-2">
+            <h2 className="font-display text-lg font-medium text-foreground mb-2">
               5. Autoridad de contralor
             </h2>
             <p>
-              La Agencia de Acceso a la Informacion Publica, en su caracter de organo de Control de
+              La Agencia de Acceso a la Información Publica, en su caracter de organo de Control de
               la Ley 25.326, tiene la atribucion de atender las denuncias y reclamos.
             </p>
           </div>

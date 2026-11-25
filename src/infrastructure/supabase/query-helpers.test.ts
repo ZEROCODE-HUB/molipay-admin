@@ -1,4 +1,4 @@
-import { describe,expect,it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { escapeLike } from "./query-helpers";
 
 describe("escapeLike", () => {

@@ -1,5 +1,6 @@
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
+import type { SegmentConfig } from "@/features/taxes/tax-reports.rules";
 
 /**
  * Ingresos Brutos: normalizacion retroactiva del mes en curso y presentaciones
@@ -197,7 +198,7 @@ export type Filing = {
   impuestoId: string;
   impuestoCodigo: string;
   periodo: string;
-  tramo: 1 | 2 | 3;
+  tramo: number;
   desde: string;
   hasta: string;
   vencimiento: string | null;
@@ -236,7 +237,7 @@ type FilingRow = {
   id: string;
   tax_id: string;
   period: string;
-  segment: 1 | 2 | 3;
+  segment: number;
   segment_from: string;
   segment_to: string;
   due_date: string | null;
@@ -355,7 +356,7 @@ export async function listItemsFiling(filingId: string, maximo = 50000): Promise
 }
 
 /** Genera (o devuelve, si no cambio) la version del tramo. */
-export const generateFiling = (period: string, tier: 1 | 2 | 3) =>
+export const generateFiling = (period: string, tier: number) =>
   rpc<string>("tax_filing_generate", { p_period: period, p_segment: tier });
 
 /** Presentado, con el acuse (numero y archivo ya subido) si se tiene. */
@@ -401,7 +402,7 @@ export async function receiptUrl(path: string): Promise<string> {
 
 export type Segment = {
   periodo: string;
-  tramo: 1 | 2 | 3;
+  tramo: number;
   desde: string;
   hasta: string;
   vencimiento: string;
@@ -427,7 +428,7 @@ export async function listSegments(months = 6): Promise<Segment[]> {
   const rows = await rpc<
     {
       period: string;
-      segment: 1 | 2 | 3;
+      segment: number;
       date_from: string;
       date_to: string;
       due_date: string;
@@ -529,7 +530,7 @@ export type FilingExport = {
   fecha: string;
   usuario: string | null;
   periodo: string;
-  tramo: 1 | 2 | 3;
+  tramo: number;
   version: number;
   vigente: boolean;
   registros: number;
@@ -547,7 +548,7 @@ export async function listExports(limit = 200): Promise<FilingExport[]> {
       exported_at: string;
       exported_by: string | null;
       period: string;
-      segment: 1 | 2 | 3;
+      segment: number;
       version: number;
       status: string;
       record_count: number;
@@ -567,4 +568,100 @@ export async function listExports(limit = 200): Promise<FilingExport[]> {
     registros: r.record_count,
     totalRetenido: num(r.total_amount),
   }));
+}
+
+// ---------------------------------------------------------------------------
+// Configuracion de tramos (migracion 20261120110000)
+// ---------------------------------------------------------------------------
+
+export const QK_SEGMENT_CONFIGS = ["iibb_segment_configs"] as const;
+
+type SegmentConfigRow = {
+  id: string;
+  valid_from: string;
+  ends: number[];
+  due_business_days: number;
+  note: string | null;
+  created_at: string;
+  created_by: string | null;
+  editable: boolean;
+};
+
+export async function listSegmentConfigs(): Promise<SegmentConfig[]> {
+  const { data, error } = await requireSupabase().rpc("iibb_segment_configs_list");
+  if (error) throw toAppError(error);
+  return ((data ?? []) as SegmentConfigRow[]).map((r) => ({
+    id: r.id,
+    validFrom: r.valid_from,
+    ends: (r.ends ?? []).map(Number),
+    dueBusinessDays: Number(r.due_business_days),
+    note: r.note,
+    createdAt: r.created_at,
+    createdBy: r.created_by,
+    editable: r.editable,
+  }));
+}
+
+export async function saveSegmentConfig(input: {
+  validFrom: string;
+  ends: number[];
+  dueBusinessDays: number;
+  note?: string;
+}) {
+  const { error } = await requireSupabase().rpc("iibb_segment_config_save", {
+    p_valid_from: input.validFrom,
+    p_ends: input.ends,
+    p_due_business_days: input.dueBusinessDays,
+    p_note: input.note ?? null,
+  });
+  if (error) throw toAppError(error);
+}
+
+// ---------------------------------------------------------------------------
+// Conciliacion del tramo (migracion 20261120120000): solo lectura
+// ---------------------------------------------------------------------------
+
+export type Reconciliation = {
+  period: string;
+  segment: number;
+  date_from: string;
+  date_to: string;
+  system: { records: number; base: number; amount: number };
+  filing: {
+    id: string;
+    version: number;
+    records: number;
+    base: number;
+    amount: number;
+    items_records: number;
+    items_amount: number;
+    generated_at: string;
+    up_to_date: boolean;
+    filed_at: string | null;
+    paid_at: string | null;
+    receipt_number: string | null;
+    has_receipt: boolean;
+  } | null;
+  txt: {
+    lines: number;
+    amount: number;
+    missing_cuit: number;
+    missing_cvu: number;
+    missing_crc: number;
+  } | null;
+  rates: { checked: number; without_registry: number; different: number };
+  registry_loaded: boolean;
+};
+
+/** Bajo QK_FILINGS: se refresca sola al generar, presentar o pagar. */
+export const qkReconcile = (period: string, segment: number) =>
+  [...QK_FILINGS, "reconcile", period, segment] as const;
+
+export async function reconcileSegment(period: string, segment: number): Promise<Reconciliation> {
+  const { data, error } = await requireSupabase().rpc("tax_filing_reconcile", {
+    p_period: period,
+    p_segment: segment,
+  });
+  if (error) throw toAppError(error);
+  return data as Reconciliation;
 }

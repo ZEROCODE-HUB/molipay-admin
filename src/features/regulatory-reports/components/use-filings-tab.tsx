@@ -1,38 +1,38 @@
-import { useQuery,useQueryClient } from "@tanstack/react-query";
-import { useMemo,useState } from "react";
+import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
 import {
-BCRA_FILES,
-BCRA_FILE_LABEL,
-generateFile,
-getRowsFiling,
-listFilings,
-readParametersBcra,
-saveRegistry,
-type BcraFile,
-type BcraFiling,
+  BCRA_FILES,
+  BCRA_FILE_LABEL,
+  generateFile,
+  getRowsFiling,
+  listFilings,
+  readParametersBcra,
+  saveRegistry,
+  type BcraFile,
+  type BcraFiling,
 } from "@/features/regulatory-reports/bcra.supabase";
 import { generateRegistry } from "@/features/regulatory-reports/bcra/registry";
 import { toast } from "sonner";
 import {
-NAME_EN_PACKAGE,
-downloadFile,
-downloadPackage,
-namePackage,
+  NAME_EN_PACKAGE,
+  downloadFile,
+  downloadPackage,
+  namePackage,
 } from "@/features/regulatory-reports/bcra/files";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
-import { Download,Eye,Pencil,RefreshCw,Send,Wand2 } from "lucide-react";
+import { Download, Eye, Pencil, RefreshCw, Send, Wand2 } from "lucide-react";
 import { type Column } from "@/shared/ui/data-table";
 import { Badge } from "@/shared/ui/badge";
 import {
-HELP_DATE,
-HELP_FILE,
-HELP_STATUS,
-QK,
-STATUSES_PERIOD,
-cortoPeriod,
-errMsg,
-labelPeriod,
-lastsPeriods,
+  HELP_DATE,
+  HELP_FILE,
+  HELP_STATUS,
+  QK,
+  STATUSES_PERIOD,
+  cortoPeriod,
+  errMsg,
+  labelPeriod,
+  lastsPeriods,
 } from "@/features/regulatory-reports/bcra-reports.rules";
 import { type StatusPeriod } from "@/features/regulatory-reports/bcra-reports.types";
 import { FileCell } from "./file-cell";
@@ -49,6 +49,7 @@ export function useFilingsTab() {
   const [filter, setFilter] = useState<string | null>(null);
   const [qFrom, qTo] = filter ? [filter, filter] : [from, to];
   const presQ = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: [...QK, "presentaciones", qFrom, qTo],
     queryFn: () => listFilings(qFrom, qTo),
   });
@@ -241,11 +242,11 @@ export function useFilingsTab() {
   const columns: Column<RowPeriod>[] = [
     {
       key: "mesNombre",
-      label: "Período",
-      hint: "Mes que se informa al BCRA. Podés buscarlo por nombre o número (ej. septiembre, 09/2026).",
+      label: "Periodo",
+      hint: "Mes que se informa al BCRA. Podés buscarlo por nombre o numero (ej. septiembre, 09/2026).",
       filterable: true,
       minWidth: 140,
-      render: (r) => <span className="font-semibold">{r.mesNombre}</span>,
+      render: (r) => <span className="font-medium">{r.mesNombre}</span>,
     },
     ...BCRA_FILES.map(
       (a): Column<RowPeriod> => ({
@@ -283,7 +284,7 @@ export function useFilingsTab() {
         <div>
           <span className="font-mono text-xs tabular-nums">{r.fecha}</span>
           {r.periodo === periods[0] && (
-            <span className="ml-1.5 text-[10px] text-muted-foreground">en curso</span>
+            <span className="ml-1.5 text-[11px] text-muted-foreground">en curso</span>
           )}
           <div className="mt-0.5">
             <ControlCell control={search(r.periodo, "A")?.totales.control} />

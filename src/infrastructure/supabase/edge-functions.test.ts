@@ -1,4 +1,4 @@
-import { describe,expect,it,vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 const invoke = vi.fn();
 vi.mock("./client", () => ({ requireSupabase: () => ({ functions: { invoke } }) }));

@@ -1,7 +1,7 @@
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/infrastructure/supabase/client";
 import { createKeyValueStore } from "@/infrastructure/browser-storage/key-value-store";
-import { customerDocumentsBucket,customerDocumentsStorage } from "@/app/dependencies";
+import { customerDocumentsBucket, customerDocumentsStorage } from "@/app/dependencies";
 
 /**
  * Resuelve la URL visible de un documento.

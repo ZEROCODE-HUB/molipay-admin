@@ -1,13 +1,13 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useMemo,useState } from "react";
-import { Check,Eye,EyeOff,KeyRound,Loader2,X } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Check, Eye, EyeOff, KeyRound, Loader2, X } from "lucide-react";
 import { MollyLogo } from "@/shared/ui/molly-logo";
 import { applyServerErrors } from "@/shared/forms/apply-server-errors";
 import { FieldError } from "@/shared/forms/field-error";
 import { useZodForm } from "@/shared/forms/use-zod-form";
-import { useAuth,useAuthActions } from "../auth.hooks";
+import { useAuth, useAuthActions } from "../auth.hooks";
 import { createSetPasswordSchema } from "../auth.schema";
-import { isPasswordValid,passwordRules } from "../password-policy";
+import { isPasswordValid, passwordRules } from "../password-policy";
 import { usePermissions } from "@/features/rbac/rbac.hooks";
 
 /**
@@ -51,7 +51,7 @@ export function SetPasswordPage() {
           <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
             <KeyRound size={20} />
           </div>
-          <h1 className="font-display text-xl font-semibold">Definí tu contraseña</h1>
+          <h1 className="font-display text-xl font-medium">Definí tu contraseña</h1>
           {email && <p className="text-sm text-muted-foreground">{email}</p>}
         </div>
 
@@ -67,7 +67,7 @@ export function SetPasswordPage() {
             <button
               type="button"
               onClick={() => navigate({ to: "/" })}
-              className="inline-flex h-10 items-center rounded-md border border-input px-4 font-medium hover:bg-accent"
+              className="inline-flex h-10 items-center rounded-md border border-input px-4 font-medium hover:bg-muted"
             >
               Ir al inicio de sesión
             </button>
@@ -75,7 +75,7 @@ export function SetPasswordPage() {
         ) : (
           <form onSubmit={submit} noValidate className="space-y-4">
             <div>
-              <label htmlFor="new-password" className="mb-1.5 block text-xs font-semibold">
+              <label htmlFor="new-password" className="mb-1.5 block text-xs font-medium">
                 Nueva contraseña
               </label>
               <div className="relative">
@@ -99,7 +99,7 @@ export function SetPasswordPage() {
               </div>
             </div>
             <div>
-              <label htmlFor="confirm-password" className="mb-1.5 block text-xs font-semibold">
+              <label htmlFor="confirm-password" className="mb-1.5 block text-xs font-medium">
                 Repetí la contraseña
               </label>
               <input
@@ -133,7 +133,7 @@ export function SetPasswordPage() {
             <button
               type="submit"
               disabled={!canSubmit}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-50"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-primary text-sm font-medium text-primary-foreground disabled:opacity-50"
             >
               {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : null}
               Guardar y entrar

@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { CheckCircle2,XCircle,Eye } from "lucide-react";
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { CheckCircle2, XCircle, Eye } from "lucide-react";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Card } from "@/shared/ui/card";
 import { Badge } from "@/shared/ui/badge";
 import { BtnOutline } from "@/shared/ui/button";
-import { ActionsDropdown,type ActionItem } from "@/shared/ui/actions-dropdown";
+import { ActionsDropdown, type ActionItem } from "@/shared/ui/actions-dropdown";
 import { DeveloperModeToggle } from "@/app/developer-mode-toggle";
 
 type Recipients = "Admin" | "Cliente" | "Ambos";
@@ -204,23 +204,21 @@ export function NotificationsPage() {
     <>
       <PageHeader
         title="Centro de Notificaciones"
-        description="Qué pasó, a quién afectó y si se notificó correctamente."
+        description="Qué pasó, a quién afectó y si se notificó correctamente"
         action={<DeveloperModeToggle />}
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
         <Card>
-          <div className="text-xs uppercase tracking-wide text-muted-foreground">
-            Notificaciones (7 días)
-          </div>
-          <div className="font-display text-xl md:text-2xl font-semibold mt-1 tabular-nums">
+          <div className="text-xs text-muted-foreground">Notificaciones (7 días)</div>
+          <div className="font-display text-xl md:text-2xl font-medium mt-1 tabular-nums">
             {events.length}
           </div>
           <div className="text-xs text-muted-foreground mt-1">últimos eventos registrados</div>
         </Card>
         <Card>
-          <div className="text-xs uppercase tracking-wide text-muted-foreground">Entregadas</div>
-          <div className="font-display text-xl md:text-2xl font-semibold mt-1 tabular-nums text-emerald-600">
+          <div className="text-xs text-muted-foreground">Entregadas</div>
+          <div className="font-display text-xl md:text-2xl font-medium mt-1 tabular-nums text-emerald-600">
             {entregadas}
           </div>
           <div className="text-xs text-muted-foreground mt-1">
@@ -228,17 +226,15 @@ export function NotificationsPage() {
           </div>
         </Card>
         <Card>
-          <div className="text-xs uppercase tracking-wide text-muted-foreground">Fallidas</div>
-          <div className="font-display text-xl md:text-2xl font-semibold mt-1 tabular-nums text-red-600">
+          <div className="text-xs text-muted-foreground">Fallidas</div>
+          <div className="font-display text-xl md:text-2xl font-medium mt-1 tabular-nums text-red-600">
             {fallidas}
           </div>
           <div className="text-xs text-muted-foreground mt-1">requieren revisión</div>
         </Card>
         <Card>
-          <div className="text-xs uppercase tracking-wide text-muted-foreground">
-            Con destinatario Cliente
-          </div>
-          <div className="font-display text-xl md:text-2xl font-semibold mt-1 tabular-nums">
+          <div className="text-xs text-muted-foreground">Con destinatario Cliente</div>
+          <div className="font-display text-xl md:text-2xl font-medium mt-1 tabular-nums">
             {withCustomer}
           </div>
           <div className="text-xs text-muted-foreground mt-1">visibles en Cliente Empresa</div>
@@ -247,7 +243,7 @@ export function NotificationsPage() {
 
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-display font-semibold text-lg">Eventos recientes</h3>
+          <h3 className="font-display font-medium text-lg">Eventos recientes</h3>
           <BtnOutline type="button" className="h-8 text-xs px-3">
             Exportar historial
           </BtnOutline>

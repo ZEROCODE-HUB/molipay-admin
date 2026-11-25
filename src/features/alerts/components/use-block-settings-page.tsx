@@ -1,23 +1,23 @@
-import { keepPreviousData,useQuery,useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-deleteClientBlockParameter,
-downloadCsv,
-listAlertRules,
-listAllClientBlockParameters,
-listClientBlockParameters,
-saveAlertRules,
-saveClientBlockParameter,
-type ClientBlockParameter,
+  deleteClientBlockParameter,
+  downloadCsv,
+  listAlertRules,
+  listAllClientBlockParameters,
+  listClientBlockParameters,
+  saveAlertRules,
+  saveClientBlockParameter,
+  type ClientBlockParameter,
 } from "@/features/alerts/alert-rules.supabase";
-import { useEffect,useMemo,useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { userMessage } from "@/shared/lib/errors";
-import { type Column,type TableServerFilters } from "@/shared/ui/data-table";
+import { type Column, type TableServerFilters } from "@/shared/ui/data-table";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
-import { Edit3,Eye,Trash2 } from "lucide-react";
+import { Edit3, Eye, Trash2 } from "lucide-react";
 import { LegajoCell } from "@/shared/ui/legajo-label";
-import { RULE_GLOBAL,empty,fmtUmbral,readUmbral } from "@/features/alerts/block-settings.rules";
+import { RULE_GLOBAL, empty, fmtUmbral, readUmbral } from "@/features/alerts/block-settings.rules";
 import { type Draft } from "@/features/alerts/block-settings.types";
 
 /** Estado y acciones de BlockSettingsPage: el componente solo dibuja. */

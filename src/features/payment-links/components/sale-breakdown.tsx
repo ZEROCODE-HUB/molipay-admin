@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { formatMoney } from "@/shared/lib/format";
 import { userMessage } from "@/shared/lib/errors";
 import { getSaleBreakdown } from "@/features/payment-links/batches.supabase";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 const CC_LABEL: Record<string, string> = {
   Abierto: "abierto",
@@ -10,6 +11,13 @@ const CC_LABEL: Record<string, string> = {
   Cerrado_acreditado: "ganado",
   Cerrado_retenido: "perdido",
 };
+
+/** Dos cierres de lote: Payway (24 h) y MoliPay (al acreditar, comision e IVA por separado). */
+const GROUPS: { title: string; match: (clase: string) => boolean }[] = [
+  { title: "Cierre de Payway", match: (c) => c === "payway" },
+  { title: "Cierre de MoliPay", match: (c) => c === "molipay" || c === "iva" },
+  { title: "Impuestos retenidos", match: (c) => !["payway", "molipay", "iva"].includes(c) },
+];
 
 /**
  * Desglose de una venta de Link de Pago: su parte de los descuentos del lote
@@ -20,7 +28,7 @@ export function SaleBreakdown({ idTxn }: { idTxn: string }) {
     queryKey: ["venta-desglose", idTxn],
     queryFn: () => getSaleBreakdown(idTxn),
   });
-  if (q.isLoading) return <p className="mt-5 text-sm text-muted-foreground">Cargando desglose…</p>;
+  if (q.isLoading) return <LoadingLines label="Cargando desglose…" />;
   if (q.isError)
     return (
       <p className="mt-5 text-sm text-red-700">
@@ -34,7 +42,7 @@ export function SaleBreakdown({ idTxn }: { idTxn: string }) {
   return (
     <div className="mt-5 border-t pt-4 text-sm">
       <div className="flex items-center justify-between mb-2">
-        <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <h4 className="font-display text-sm font-medium text-foreground">
           Por qué recibe este monto
         </h4>
         {d.lote && (
@@ -65,14 +73,23 @@ export function SaleBreakdown({ idTxn }: { idTxn: string }) {
             <dt className="text-muted-foreground">Importe de la venta</dt>
             <dd className="font-mono tabular-nums">{formatMoney(Number(d.monto))}</dd>
           </div>
-          {(d.lineas ?? []).map((x) => (
-            <div key={x.concepto} className="flex justify-between">
-              <dt className="text-muted-foreground">{x.concepto}</dt>
-              <dd className="font-mono tabular-nums text-red-600">
-                - {formatMoney(Number(x.monto))}
-              </dd>
-            </div>
-          ))}
+          {GROUPS.map((g) => {
+            const lineas = (d.lineas ?? []).filter((x) => g.match(x.clase));
+            if (lineas.length === 0) return null;
+            return (
+              <div key={g.title} className="pt-1.5">
+                <div className="text-[11px] font-medium text-foreground/70">{g.title}</div>
+                {lineas.map((x) => (
+                  <div key={x.concepto} className="flex justify-between">
+                    <dt className="text-muted-foreground">{x.concepto}</dt>
+                    <dd className="font-mono tabular-nums text-red-600">
+                      - {formatMoney(Number(x.monto))}
+                    </dd>
+                  </div>
+                ))}
+              </div>
+            );
+          })}
           {Number(d.contracargo_retenido ?? 0) > 0 && (
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Retenido por contracargo</dt>
@@ -89,7 +106,7 @@ export function SaleBreakdown({ idTxn }: { idTxn: string }) {
               </dd>
             </div>
           )}
-          <div className="flex justify-between font-semibold border-t pt-1.5 mt-1">
+          <div className="flex justify-between font-medium border-t pt-1.5 mt-1">
             <dt>{d.estado === "Acreditado" ? "Neto acreditado" : "Neto a acreditar"}</dt>
             <dd className="font-mono tabular-nums">{formatMoney(Number(d.neto ?? 0))}</dd>
           </div>

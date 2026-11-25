@@ -4,10 +4,10 @@ import { callRpc } from "@/infrastructure/supabase/rpc";
 import type { PermissionCode } from "./permission-codes";
 import type { RbacRepository } from "./rbac.repository";
 import type {
-PermissionDefinition,
-PermissionModule,
-Role,
-SessionPermissions,
+  PermissionDefinition,
+  PermissionModule,
+  Role,
+  SessionPermissions,
 } from "./rbac.types";
 
 const context = { feature: "rbac" };

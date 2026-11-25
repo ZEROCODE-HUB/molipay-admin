@@ -86,7 +86,7 @@ export function DetailMerchant({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold">
+        <h3 className="text-sm font-medium">
           {batches[0]?.comercio_nombre ?? batches[0]?.comercio_usuario ?? "Comercio"} ·{" "}
           {date(datePayment)}
         </h3>
@@ -110,7 +110,7 @@ export function DetailMerchant({
           <Link
             to="/admin/comercios/link-pago/lotes"
             search={{ lote: l.id }}
-            className="text-xs font-semibold text-primary hover:underline"
+            className="text-xs font-medium text-primary hover:underline"
           >
             Apertura
           </Link>

@@ -26,7 +26,7 @@ export function TaxModal({
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="sticky top-0 z-10 bg-card border-b px-6 py-4 flex justify-between items-start">
           <div className="min-w-0">
-            <h3 className="font-display text-lg font-semibold">{title}</h3>
+            <h3 className="font-display text-lg font-medium">{title}</h3>
             {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
           </div>
           {onClose && (

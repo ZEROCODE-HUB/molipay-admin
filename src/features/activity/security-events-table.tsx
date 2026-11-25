@@ -1,19 +1,19 @@
-import { Download,RefreshCw,Search,X } from "lucide-react";
+import { Download, RefreshCw, Search, X } from "lucide-react";
 import { BtnOutline } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/form-controls";
 import type {
-SecurityEventCategory,
-SecurityEventOutcome,
-SecurityEventSeverity,
+  SecurityEventCategory,
+  SecurityEventOutcome,
+  SecurityEventSeverity,
 } from "./activity.types";
 import { FilterField } from "./activity-ui";
 import { SELECT_CLASS } from "./activity-styles";
 import {
-CATEGORY_LABELS,
-OUTCOME,
-SEVERITY,
-EMPTY_FILTERS,
-exportToExcel,
+  CATEGORY_LABELS,
+  OUTCOME,
+  SEVERITY,
+  EMPTY_FILTERS,
+  exportToExcel,
 } from "@/features/activity/security-events-tab.rules";
 import type { SecurityEventsTabVm } from "./use-security-events-tab";
 

@@ -1,10 +1,10 @@
-import { LoadingBlock } from "@/shared/ui/loading-block";
 import { DataTable } from "@/shared/ui/data-table";
 import { ActionsDropdown } from "@/shared/ui/actions-dropdown";
 import { StatusMessage } from "@/shared/ui/status-message";
 import { Pagination } from "@/shared/ui/pagination";
 import { PAGE_SIZES } from "@/features/customers/customer-fees.rules";
 import { columns } from "./customer-fees-parts";
+import { FilterField, SearchInput, filterControlCls } from "@/shared/ui/filter-bar";
 
 import type { CustomerFeesPageVm } from "./use-customer-fees-page";
 
@@ -15,13 +15,11 @@ export function CustomerFeesTable({
   refetch,
   data,
   getActions,
+  setPage,
+  accountFilter,
+  setAccountFilter,
   scope,
   setScope,
-  setPage,
-  legajoFilter,
-  setLegajoFilter,
-  cvuFilter,
-  setCvuFilter,
   filtersPanel,
   applyFilters,
   total,
@@ -38,13 +36,11 @@ export function CustomerFeesTable({
   | "refetch"
   | "data"
   | "getActions"
+  | "setPage"
+  | "accountFilter"
+  | "setAccountFilter"
   | "scope"
   | "setScope"
-  | "setPage"
-  | "legajoFilter"
-  | "setLegajoFilter"
-  | "cvuFilter"
-  | "setCvuFilter"
   | "filtersPanel"
   | "applyFilters"
   | "total"
@@ -56,9 +52,7 @@ export function CustomerFeesTable({
 >) {
   return (
     <>
-      {isLoading ? (
-        <LoadingBlock label="Cargando comisiones…" />
-      ) : isError ? (
+      {isError ? (
         <StatusMessage
           kind={err?.kind === "permission" ? "permission" : "error"}
           errorTitle="Ocurrió un error al cargar las comisiones"
@@ -68,53 +62,40 @@ export function CustomerFeesTable({
       ) : (
         <>
           <DataTable
+            loading={isLoading}
+            refreshing={isFetching && !isLoading}
             columns={columns}
             data={data}
-            keyExtractor={(r) => r.id}
+            keyExtractor={(r) => r.rowKey ?? r.id}
             actions={(r) => <ActionsDropdown actions={getActions(r)} />}
             hidePagination
+            showGlobalFilter={false}
             extraFilters={
-              <div className="flex flex-wrap items-end gap-3">
-                <div className="space-y-1 min-w-[170px]">
-                  <label className="text-xs font-medium text-muted-foreground">Alcance</label>
+              <>
+                <SearchInput
+                  value={accountFilter}
+                  onChange={(v) => {
+                    setAccountFilter(v);
+                    setPage(0);
+                  }}
+                  placeholder="Legajo, CVU, email o CUIT"
+                  className="max-w-md"
+                />
+                <FilterField label="Aplica a">
                   <select
                     value={scope}
                     onChange={(e) => {
                       setScope(e.target.value as typeof scope);
                       setPage(0);
                     }}
-                    className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm"
+                    className={`${filterControlCls} min-w-[170px]`}
                   >
-                    <option value="">Todos</option>
-                    <option value="cvu">Por CVU</option>
-                    <option value="cuenta">Toda la cuenta (respaldo)</option>
+                    <option value="">Todas</option>
+                    <option value="cvu">Un CVU</option>
+                    <option value="cuenta">General (todos sus CVU)</option>
                   </select>
-                </div>
-                <div className="space-y-1 min-w-[170px]">
-                  <label className="text-xs font-medium text-muted-foreground">Legajo</label>
-                  <input
-                    value={legajoFilter}
-                    onChange={(e) => {
-                      setLegajoFilter(e.target.value);
-                      setPage(0);
-                    }}
-                    placeholder="LPJ-30..."
-                    className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm font-mono"
-                  />
-                </div>
-                <div className="space-y-1 min-w-[220px]">
-                  <label className="text-xs font-medium text-muted-foreground">CVU</label>
-                  <input
-                    value={cvuFilter}
-                    onChange={(e) => {
-                      setCvuFilter(e.target.value);
-                      setPage(0);
-                    }}
-                    placeholder="0000003100..."
-                    className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm font-mono"
-                  />
-                </div>
-              </div>
+                </FilterField>
+              </>
             }
             serverFilterState={filtersPanel}
             onServerFilterChange={applyFilters}

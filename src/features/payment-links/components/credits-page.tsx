@@ -16,7 +16,7 @@ export function CreditsPage() {
     <PermissionGuard recurso="comercios">
       <PageHeader
         title="Acreditaciones por día"
-        description="Por fecha de pago: lo que liquidó Payway, lo que ingresó a la recaudadora, los descuentos de MoliPay y lo acreditado."
+        description="Por fecha de pago: lo que liquidó Payway, lo que ingresó a la recaudadora, los descuentos de MoliPay y lo acreditado"
       />
       <nav className="flex items-center gap-1 text-sm mb-4">
         <button type="button" className="text-primary hover:underline" onClick={() => irA({})}>
@@ -27,7 +27,7 @@ export function CreditsPage() {
             <ChevronRight size={14} className="text-muted-foreground" />
             <button
               type="button"
-              className={search.comercio ? "text-primary hover:underline" : "font-semibold"}
+              className={search.comercio ? "text-primary hover:underline" : "font-medium"}
               onClick={() => irA({ fecha: search.fecha })}
             >
               {date(search.fecha)}
@@ -37,7 +37,7 @@ export function CreditsPage() {
         {search.fecha && search.comercio && (
           <>
             <ChevronRight size={14} className="text-muted-foreground" />
-            <span className="font-semibold">Comercio</span>
+            <span className="font-medium">Comercio</span>
           </>
         )}
       </nav>

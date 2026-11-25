@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { useQueryClient,type QueryKey } from "@tanstack/react-query";
-import { subscribeToTable,type TableSubscription } from "./realtime";
+import { useQueryClient, type QueryKey } from "@tanstack/react-query";
+import { subscribeToTable, type TableSubscription } from "./realtime";
 
 /** Rafagas de cambios (p. ej. un lote que toca muchas filas) se agrupan en una sola invalidacion. */
 const DEBOUNCE_MS = 250;

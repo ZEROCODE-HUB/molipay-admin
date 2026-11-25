@@ -1,6 +1,6 @@
-import { CheckCircle2,AlertTriangle,XCircle,Activity } from "lucide-react";
+import { CheckCircle2, AlertTriangle, XCircle, Activity } from "lucide-react";
 import { PageHeader } from "@/shared/ui/page-header";
-import { Card,Stat } from "@/shared/ui/card";
+import { Card, Stat } from "@/shared/ui/card";
 import { Badge } from "@/shared/ui/badge";
 
 type ModuleStatus = {
@@ -43,7 +43,7 @@ export function ModulesPage() {
     <>
       <PageHeader
         title="Salud de módulos"
-        description="Estado operativo de todos los módulos de la plataforma."
+        description="Estado operativo de todos los módulos de la plataforma"
         action={
           <div className="hidden md:flex items-center gap-2 text-xs text-muted-foreground">
             <Activity size={14} className="text-primary" /> Última actualización: hace 2 min

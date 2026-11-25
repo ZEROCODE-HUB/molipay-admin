@@ -1,20 +1,22 @@
 import { userMessage } from "@/shared/lib/errors";
-import { useMemo,useState } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { useQuery,useQueryClient } from "@tanstack/react-query";
-import { CheckCheck,RefreshCw } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { CheckCheck, RefreshCw } from "lucide-react";
+import { FilterBar, FilterField, SearchInput, filterControlCls } from "@/shared/ui/filter-bar";
+import { skeletonCls } from "@/shared/ui/table-skeleton";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Card } from "@/shared/ui/card";
 import { BtnOutline } from "@/shared/ui/button";
-import { RowAlert,ESTILO_SEVERITY } from "@/features/alerts/components/alerts-header";
+import { RowAlert, ESTILO_SEVERITY } from "@/features/alerts/components/alerts-header";
 import {
-QK_ALERTS_CENTRO,
-SEVERITY_LABEL,
-KIND_ALERT_LABEL,
-getCentroAlerts,
-markAlertsLeidas,
-type AlertCentro,
-type SeverityAlert,
+  QK_ALERTS_CENTRO,
+  SEVERITY_LABEL,
+  KIND_ALERT_LABEL,
+  getCentroAlerts,
+  markAlertsLeidas,
+  type AlertCentro,
+  type SeverityAlert,
 } from "@/features/alerts/alert-center.supabase";
 
 /**
@@ -63,7 +65,7 @@ export function AlertCenterPage() {
     <div>
       <PageHeader
         title="Centro de alertas"
-        description="Lo que requiere acción en todos los módulos: monitoreo, bloqueos, contracargos, saldos negativos, conciliación, acreditaciones, adelantos, impuestos y BCRA. Cada alerta desaparece cuando se resuelve su causa."
+        description="Lo que requiere acción en todos los módulos; cada alerta se cierra sola al resolver su causa"
         action={
           <div className="flex gap-2">
             <BtnOutline onClick={() => void q.refetch()} disabled={q.isFetching}>
@@ -97,28 +99,28 @@ export function AlertCenterPage() {
             key={k || "todas"}
             type="button"
             onClick={() => setSeverity(k)}
-            className={`rounded-xl border p-4 text-left transition ${severity === k ? "ring-2 ring-primary/40 bg-muted/40" : "bg-card hover:bg-muted/20"}`}
+            className={`rounded-lg border p-4 text-left transition-colors ${severity === k ? "border-foreground/25 bg-muted/40" : "bg-card hover:bg-muted/30"}`}
           >
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              <span className={`h-2.5 w-2.5 rounded-full ${point}`} /> {label}
+            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <span className={`h-2 w-2 rounded-full ${point}`} /> {label}
             </div>
-            <div className="font-display text-2xl font-bold mt-1 tabular-nums">{n}</div>
+            <div className="font-display text-2xl font-medium mt-1 tabular-nums">{n}</div>
           </button>
         ))}
       </div>
 
-      <Card className="p-0 overflow-hidden">
-        <div className="flex flex-wrap items-center gap-3 border-b px-4 py-3">
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar por comercio, cliente, marca…"
-            className="h-9 flex-1 min-w-[200px] rounded-md border bg-background px-3 text-sm"
-          />
+      <FilterBar>
+        <SearchInput
+          value={search}
+          onChange={setSearch}
+          placeholder="Comercio, cliente, marca"
+          className="max-w-md"
+        />
+        <FilterField label="Módulo">
           <select
             value={kind}
             onChange={(e) => setKind(e.target.value)}
-            className="h-9 rounded-md border bg-background px-2 text-sm"
+            className={`${filterControlCls} min-w-[180px]`}
           >
             <option value="">Todos los módulos</option>
             {kinds.map((t) => (
@@ -127,18 +129,22 @@ export function AlertCenterPage() {
               </option>
             ))}
           </select>
-          <label className="flex items-center gap-1.5 text-sm">
-            <input
-              type="checkbox"
-              checked={onlyNoLeidas}
-              onChange={(e) => setOnlyNoLeidas(e.target.checked)}
-            />{" "}
-            Solo no leídas
-          </label>
-        </div>
+        </FilterField>
+        <label className="inline-flex h-10 cursor-pointer items-center gap-2 text-sm text-foreground/80">
+          <input
+            type="checkbox"
+            className="accent-primary"
+            checked={onlyNoLeidas}
+            onChange={(e) => setOnlyNoLeidas(e.target.checked)}
+          />
+          Solo no leídas
+        </label>
+      </FilterBar>
+
+      <Card className="p-0 overflow-hidden">
         <div className="divide-y">
           {q.isLoading ? (
-            <p className="px-4 py-8 text-sm text-muted-foreground">Cargando…</p>
+            <ListSkeleton />
           ) : q.isError ? (
             <p className="px-4 py-8 text-sm text-red-700">
               {userMessage(q.error)} (¿se aplicó la migración 20261030180000?)
@@ -155,7 +161,7 @@ export function AlertCenterPage() {
                 onIr={() => ir(a)}
                 extra={
                   <>
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-[11px] text-muted-foreground">
                       {SEVERITY_LABEL[a.severidad]}
                     </span>
                     {!a.leida && (
@@ -174,6 +180,23 @@ export function AlertCenterPage() {
           )}
         </div>
       </Card>
+    </div>
+  );
+}
+
+function ListSkeleton() {
+  return (
+    <div role="status" aria-busy="true">
+      <span className="sr-only">Cargando alertas…</span>
+      {Array.from({ length: 6 }).map((_, i) => (
+        <div key={i} className="flex items-start gap-3 px-4 py-3">
+          <div className={`mt-1 h-2 w-2 rounded-full ${skeletonCls}`} />
+          <div className="flex-1 space-y-2">
+            <div className={`h-3.5 ${skeletonCls} ${i % 2 ? "w-1/2" : "w-2/3"}`} />
+            <div className={`h-3 w-1/3 ${skeletonCls}`} />
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

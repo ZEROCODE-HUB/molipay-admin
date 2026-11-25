@@ -43,6 +43,19 @@ import { route } from "@/features/customers/customer-detail.rules";
 import { type TabKey } from "@/features/customers/customer-detail.types";
 
 /** Estado y acciones de CustomerDetailPage: el componente solo dibuja. */
+const TAB_KEYS: TabKey[] = [
+  "contexto",
+  "identificacion",
+  "documentos",
+  "onboarding",
+  "validaciones",
+  "subcuentas",
+  "movimientos",
+  "impuestos",
+  "riesgo",
+  "modulos",
+];
+
 export function useCustomerDetailPage() {
   const { legajo } = route.useParams();
   const navigate = useNavigate();
@@ -176,7 +189,7 @@ export function useCustomerDetailPage() {
 
   const { tab: initialTab } = route.useSearch();
   const [activeTab, setActiveTab] = useState<TabKey>(
-    initialTab === "onboarding" ? "onboarding" : "identificacion",
+    TAB_KEYS.includes(initialTab as TabKey) ? (initialTab as TabKey) : "contexto",
   );
   const [riskSub, setRiskSub] = useState<"alertas" | "bloqueos">("alertas");
   const [modulesSub, setModulesSub] = useState<"pct" | "links" | "api">("pct");
@@ -278,7 +291,7 @@ export function useCustomerDetailPage() {
       await validationsQuery.refetch();
     } catch (e) {
       setConfirmAction({
-        title: "No se pudo forzar la validación",
+        title: "No se pudo forzar la validacion",
         message: userMessage(e),
         confirmLabel: "Cerrar",
         variant: "danger",

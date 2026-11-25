@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { QK_ACRED, calendarioV3, saveSelection } from "@/features/payment-links/credits.supabase";
 import {
   Amount,
@@ -38,6 +38,7 @@ export function CreditCalendarPage() {
   const from = iso(month);
   const to = iso(new Date(month.getFullYear(), month.getMonth() + 1, 0));
   const q = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: [...QK_ACRED, "calendario", from, to, merchant],
     queryFn: () => calendarioV3(from, to, merchant || null),
   });
@@ -85,7 +86,7 @@ export function CreditCalendarPage() {
     <PermissionGuard recurso="comercios">
       <PageHeader
         title="Calendario de acreditaciones"
-        description="Por día hábil: cuánto se espera cobrar, cuánto llegó en el archivo de Payway y cuánto ya se acreditó."
+        description="Por día hábil: cuánto se espera cobrar, cuánto llegó en el archivo de Payway y cuánto ya se acreditó"
         action={
           <BtnOutline onClick={exportar} disabled={!q.data}>
             <Download size={15} /> Exportar el mes
@@ -103,7 +104,7 @@ export function CreditCalendarPage() {
           >
             <ChevronLeft size={18} strokeWidth={2.5} />
           </button>
-          <div className="min-w-[150px] text-center font-semibold">
+          <div className="min-w-[150px] text-center font-medium">
             {MONTHS[month.getMonth()]} {month.getFullYear()}
           </div>
           <button
@@ -135,11 +136,11 @@ export function CreditCalendarPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-3 text-xs">
         {CAPAS.map((c) => (
           <Card key={c.k} className="p-3">
-            <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-muted-foreground">
+            <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
               <span className={`h-2 w-2 rounded-full ${c.color}`} /> {c.label} del mes
             </div>
             <Amount v={tot[c.k]} strong />
-            <div className="text-[10px] text-muted-foreground">
+            <div className="text-[11px] text-muted-foreground">
               Hoy: <Amount v={todayDato ? Number(todayDato[c.k]) : 0} />
             </div>
           </Card>
@@ -152,7 +153,7 @@ export function CreditCalendarPage() {
         <Card className="p-2">
           <div className="grid grid-cols-7 gap-1 text-[11px] text-muted-foreground mb-1">
             {DAYS.map((d) => (
-              <div key={d} className="px-1 font-semibold">
+              <div key={d} className="px-1 font-medium">
                 {d}
               </div>
             ))}

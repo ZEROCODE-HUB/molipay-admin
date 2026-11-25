@@ -1,12 +1,12 @@
-import { useQuery,useQueryClient } from "@tanstack/react-query";
-import { listItems,type BcraItem } from "@/features/regulatory-reports/bcra.supabase";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { listItems, type BcraItem } from "@/features/regulatory-reports/bcra.supabase";
 import { useState } from "react";
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { Badge } from "@/shared/ui/badge";
-import { AlertTriangle,Settings2 } from "lucide-react";
+import { AlertTriangle, Settings2 } from "lucide-react";
 import { Card } from "@/shared/ui/card";
 import { ActionsDropdown } from "@/shared/ui/actions-dropdown";
-import { QK,RULES,errMsg,summaryParams } from "@/features/regulatory-reports/bcra-reports.rules";
+import { QK, RULES, errMsg, summaryParams } from "@/features/regulatory-reports/bcra-reports.rules";
 import { ParametersEntityCard } from "./parameters-entity-card";
 import { ItemDialog } from "./item-dialog";
 
@@ -27,7 +27,7 @@ export function ItemsTab() {
     },
     {
       key: "codigo",
-      label: "Código",
+      label: "Codigo",
       minWidth: 110,
       render: (p) => (
         <span className="font-mono tabular-nums">
@@ -37,7 +37,7 @@ export function ItemsTab() {
     },
     {
       key: "descripcion",
-      label: "Descripción",
+      label: "Descripcion",
       minWidth: 280,
       maxWidth: 420,
       tooltip: (p) => p.descripcion,
@@ -109,7 +109,7 @@ export function ItemsTab() {
             key={k}
             type="button"
             onClick={() => setApartado(k)}
-            className={`h-8 px-3 rounded-full border text-xs font-semibold ${
+            className={`h-8 px-3 rounded-full border text-xs font-medium ${
               apartado === k
                 ? "border-primary bg-primary/10 text-primary"
                 : "border-border text-muted-foreground hover:text-foreground"

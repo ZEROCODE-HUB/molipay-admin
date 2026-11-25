@@ -1,6 +1,6 @@
 import { createContext } from "react";
 import type { PermissionCode } from "./permission-codes";
-import type { PermissionsStatus,SessionPermissions } from "./rbac.types";
+import type { PermissionsStatus, SessionPermissions } from "./rbac.types";
 
 export type PermissionsContextValue = {
   status: PermissionsStatus;

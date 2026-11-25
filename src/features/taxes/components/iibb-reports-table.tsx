@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Download, X } from "lucide-react";
 import {
@@ -14,7 +15,6 @@ import { BtnOutline } from "@/shared/ui/button";
 import { DataTable, type Column } from "@/shared/ui/data-table";
 import {
   NEEDS_ACTION,
-  TIERS,
   date,
   download,
   filedTxt,
@@ -28,6 +28,9 @@ import {
 } from "@/features/taxes/tax-reports.rules";
 import { useFilingDownloads } from "./use-filing-downloads";
 import { IibbNextAction } from "./iibb-next-action";
+
+/** Lugar del encabezado de la seccion donde va el boton Exportar. */
+export const IIBB_REPORTS_ACTIONS_ID = "iibb-reports-actions";
 
 type Status = "" | "sin_presentar" | "sin_pagar" | "completos";
 
@@ -49,20 +52,22 @@ const STATUS_LABEL: Record<Exclude<Status, "">, string> = {
  * Reportes de IIBB: el aviso de lo pendiente y el registro de presentaciones
  * por periodo y tramo. Por defecto solo las versiones vigentes.
  */
-export function IibbReportsTable({
-  onOpen,
-}: {
-  onOpen: (periodo: string, tramo: 1 | 2 | 3) => void;
-}) {
+export function IibbReportsTable({ onOpen }: { onOpen: (periodo: string, tramo: number) => void }) {
   const downloads = useFilingDownloads();
   const filings = useQuery({ queryKey: QK_FILINGS, queryFn: () => listFilings() });
   const segments = useQuery({ queryKey: [...QK_SEGMENTS, 3], queryFn: () => listSegments(3) });
   const rows = useMemo(() => filings.data ?? [], [filings.data]);
+  const [actionsSlot, setActionsSlot] = useState<HTMLElement | null>(null);
+  useLayoutEffect(() => setActionsSlot(document.getElementById(IIBB_REPORTS_ACTIONS_ID)), []);
 
   const [period, setPeriod] = useState("");
   const [tier, setTier] = useState("");
   const [status, setStatus] = useState<Status>("");
   const [withReplaced, setWithReplaced] = useState(false);
+  const tierOptions = useMemo(
+    () => [...new Set([1, 2, 3, ...rows.map((r) => r.tramo)])].sort((a, b) => a - b),
+    [rows],
+  );
   const periods = useMemo(() => [...new Set(rows.map((r) => r.periodo))].sort().reverse(), [rows]);
 
   const visibles = useMemo(
@@ -116,7 +121,7 @@ export function IibbReportsTable({
         r.periodo,
         r.impuestoCodigo,
         r.archivo,
-        tierLabel(r.tramo),
+        tierLabel(r.tramo, r.desde, r.hasta),
         versionTxt(r),
         r.registros,
         r.totalRetenido.toFixed(2),
@@ -147,14 +152,14 @@ export function IibbReportsTable({
   const columns: Column<Filing>[] = [
     {
       key: "periodo",
-      label: "Período",
+      label: "Periodo",
       hint: "Mes de las operaciones informadas.",
       render: (r) => <span className="font-mono tabular-nums">{r.periodo}</span>,
     },
     {
       key: "impuesto",
       label: "Impuesto",
-      hint: "Ingresos Brutos retenido según el padrón SIRCUPA.",
+      hint: "Ingresos Brutos retenido segun el padrón SIRCUPA.",
       render: (r) => <span className="font-mono text-xs">{r.impuestoCodigo}</span>,
     },
     {
@@ -167,13 +172,13 @@ export function IibbReportsTable({
     {
       key: "tramo",
       label: "Tramo",
-      hint: "Decena del mes: 1 (días 1-10), 2 (11-20) o 3 (21-fin). Vence al 3.er día hábil después del cierre.",
-      render: (r) => tierLabel(r.tramo),
+      hint: 'Tramo del mes según la configuración de "Tramos" (p. ej. 1-7, 8-15, 16-22, 23-fin). Vence a los días hábiles configurados después del cierre.',
+      render: (r) => tierLabel(r.tramo, r.desde, r.hasta),
     },
     {
       key: "version",
-      label: "Versión",
-      hint: "Si el tramo cambia se genera una versión nueva. Se presenta la vigente.",
+      label: "Version",
+      hint: "Si el tramo cambia se genera una version nueva. Se presenta la vigente.",
       render: (r) => <Badge tone={r.vigente ? "success" : "neutral"}>{versionTxt(r)}</Badge>,
     },
     {
@@ -187,7 +192,7 @@ export function IibbReportsTable({
     {
       key: "creacion",
       label: "Creación",
-      hint: "Cuándo se generó esta versión.",
+      hint: "Cuándo se generó esta version.",
       render: (r) => <span className="text-xs whitespace-nowrap">{fmtCreacion(r.generadoAt)}</span>,
     },
     {
@@ -218,7 +223,15 @@ export function IibbReportsTable({
         />
       )}
 
-      <div className="flex flex-wrap items-center gap-2">
+      {actionsSlot &&
+        createPortal(
+          <BtnOutline onClick={exportList} disabled={visibles.length === 0}>
+            <Download size={14} /> Exportar
+          </BtnOutline>,
+          actionsSlot,
+        )}
+
+      <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card p-3">
         <select
           className={selectCls}
           value={period}
@@ -239,9 +252,9 @@ export function IibbReportsTable({
           aria-label="Tramo"
         >
           <option value="">Todos los tramos</option>
-          {TIERS.map((t) => (
-            <option key={t.n} value={t.n}>
-              {t.label}
+          {tierOptions.map((n) => (
+            <option key={n} value={n}>
+              Tramo {n}
             </option>
           ))}
         </select>
@@ -271,14 +284,11 @@ export function IibbReportsTable({
           <button
             type="button"
             onClick={clear}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
           >
             <X size={12} /> Limpiar
           </button>
         )}
-        <BtnOutline className="ml-auto" onClick={exportList} disabled={visibles.length === 0}>
-          <Download size={14} /> Exportar
-        </BtnOutline>
       </div>
 
       {filings.isError ? (
@@ -293,15 +303,15 @@ export function IibbReportsTable({
           pageSize={10}
           showGlobalFilter={false}
           showDownloadButton={false}
+          loading={filings.isLoading}
+          refreshing={filings.isFetching && !filings.isLoading}
           emptyMessage={
-            filings.isLoading
-              ? "Cargando reportes…"
-              : hasFilters
-                ? "No hay reportes con esos filtros."
-                : "Todavía no se generó ningún reporte. Usá «Generar reporte»."
+            hasFilters
+              ? "No hay reportes con esos filtros."
+              : "Todavía no se generó ningún reporte. Usá «Generar reporte»."
           }
           actions={(r) => (
-            <div className="flex items-center gap-3 text-xs font-semibold text-primary">
+            <div className="flex items-center gap-3 text-xs font-medium text-primary">
               <button
                 type="button"
                 className="hover:underline"

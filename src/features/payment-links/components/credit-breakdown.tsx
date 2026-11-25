@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { formatMoney } from "@/shared/lib/format";
 import { getBatch } from "@/features/payment-links/batches.supabase";
 import { esDelFile, netBatch } from "@/features/payment-links/batches.rules";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 /**
  * Desglose de una acreditacion de lote (movimiento `ACR-<lote>`): del bruto
@@ -16,7 +17,7 @@ export function CreditBreakdown({ idTxn }: { idTxn: string }) {
     enabled: !!batchId,
   });
   if (!batchId) return null;
-  if (q.isLoading) return <p className="text-sm text-muted-foreground">Cargando desglose…</p>;
+  if (q.isLoading) return <LoadingLines label="Cargando desglose…" />;
   const b = q.data;
   if (q.isError || !b)
     return <p className="text-sm text-red-700">No se pudo cargar el lote de esta acreditación.</p>;
@@ -43,7 +44,7 @@ export function CreditBreakdown({ idTxn }: { idTxn: string }) {
   return (
     <div className="mt-5 border-t pt-4 text-sm">
       <div className="flex items-center justify-between mb-2">
-        <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <h4 className="font-display text-sm font-medium text-foreground">
           Por qué recibió este monto
         </h4>
         <Link
@@ -69,7 +70,7 @@ export function CreditBreakdown({ idTxn }: { idTxn: string }) {
               <dd className="font-mono tabular-nums text-red-600">- {formatMoney(v)}</dd>
             </div>
           ))}
-        <div className="flex justify-between font-semibold border-t pt-1.5 mt-1">
+        <div className="flex justify-between font-medium border-t pt-1.5 mt-1">
           <dt>{b.estado === "Acreditado" ? "Acreditado al comercio" : "Neto a acreditar"}</dt>
           <dd className="font-mono tabular-nums">{formatMoney(n(netBatch(b)))}</dd>
         </div>

@@ -40,13 +40,13 @@ export function AlertsTable(props: { legajo?: string }) {
               coincidencias del cliente sí.
             </div>
           )}
-          <label className="text-xs font-semibold text-foreground mb-1.5 block">
+          <label className="text-xs font-medium text-foreground mb-1.5 block">
             Dictamen del analista
           </label>
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Fundamento de la resolución, documentación revisada…"
+            placeholder="Fundamento de la resolución, documentación revisada"
             className="w-full h-28 rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring/40 resize-none"
           />
           <p className="text-[11px] text-muted-foreground mt-1">

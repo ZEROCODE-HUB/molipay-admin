@@ -3,12 +3,12 @@ import { mockExecutions } from "@/features/system/integrations.rules";
 import { mockProximaExecution } from "@/features/system/integrations.rules";
 import { mockUltimaExecution } from "@/features/system/integrations.rules";
 import { mockHealth } from "@/features/system/integrations.rules";
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Badge } from "@/shared/ui/badge";
 import { useIntegrations } from "../integrations.hooks";
 import type { Integration } from "../integrations.types";
-import { CheckCircle2,AlertTriangle,XCircle } from "lucide-react";
+import { CheckCircle2, AlertTriangle, XCircle } from "lucide-react";
 import { PermissionGuard } from "@/features/rbac/access-gate";
 
 const mockTiempoRestante: Record<string, string> = {
@@ -65,7 +65,7 @@ export function IntegrationLoginsPage() {
   > = {
     ok: { label: "Funcionando correctamente", tone: "success", icon: CheckCircle2 },
     warning: { label: "Ejecución reciente con demoras", tone: "warn", icon: AlertTriangle },
-    error: { label: "Última ejecución fallida", tone: "danger", icon: XCircle },
+    error: { label: "Ultima ejecución fallida", tone: "danger", icon: XCircle },
   };
 
   const columns: Column<LoginConfig>[] = [
@@ -76,7 +76,7 @@ export function IntegrationLoginsPage() {
       filterable: true,
       render: (r) => (
         <div>
-          <div className="font-mono text-xs font-semibold">{r.nombre}</div>
+          <div className="font-mono text-xs font-medium">{r.nombre}</div>
           <div className="text-[11px] text-muted-foreground">{r.negocio}</div>
         </div>
       ),
@@ -89,7 +89,7 @@ export function IntegrationLoginsPage() {
     },
     {
       key: "ultimaEjecucion",
-      label: "Última ejecución",
+      label: "Ultima ejecución",
       sortable: true,
       filterable: "date",
       render: (r) => <span className="font-mono text-xs tabular-nums">{r.ultimaEjecucion}</span>,
@@ -112,7 +112,7 @@ export function IntegrationLoginsPage() {
       label: "Ejecuciones",
       sortable: true,
       render: (r) => (
-        <span className="font-semibold tabular-nums">{r.ejecuciones.toLocaleString()}</span>
+        <span className="font-medium tabular-nums">{r.ejecuciones.toLocaleString()}</span>
       ),
     },
     {

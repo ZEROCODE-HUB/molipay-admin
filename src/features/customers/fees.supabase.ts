@@ -2,14 +2,14 @@ import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import { toFee } from "@/infrastructure/supabase/legacy/mappers";
 import type {
-FeeCustomer,
-FeeCustomerRow,
-StatusFee,
-ModalidadFee,
-Page,
-Pagination,
-KindOperation,
-KindPerson,
+  FeeCustomer,
+  FeeCustomerRow,
+  StatusFee,
+  ModalidadFee,
+  Page,
+  Pagination,
+  KindOperation,
+  KindPerson,
 } from "@/infrastructure/supabase/legacy/types";
 
 export type FeeFilters = Pagination & {
@@ -28,6 +28,10 @@ export type FeeFilters = Pagination & {
   legajo?: string;
   /** CVU de la subcuenta (parcial). */
   cvu?: string;
+  /** Un solo buscador: legajo, correo, nombre o CUIT del cliente, o CVU de la subcuenta (parcial). */
+  legajoOCvu?: string;
+  /** Ordena por CVU (las comisiones de un mismo CVU quedan juntas). */
+  porCvu?: boolean;
 };
 
 const escapeLike = (v: string) => v.trim().replace(/[%_,()]/g, "\\$&");
@@ -44,6 +48,39 @@ async function idsCustomers(text: string, onlyLegajo = false): Promise<string[]>
   const { data, error } = await query;
   if (error) throw toAppError(error);
   return (data ?? []).map((r) => r.id as string);
+}
+
+/**
+ * Para cada comision general (sin CVU), los CVU del cliente a los que alcanza:
+ * todos sus CVU, marcando los que ya tienen comision propia habilitada del mismo tipo
+ * (en esos manda la del CVU).
+ */
+async function attachCvusDeGenerales(fees: FeeCustomer[]) {
+  const generales = fees.filter((f) => !f.subcuentaId && f.cliente?.legajo);
+  if (generales.length === 0) return;
+  const sb = requireSupabase();
+  const legajos = [...new Set(generales.map((f) => f.cliente!.legajo))];
+  const clienteIds = [...new Set(generales.map((f) => f.clienteId))];
+  const [subs, propias] = await Promise.all([
+    sb
+      .from("subaccounts")
+      .select("id, cbu, cliente_legajo, created_at")
+      .in("cliente_legajo", legajos),
+    sb
+      .from("comisiones_cliente")
+      .select("subcuenta_id, tipo")
+      .in("cliente_id", clienteIds)
+      .not("subcuenta_id", "is", null)
+      .eq("estado", "Habilitado"),
+  ]);
+  if (subs.error || propias.error) return; // dato complementario: si falla, la fila se muestra igual
+  const own = new Set((propias.data ?? []).map((p) => `${p.subcuenta_id}|${p.tipo}`));
+  for (const f of generales) {
+    f.cvusAplica = (subs.data ?? [])
+      .filter((s) => s.cliente_legajo === f.cliente!.legajo)
+      .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))
+      .map((s) => ({ cvu: s.cbu as string | null, propia: own.has(`${s.id}|${f.tipo}`) }));
+  }
 }
 
 async function idsSubaccountsByCvu(text: string): Promise<string[]> {
@@ -78,6 +115,8 @@ export async function listFees(filters: FeeFilters): Promise<Page<FeeCustomer>> 
     alcance: scope,
     legajo,
     cvu,
+    legajoOCvu,
+    porCvu,
   } = filters;
   const from = page * pageSize;
   const to = from + pageSize - 1;
@@ -100,6 +139,13 @@ export async function listFees(filters: FeeFilters): Promise<Page<FeeCustomer>> 
     const ids = await idsSubaccountsByCvu(cvu);
     query = query.in("subcuenta_id", ids.length ? ids : [NINGUNO]);
   }
+  if (legajoOCvu?.trim()) {
+    const [customers, subs] = await Promise.all([
+      idsCustomers(legajoOCvu),
+      idsSubaccountsByCvu(legajoOCvu),
+    ]);
+    query = query.or(`cliente_id.in.${inList(customers)},subcuenta_id.in.${inList(subs)}`);
+  }
   if (search?.trim()) {
     const q = `%${escapeLike(search)}%`;
     const customers = await idsCustomers(search);
@@ -108,7 +154,13 @@ export async function listFees(filters: FeeFilters): Promise<Page<FeeCustomer>> 
     );
   }
 
-  query = query.order("created_at", { ascending: false }).range(from, to);
+  query = porCvu
+    ? query
+        .order("subcuenta_id", { ascending: true, nullsFirst: false })
+        .order("cliente_id", { ascending: true })
+        .order("tipo", { ascending: true })
+        .range(from, to)
+    : query.order("created_at", { ascending: false }).range(from, to);
 
   const { data, error, count } = await query;
   if (error) throw toAppError(error);
@@ -126,8 +178,10 @@ export async function listFees(filters: FeeFilters): Promise<Page<FeeCustomer>> 
     subcuentas?: { cbu: string | null; nombre: string | null }[] | null;
   })[];
 
+  const fees = rows.map(toFee);
+  await attachCvusDeGenerales(fees);
   return {
-    rows: rows.map(toFee),
+    rows: fees,
     total: count ?? rows.length,
     page,
     pageSize,

@@ -9,7 +9,7 @@ export function Consumo({ actual: current, perfil: profile }: { actual: number; 
     <div className="min-w-[120px]">
       <div className="flex justify-between text-[11px] tabular-nums">
         <span>{formatMoney(current)}</span>
-        <span className="font-semibold">{pct}%</span>
+        <span className="font-medium">{pct}%</span>
       </div>
       <div className="mt-1 h-1.5 rounded-full bg-muted overflow-hidden">
         <div className={`h-full ${tone}`} style={{ width: `${Math.min(pct, 100)}%` }} />

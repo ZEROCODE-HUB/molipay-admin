@@ -1,4 +1,4 @@
-import { beforeEach,describe,expect,it,vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Cliente de Supabase falso: registra canales creados y cerrados.
 const created: { name: string; handler?: () => void; status?: (s: string) => void }[] = [];

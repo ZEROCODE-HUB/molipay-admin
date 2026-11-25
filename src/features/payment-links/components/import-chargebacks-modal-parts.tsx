@@ -19,7 +19,7 @@ export function SummaryCard({
   return (
     <div className={`rounded-lg border px-3 py-2 ${colors[tone]}`}>
       <div className="text-xs">{label}</div>
-      <div className="font-mono text-xl font-semibold">{value}</div>
+      <div className="font-mono text-xl font-medium tabular-nums">{value}</div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
-import { describe,expect,it } from "vitest";
-import { statusOf,toBackofficeUser } from "./backoffice-users.supabase";
+import { describe, expect, it } from "vitest";
+import { statusOf, toBackofficeUser } from "./backoffice-users.supabase";
 
 describe("statusOf", () => {
   it("inactivo, invitado (nunca definio clave) o activo", () => {

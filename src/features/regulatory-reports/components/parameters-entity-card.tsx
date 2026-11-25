@@ -1,10 +1,10 @@
-import { useQuery,useQueryClient } from "@tanstack/react-query";
-import { readParametersBcra,saveParameterBcra } from "@/features/regulatory-reports/bcra.supabase";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { readParametersBcra, saveParameterBcra } from "@/features/regulatory-reports/bcra.supabase";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Card } from "@/shared/ui/card";
 import { BtnPrimary } from "@/shared/ui/button";
-import { QK,errMsg } from "@/features/regulatory-reports/bcra-reports.rules";
+import { QK, errMsg } from "@/features/regulatory-reports/bcra-reports.rules";
 
 export function ParametersEntityCard() {
   const queryClient = useQueryClient();
@@ -42,12 +42,10 @@ export function ParametersEntityCard() {
 
   return (
     <Card className="p-4">
-      <div className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-3">
-        Datos de la entidad
-      </div>
+      <div className="text-[11px] font-medium text-muted-foreground mb-3">Datos de la entidad</div>
       <div className="grid grid-cols-1 sm:grid-cols-[1fr_1.4fr_auto] gap-3 items-end">
         <div>
-          <label className="text-xs font-semibold mb-1.5 block">
+          <label className="text-xs font-medium mb-1.5 block">
             CUIT de la entidad (nombre del paquete)
           </label>
           <input
@@ -58,7 +56,7 @@ export function ParametersEntityCard() {
           />
         </div>
         <div>
-          <label className="text-xs font-semibold mb-1.5 block">
+          <label className="text-xs font-medium mb-1.5 block">
             CBU de la cuenta a la vista (Apartado A, bloque 20000dd)
           </label>
           <input

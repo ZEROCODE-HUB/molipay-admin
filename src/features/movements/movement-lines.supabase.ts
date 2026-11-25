@@ -1,6 +1,6 @@
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
-import type { Page,Pagination } from "@/infrastructure/supabase/legacy/types";
+import type { Page, Pagination } from "@/infrastructure/supabase/legacy/types";
 
 // Movimientos por linea contable (vista public.v_transaction_lines).
 //

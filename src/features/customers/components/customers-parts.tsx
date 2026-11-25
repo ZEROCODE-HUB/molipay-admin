@@ -1,7 +1,7 @@
 import { type RiskPLD } from "@/features/customers/customers.supabase";
-import { AlertOctagon } from "lucide-react";
+import { AlertOctagon, Check } from "lucide-react";
 import { type Column } from "@/shared/ui/data-table";
-import { LEGAJO_TOOLTIP,LegajoCell } from "@/shared/ui/legajo-label";
+import { LEGAJO_TOOLTIP, LegajoCell } from "@/shared/ui/legajo-label";
 import { Badge } from "@/shared/ui/badge";
 import { SHOW_PLAFT_COLUMNS } from "@/app/feature-flags";
 import { type User } from "@/features/customers/customers.types";
@@ -49,7 +49,7 @@ export function RiskBadge({
 export function KycBadge({ completo }: { completo: boolean }) {
   return completo ? (
     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-xs font-medium bg-emerald-100 text-emerald-800 border-emerald-200">
-      ✓ Validado
+      <Check size={12} aria-hidden /> Validado
     </span>
   ) : (
     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-xs font-medium bg-amber-100 text-amber-800 border-amber-200">
@@ -94,7 +94,7 @@ export function ProfileConsumo({
       </div>
       <div className="h-1.5 rounded-full bg-muted overflow-hidden">
         <div
-          className={`h-full ${tone} transition-all`}
+          className={`h-full ${tone} transition-[width]`}
           style={{ width: `${Math.min(100, pct)}%` }}
         />
       </div>
@@ -163,7 +163,7 @@ export const columns: Column<User>[] = [
     minWidth: 70,
     render: (row) =>
       row.esPep ? (
-        <span className="inline-flex items-center justify-center w-7 h-5 rounded-md border text-xs font-semibold bg-red-100 text-red-800 border-red-200">
+        <span className="inline-flex items-center justify-center w-7 h-5 rounded-md border text-xs font-medium bg-red-100 text-red-800 border-red-200">
           Sí
         </span>
       ) : (

@@ -1,5 +1,5 @@
-import { type PermissionDefinition,type PermissionModule } from "@/features/rbac/rbac.types";
-import { type ActionColumn,type MatrixRow } from "./roles.types";
+import { type PermissionDefinition, type PermissionModule } from "@/features/rbac/rbac.types";
+import { type ActionColumn, type MatrixRow } from "./roles.types";
 
 export const checkboxClass = "h-4 w-4 cursor-pointer accent-primary disabled:cursor-not-allowed";
 

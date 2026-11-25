@@ -52,7 +52,7 @@ export function CreateModal({ onClose }: { onClose: () => void }) {
     <Modal open onClose={onClose} size="custom" className="max-w-md">
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="sticky top-0 bg-card border-b px-6 py-4 flex justify-between items-center">
-          <h3 className="font-display text-lg font-semibold flex items-center gap-2">
+          <h3 className="font-display text-lg font-medium flex items-center gap-2">
             <Plus size={18} /> Simular contracargo
           </h3>
           <button onClick={onClose} className="p-1.5 hover:bg-muted rounded-md">
@@ -116,7 +116,7 @@ export function CreateModal({ onClose }: { onClose: () => void }) {
             <button
               onClick={create}
               disabled={saving}
-              className="h-9 px-4 rounded-md bg-primary text-primary-foreground text-sm font-semibold disabled:opacity-50"
+              className="h-9 px-4 rounded-md bg-primary text-primary-foreground text-sm font-medium disabled:opacity-50"
             >
               {saving ? "Creando…" : "Simular impacto"}
             </button>

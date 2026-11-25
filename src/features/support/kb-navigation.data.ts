@@ -1,4 +1,3 @@
-/* eslint-disable */
 // Archivo generado automáticamente por scripts/generate-kb-nav.mjs (disparado por el hook git post-commit).
 // No editar manualmente: se regenera en cada commit a partir de src/routeTree.gen.ts.
 

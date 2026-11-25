@@ -1,15 +1,15 @@
-import { Globe,Landmark,Link2 } from "lucide-react";
+import { Globe, Landmark, Link2 } from "lucide-react";
 import {
-type FieldDef,
-type HistoryRecord,
-type ModuleVinculado,
-type MovementOperational,
-type ParameterAlert,
-type ParameterBlock,
-type UserData,
-type UserDocument,
-type UserStatus,
-type ValidationAutomatica,
+  type FieldDef,
+  type HistoryRecord,
+  type ModuleVinculado,
+  type MovementOperational,
+  type ParameterAlert,
+  type ParameterBlock,
+  type UserData,
+  type UserDocument,
+  type UserStatus,
+  type ValidationAutomatica,
 } from "./customer-modal.types";
 
 export const statusLabel: Record<UserStatus, string> = {

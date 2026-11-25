@@ -2,12 +2,12 @@ import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import { toResolver } from "@/infrastructure/supabase/legacy/mappers";
 import type {
-Page,
-Pagination,
-Resolver,
-ResolverStatus,
-ResolverInput,
-ResolverRow,
+  Page,
+  Pagination,
+  Resolver,
+  ResolverStatus,
+  ResolverInput,
+  ResolverRow,
 } from "@/infrastructure/supabase/legacy/types";
 import { escapeLike } from "@/infrastructure/supabase/query-helpers";
 

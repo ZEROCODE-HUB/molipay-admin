@@ -1,8 +1,8 @@
-import { keepPreviousData,useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
-listLinesMovement,
-type LineFilters,
-type LineMovement,
+  listLinesMovement,
+  type LineFilters,
+  type LineMovement,
 } from "@/features/movements/movement-lines.supabase";
 import type { Page } from "@/infrastructure/supabase/legacy/types";
 import { useRealtimeInvalidation } from "@/infrastructure/supabase/use-realtime-invalidation";

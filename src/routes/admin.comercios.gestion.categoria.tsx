@@ -8,7 +8,7 @@ export const Route = createFileRoute("/admin/comercios/gestion/categoria")({
       { title: "Códigos de categoría — Admin — Moli" },
       {
         name: "description",
-        content: "Administración de códigos de categoría para comercios.",
+        content: "Administración de códigos de categoria para comercios.",
       },
     ],
   }),

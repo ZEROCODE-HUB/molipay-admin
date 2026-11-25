@@ -1,7 +1,7 @@
 import { fmtPct } from "@/shared/lib/fee-schedule";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { LegajoCell } from "@/shared/ui/legajo-label";
-import { configLabel,desgloseDe } from "@/features/customers/customer-fees.rules";
+import { configLabel, desgloseDe } from "@/features/customers/customer-fees.rules";
 import { DesglosePreview } from "./customer-fees-parts";
 
 import type { CustomerFeesPageVm } from "./use-customer-fees-page";
@@ -40,7 +40,7 @@ export function CustomerFeeDetailDialog({
               {viewing.cvu ? (
                 <span className="font-medium font-mono tabular-nums">{viewing.cvu}</span>
               ) : (
-                <span className="font-medium">Toda la cuenta (respaldo del cliente)</span>
+                <span className="font-medium">General: todos sus CVU sin comisión propia</span>
               )}
             </div>
             <div>

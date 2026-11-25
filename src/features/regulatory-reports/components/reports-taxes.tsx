@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { Badge } from "@/shared/ui/badge";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
-import { Download,FileText,Plus } from "lucide-react";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
+import { Download, FileText, Plus } from "lucide-react";
 import { downloadText } from "@/shared/lib/download";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Label,Select } from "@/shared/ui/form-controls";
+import { Label, Select } from "@/shared/ui/form-controls";
 import { type Tax } from "@/features/regulatory-reports/reports.types";
 import {
-TAXES_AVAILABLES,
-generateTxtTax,
-generateXmlTax,
-taxesData,
+  TAXES_AVAILABLES,
+  generateTxtTax,
+  generateXmlTax,
+  taxesData,
 } from "@/features/regulatory-reports/reports.rules";
 import { TaxDetailModal } from "./tax-detail-modal";
 
@@ -61,7 +61,7 @@ export function ReportsTaxes() {
   const columns: Column<Tax>[] = [
     {
       key: "periodo",
-      label: "Período",
+      label: "Periodo",
       filterable: true,
       sortable: true,
       render: (r) => <span className="font-mono tabular-nums">{r.periodo}</span>,
@@ -162,7 +162,7 @@ export function ReportsTaxes() {
           open
           onClose={() => setGenerating(false)}
           title="Generar reporte"
-          description="Completá los datos para generar un nuevo reporte de impuesto."
+          description="Completá los datos para generar un nuevo reporte de impuesto"
           onSubmit={generateReport}
           submitLabel="Generar reporte"
           size="md"

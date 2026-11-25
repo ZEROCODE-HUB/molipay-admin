@@ -2,7 +2,7 @@ import { moneyInputToNumber } from "@/shared/lib/money";
 import { userMessage } from "@/shared/lib/errors";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { RefreshCw,Loader2,Landmark,History } from "lucide-react";
+import { RefreshCw, Loader2, Landmark, History } from "lucide-react";
 import { toast } from "sonner";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { BtnOutline } from "@/shared/ui/button";
@@ -10,10 +10,10 @@ import { PageHeader } from "@/shared/ui/page-header";
 import { AlertsTable } from "@/features/alerts/components/alerts-table";
 import { ALERTS_QUERY_KEY } from "@/features/alerts/alerts-table.rules";
 import {
-netDeposito,
-runComplianceSweep,
-simulateDeposit,
-simulateHistory,
+  netDeposito,
+  runComplianceSweep,
+  simulateDeposit,
+  simulateHistory,
 } from "@/features/regulatory-reports/compliance.supabase";
 import { formatDateTime } from "@/shared/lib/format";
 
@@ -50,7 +50,7 @@ export function AlertsPage() {
     <>
       <PageHeader
         title="Listado de alertas"
-        description="Alertas generadas por el motor de monitoreo y el screening PLAFT."
+        description="Alertas generadas por el motor de monitoreo y el screening PLAFT"
         action={
           <div className="flex flex-wrap gap-2">
             <BtnOutline onClick={() => setSimOpen(true)}>
@@ -140,24 +140,24 @@ function SimulateDepositoDialog({ onClose, onDone }: { onClose: () => void; onDo
       open
       onClose={onClose}
       title="Simular depósito entrante"
-      description="Registra un PAY-IN de prueba que pasa por las reglas de depósitos (solo desarrollo)."
+      description="Registra un PAY-IN de prueba que pasa por las reglas de depósitos (solo desarrollo)"
       onSubmit={() => void send()}
       submitLabel={sending ? "Enviando…" : "Simular"}
     >
       <div className="grid grid-cols-2 gap-3">
         <div className="col-span-2">
-          <label className="text-xs font-semibold mb-1.5 block">
+          <label className="text-xs font-medium mb-1.5 block">
             CVU destino (subcuenta del cliente)
           </label>
           <input
             className={`${inputCls} font-mono`}
             value={form.cbu}
             onChange={(e) => setForm({ ...form, cbu: e.target.value })}
-            placeholder="0000003100..."
+            placeholder="0000003100…"
           />
         </div>
         <div>
-          <label className="text-xs font-semibold mb-1.5 block">Importe (ARS)</label>
+          <label className="text-xs font-medium mb-1.5 block">Importe (ARS)</label>
           <input
             className={inputCls}
             type="number"
@@ -168,7 +168,7 @@ function SimulateDepositoDialog({ onClose, onDone }: { onClose: () => void; onDo
           />
         </div>
         <div>
-          <label className="text-xs font-semibold mb-1.5 block">CUIT del depositante</label>
+          <label className="text-xs font-medium mb-1.5 block">CUIT del depositante</label>
           <input
             className={`${inputCls} font-mono`}
             value={form.cuit}
@@ -177,7 +177,7 @@ function SimulateDepositoDialog({ onClose, onDone }: { onClose: () => void; onDo
           />
         </div>
         <div>
-          <label className="text-xs font-semibold mb-1.5 block">Titular del depositante</label>
+          <label className="text-xs font-medium mb-1.5 block">Titular del depositante</label>
           <input
             className={inputCls}
             value={form.titular}
@@ -185,7 +185,7 @@ function SimulateDepositoDialog({ onClose, onDone }: { onClose: () => void; onDo
           />
         </div>
         <div>
-          <label className="text-xs font-semibold mb-1.5 block">CBU de origen</label>
+          <label className="text-xs font-medium mb-1.5 block">CBU de origen</label>
           <input
             className={`${inputCls} font-mono`}
             value={form.cbuOrigen}
@@ -264,18 +264,18 @@ function SimulateHistoryDialog({ onClose }: { onClose: () => void }) {
     >
       <div className="grid grid-cols-2 gap-3">
         <div className="col-span-2">
-          <label className="text-xs font-semibold mb-1.5 block">
+          <label className="text-xs font-medium mb-1.5 block">
             CVU destino (subcuenta del cliente)
           </label>
           <input
             className={`${inputCls} font-mono`}
             value={form.cbu}
             onChange={(e) => setForm({ ...form, cbu: e.target.value })}
-            placeholder="0000003100..."
+            placeholder="0000003100…"
           />
         </div>
         <div className="col-span-2">
-          <label className="text-xs font-semibold mb-1.5 block">Monto total del mes (ARS)</label>
+          <label className="text-xs font-medium mb-1.5 block">Monto total del mes (ARS)</label>
           <input
             className={inputCls}
             type="number"
@@ -287,7 +287,7 @@ function SimulateHistoryDialog({ onClose }: { onClose: () => void }) {
           />
         </div>
         <div>
-          <label className="text-xs font-semibold mb-1.5 block">Cantidad de depósitos</label>
+          <label className="text-xs font-medium mb-1.5 block">Cantidad de depósitos</label>
           <input
             className={inputCls}
             type="number"
@@ -299,7 +299,7 @@ function SimulateHistoryDialog({ onClose }: { onClose: () => void }) {
           />
         </div>
         <div>
-          <label className="text-xs font-semibold mb-1.5 block">Meses hacia atrás</label>
+          <label className="text-xs font-medium mb-1.5 block">Meses hacia atrás</label>
           <select
             className={inputCls}
             value={form.meses}

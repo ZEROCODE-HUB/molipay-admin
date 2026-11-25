@@ -8,12 +8,13 @@ import {
 } from "@/features/payment-links/credits.supabase";
 import { Amount, errMsg } from "@/features/payment-links/components/credits-common";
 import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
-import { Send } from "lucide-react";
+import { Send, X } from "lucide-react";
 import { Card } from "@/shared/ui/card";
 import { SimulateChargebacksModal } from "@/features/payment-links/components/simulate-chargebacks-modal";
 import { type StatusDay } from "@/features/payment-links/credit-calendar.types";
 import { STATUSES_DAY } from "@/features/payment-links/credit-calendar.rules";
 import { RowBatch } from "./row-batch";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 /**
  * Popup del dia (backoffice, todos los comercios): resumen por estado con
@@ -83,13 +84,13 @@ export function BatchesDelDay({
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
-      <div className="relative bg-card rounded-xl w-full max-w-5xl max-h-[92vh] overflow-y-auto shadow-xl">
+      <div className="relative bg-card rounded-lg w-full max-w-5xl max-h-[92vh] overflow-y-auto shadow-xl">
         <div className="sticky top-0 bg-card border-b px-6 py-4 flex flex-wrap justify-between items-start gap-3 z-10">
           <div>
-            <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+            <div className="text-[11px] text-muted-foreground">
               Acreditaciones del día · todos los comercios
             </div>
-            <h3 className="font-display text-lg font-semibold capitalize">{dateLarga}</h3>
+            <h3 className="font-display text-lg font-medium capitalize">{dateLarga}</h3>
             <p className="text-sm text-muted-foreground">
               {deBrand.length} lote(s) · {new Set(deBrand.map((l) => l.comercio_id)).size}{" "}
               comercio(s) · total <Amount v={totalDay} strong />
@@ -115,14 +116,14 @@ export function BatchesDelDay({
               className="h-9 w-9 inline-flex items-center justify-center rounded-md border bg-card text-foreground hover:bg-muted"
               aria-label="Cerrar"
             >
-              ✕
+              <X size={16} aria-hidden />
             </button>
           </div>
         </div>
 
         <div className="p-6 space-y-5">
           {q.isLoading ? (
-            <p className="text-sm text-muted-foreground">Cargando…</p>
+            <LoadingLines label="Cargando…" />
           ) : q.isError ? (
             <p className="text-sm text-red-700">
               {errMsg(q.error)} (¿se aplicó la migración 20261030150000?)
@@ -140,7 +141,7 @@ export function BatchesDelDay({
                       type="button"
                       disabled={r.n === 0}
                       onClick={() => setFilter(active ? "todos" : e.k)}
-                      className={`rounded-xl border-2 p-4 text-left transition disabled:opacity-40 disabled:cursor-default ${e.borde} ${
+                      className={`rounded-lg border-2 p-4 text-left transition disabled:opacity-40 disabled:cursor-default ${e.borde} ${
                         active
                           ? `${e.fondo} ring-2 ring-offset-1 ring-primary/40`
                           : r.n
@@ -148,12 +149,12 @@ export function BatchesDelDay({
                             : "bg-card"
                       }`}
                     >
-                      <div className="flex items-center gap-2 text-sm font-semibold">
+                      <div className="flex items-center gap-2 text-sm font-medium">
                         <span className={`h-2.5 w-2.5 rounded-full ${e.color}`} />
                         {e.titulo}
                       </div>
                       <div
-                        className={`font-mono text-xl font-bold mt-1.5 tabular-nums ${r.n ? e.texto : "text-muted-foreground"}`}
+                        className={`font-mono text-xl font-medium mt-1.5 tabular-nums ${r.n ? e.texto : "text-muted-foreground"}`}
                       >
                         <Amount v={r.monto} />
                       </div>
@@ -174,7 +175,7 @@ export function BatchesDelDay({
                   </span>
                   <button
                     type="button"
-                    className="text-xs font-semibold underline"
+                    className="text-xs font-medium underline"
                     onClick={() => setFilter("vencido")}
                   >
                     Ver vencidas
@@ -183,7 +184,7 @@ export function BatchesDelDay({
               )}
 
               {deBrand.length === 0 ? (
-                <div className="rounded-xl border border-dashed py-10 text-center text-sm text-muted-foreground">
+                <div className="rounded-lg border border-dashed py-10 text-center text-sm text-muted-foreground">
                   No hay lotes con fecha de este día.
                 </div>
               ) : (
@@ -198,7 +199,7 @@ export function BatchesDelDay({
                             key={k}
                             type="button"
                             onClick={() => setFilter(k)}
-                            className={`h-8 px-3 rounded-full border text-xs font-semibold inline-flex items-center gap-1.5 ${
+                            className={`h-8 px-3 rounded-full border text-xs font-medium inline-flex items-center gap-1.5 ${
                               filter === k
                                 ? "bg-primary text-primary-foreground border-primary"
                                 : "bg-card text-foreground hover:bg-muted"
@@ -238,7 +239,7 @@ export function BatchesDelDay({
                       <Card key={ls[0].comercio_id} className="p-0 overflow-hidden">
                         <div className="flex items-center justify-between bg-muted/40 px-4 py-2">
                           <div>
-                            <span className="font-semibold text-sm">{ls[0].comercio}</span>{" "}
+                            <span className="font-medium text-sm">{ls[0].comercio}</span>{" "}
                             <span className="font-mono text-xs text-muted-foreground">
                               {ls[0].legajo}
                             </span>
@@ -247,7 +248,7 @@ export function BatchesDelDay({
                         </div>
                         <table className="w-full text-sm">
                           <thead className="text-xs text-muted-foreground">
-                            <tr className="text-left">
+                            <tr className="">
                               <th className="px-4 py-1.5">Bandera</th>
                               <th className="px-4 py-1.5">Lote</th>
                               <th className="px-4 py-1.5 text-right">Ops</th>
@@ -277,7 +278,7 @@ export function BatchesDelDay({
 
               {/* Actividad del dia */}
               <div>
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
+                <h4 className="font-display text-sm font-medium text-foreground mb-2">
                   Actividad del día
                 </h4>
                 {!hayActividad ? (
@@ -287,7 +288,7 @@ export function BatchesDelDay({
                 ) : (
                   <div className="grid md:grid-cols-3 gap-3">
                     <Card className="p-3">
-                      <div className="text-xs font-semibold mb-1.5 flex items-center gap-1.5">
+                      <div className="text-xs font-medium mb-1.5 flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-emerald-500" /> Acreditaciones
                         ejecutadas ({act!.acreditaciones.length})
                       </div>
@@ -307,7 +308,7 @@ export function BatchesDelDay({
                       )}
                     </Card>
                     <Card className="p-3">
-                      <div className="text-xs font-semibold mb-1.5 flex items-center gap-1.5">
+                      <div className="text-xs font-medium mb-1.5 flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-violet-500" /> Adelantos
                         acreditados ({act!.adelantos.length})
                       </div>
@@ -325,7 +326,7 @@ export function BatchesDelDay({
                       )}
                     </Card>
                     <Card className="p-3">
-                      <div className="text-xs font-semibold mb-1.5 flex items-center gap-1.5">
+                      <div className="text-xs font-medium mb-1.5 flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-sky-500" /> Archivos de Payway
                         importados ({act!.importaciones.length})
                       </div>

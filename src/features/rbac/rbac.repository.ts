@@ -1,5 +1,5 @@
 import type { PermissionCode } from "./permission-codes";
-import type { PermissionModule,Role,RoleInput,SessionPermissions } from "./rbac.types";
+import type { PermissionModule, Role, RoleInput, SessionPermissions } from "./rbac.types";
 
 type ReadOptions = { signal?: AbortSignal };
 

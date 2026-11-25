@@ -71,7 +71,7 @@ export function SummaryRegistry({ p }: { p: RegistryIibb }) {
       )}
       {k && k.cambios.length > 0 && (
         <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
+          <h4 className="font-display text-sm font-medium text-foreground mb-2">
             Clientes con cambio de alícuota ({n(k.clientes_con_cambio)}
             {k.clientes_con_cambio > k.cambios.length ? `, se muestran ${k.cambios.length}` : ""})
           </h4>
@@ -79,10 +79,10 @@ export function SummaryRegistry({ p }: { p: RegistryIibb }) {
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-muted/60 border-b text-left text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-2 font-medium">Cliente</th>
-                  <th className="px-3 py-2 font-medium">CUIT</th>
-                  <th className="px-3 py-2 font-medium text-right">Anterior</th>
-                  <th className="px-3 py-2 font-medium text-right">Nueva</th>
+                  <th className="px-3 py-2">Cliente</th>
+                  <th className="px-3 py-2">CUIT</th>
+                  <th className="px-3 py-2 text-right">Anterior</th>
+                  <th className="px-3 py-2 text-right">Nueva</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
@@ -90,7 +90,7 @@ export function SummaryRegistry({ p }: { p: RegistryIibb }) {
                   <tr key={c.legajo}>
                     <td className="px-3 py-1.5">
                       <div className="font-medium truncate max-w-[220px]">{c.nombre}</div>
-                      <div className="text-[10px] text-muted-foreground font-mono">{c.legajo}</div>
+                      <div className="text-[11px] text-muted-foreground font-mono">{c.legajo}</div>
                     </td>
                     <td className="px-3 py-1.5 font-mono">{c.cuit}</td>
                     <td className="px-3 py-1.5 text-right font-mono">

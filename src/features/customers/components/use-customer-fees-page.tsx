@@ -4,19 +4,19 @@ import { type TableServerFilters } from "@/shared/ui/data-table";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { useFees } from "@/features/customers/fees.hooks";
 import {
-type KindOperation,
-type ModalidadFee,
-type StatusFee,
+  type KindOperation,
+  type ModalidadFee,
+  type StatusFee,
 } from "@/infrastructure/supabase/legacy/types";
 import { useCan } from "@/features/rbac/rbac.hooks";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
-import { Edit3,Eye,XCircle } from "lucide-react";
+import { Edit3, Eye, XCircle } from "lucide-react";
 import { getCustomerByEmail } from "@/features/customers/customers.supabase";
-import { listFees,setFeeStatus,upsertFee } from "@/features/customers/fees.supabase";
-import { isAppError,userMessage } from "@/shared/lib/errors";
+import { listFees, setFeeStatus, upsertFee } from "@/features/customers/fees.supabase";
+import { isAppError, userMessage } from "@/shared/lib/errors";
 import { desgloseFromConfig } from "@/shared/lib/fee-schedule";
-import { AMOUNT_OPERATION_REF,KINDS_FEE_USERS } from "@/features/customers/customer-fees.rules";
-import { type Fee,type FeeDraft } from "@/features/customers/customer-fees.types";
+import { AMOUNT_OPERATION_REF, KINDS_FEE_USERS } from "@/features/customers/customer-fees.rules";
+import { type Fee, type FeeDraft } from "@/features/customers/customer-fees.types";
 
 /** Estado y acciones de CustomerFeesPage: el componente solo dibuja. */
 export function useCustomerFeesPage() {
@@ -36,10 +36,8 @@ export function useCustomerFeesPage() {
     setFiltersPanel(f);
   };
   const [scope, setScope] = useState<"" | "cvu" | "cuenta">("");
-  const [legajoFilter, setLegajoFilter] = useState("");
-  const [cvuFilter, setCvuFilter] = useState("");
-  const legajoQ = useDebouncedValue(legajoFilter.trim(), 350);
-  const cvuQ = useDebouncedValue(cvuFilter.trim(), 350);
+  const [accountFilter, setAccountFilter] = useState("");
+  const accountQ = useDebouncedValue(accountFilter.trim(), 350);
 
   // Depósito y Retiro se filtran en la base: así el total y las páginas coinciden.
   const { rows, total, isLoading, isFetching, isError, error, refetch } = useFees({
@@ -51,8 +49,8 @@ export function useCustomerFeesPage() {
     modalidad: (filtersPanel.enums.modalidad as ModalidadFee) || undefined,
     estado: (filtersPanel.enums.estado as StatusFee) || undefined,
     alcance: scope || undefined,
-    legajo: legajoQ || undefined,
-    cvu: cvuQ || undefined,
+    legajoOCvu: accountQ || undefined,
+    porCvu: true,
   });
 
   const [viewing, setViewing] = useState<Fee | null>(null);
@@ -72,7 +70,7 @@ export function useCustomerFeesPage() {
   const canCreate = can("crear", "usuarios");
   const canUpdate = can("modificar", "usuarios");
 
-  const data: Fee[] = rows.map((c) => ({
+  const base: Fee[] = rows.map((c) => ({
     id: c.id,
     legajo: c.cliente?.legajo ?? "—",
     correo: c.cliente?.correo ?? "—",
@@ -88,7 +86,16 @@ export function useCustomerFeesPage() {
     descripcion: c.descripcion ?? "",
     subcuentaId: c.subcuentaId,
     cvu: c.subcuenta?.cbu ?? null,
+    cvusAplica: c.cvusAplica,
   }));
+  // Una comision general se lista por separado en cada CVU del cliente al que aplica
+  // (los que tienen comision propia del mismo tipo quedan fuera: ahi manda la propia).
+  const data: Fee[] = base.flatMap((f) => {
+    if (f.subcuentaId) return [{ ...f, rowKey: f.id }];
+    const cvus = (f.cvusAplica ?? []).filter((c) => !c.propia);
+    if (cvus.length === 0) return [{ ...f, rowKey: f.id, general: true }];
+    return cvus.map((c, i) => ({ ...f, cvu: c.cvu, rowKey: `${f.id}-${i}`, general: true }));
+  });
 
   const [draft, setDraft] = useState<FeeDraft>({
     correo: "",
@@ -117,8 +124,8 @@ export function useCustomerFeesPage() {
             disabled: !canUpdate,
             onClick: () =>
               setConfirmAction({
-                title: "Deshabilitar comisión",
-                message: `¿Estás seguro de deshabilitar la comisión ${row.legajo}?`,
+                title: "Deshabilitar comision",
+                message: `¿Estás seguro de deshabilitar la comision ${row.legajo}?`,
                 confirmLabel: "Deshabilitar",
                 variant: "danger",
                 onConfirm: () => changeStatus(row, "Deshabilitado"),
@@ -132,8 +139,8 @@ export function useCustomerFeesPage() {
             disabled: !canUpdate,
             onClick: () =>
               setConfirmAction({
-                title: "Habilitar comisión",
-                message: `¿Estás seguro de habilitar la comisión ${row.legajo}?`,
+                title: "Habilitar comision",
+                message: `¿Estás seguro de habilitar la comision ${row.legajo}?`,
                 confirmLabel: "Habilitar",
                 variant: "default",
                 onConfirm: () => changeStatus(row, "Habilitado"),
@@ -199,10 +206,10 @@ export function useCustomerFeesPage() {
             (c) => c.id !== row.id && (c.subcuentaId ?? null) === (row.subcuentaId ?? null),
           );
           if (otra) {
-            const scope = row.cvu ? `el CVU ${row.cvu}` : "toda la cuenta";
+            const scope = row.cvu ? `el CVU ${row.cvu}` : "la comisión general del cliente";
             setConfirmAction({
-              title: "Ya hay una comisión activa de ese tipo",
-              message: `Ya hay una comisión de "${row.tipo}" habilitada para ${scope}. Deshabilitá esa antes de activar otra.`,
+              title: "Ya hay una comision activa de ese tipo",
+              message: `Ya hay una comision de "${row.tipo}" habilitada para ${scope}. Deshabilitá esa antes de activar otra.`,
               confirmLabel: "Cerrar",
               variant: "danger",
               onConfirm: () => setConfirmAction(null),
@@ -257,7 +264,7 @@ export function useCustomerFeesPage() {
         if (otra) {
           const scope = draft.subcuentaId
             ? `el CVU elegido`
-            : `toda la cuenta de ${customer.correo}`;
+            : `la comisión general de ${customer.correo}`;
           setFormError(
             `Ya hay una comisión de "${draft.tipo}" activa para ${scope}. Deshabilitá esa, o guardá esta como "Deshabilitado".`,
           );
@@ -318,10 +325,8 @@ export function useCustomerFeesPage() {
     applyFilters,
     scope,
     setScope,
-    legajoFilter,
-    setLegajoFilter,
-    cvuFilter,
-    setCvuFilter,
+    accountFilter,
+    setAccountFilter,
     total,
     isLoading,
     isFetching,

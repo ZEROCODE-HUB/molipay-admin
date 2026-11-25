@@ -1,67 +1,46 @@
 import { formatMoney } from "@/shared/lib/format";
-import { Card } from "@/shared/ui/card";
+import { StatItem, StatStrip } from "@/shared/ui/stat-strip";
 
 import type { AdvancesPageVm } from "./use-advances-page";
 
 export function AdvancesKpis({ poolCabecera }: Pick<AdvancesPageVm, "poolCabecera">) {
+  const cupo = poolCabecera?.cupoDisponiblePool ?? 0;
+  const tone = cupo <= 0 ? "danger" : cupo < 10000 ? "warn" : "ok";
+  const DOT = { danger: "bg-red-500", warn: "bg-amber-500", ok: "bg-emerald-500" } as const;
+  const TEXT = { danger: "Sin liquidez", warn: "Cupo bajo", ok: "Con liquidez" } as const;
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
-      <Card className="p-4">
-        <div className="text-xs text-muted-foreground uppercase tracking-wide">
-          Pendiente de acreditar (recaudadora Payway)
-        </div>
-        <div className="font-mono text-2xl font-semibold mt-1">
-          {poolCabecera ? formatMoney(poolCabecera.poolRecaudacionTotal) : "—"}
-        </div>
-        <div className="text-[11px] text-muted-foreground mt-1">
-          Lo que Payway ya depositó y todavía no es saldo de ningún comercio. Es la única fuente de
-          fondeo para los adelantos.
-        </div>
-      </Card>
-      <Card className="p-4">
-        <div className="text-xs text-muted-foreground uppercase tracking-wide">
-          Adelantos en curso
-        </div>
-        <div className="font-mono text-2xl font-semibold mt-1">
-          {poolCabecera ? formatMoney(poolCabecera.adelantosEnCurso) : "—"}
-        </div>
-        <div className="text-[11px] text-muted-foreground mt-1">
-          Adelantos acreditados que todavía no se compensaron con los lotes del comercio.
-        </div>
-      </Card>
-      <Card
-        className={
-          "p-4 border-l-4 " +
-          ((poolCabecera?.cupoDisponiblePool ?? 0) <= 0
-            ? "border-l-red-500"
-            : (poolCabecera?.cupoDisponiblePool ?? 0) < 10000
-              ? "border-l-amber-500"
-              : "border-l-emerald-500")
+    <StatStrip cols={3}>
+      <StatItem
+        label="Pendiente de acreditar (recaudadora Payway)"
+        value={poolCabecera ? formatMoney(poolCabecera.poolRecaudacionTotal) : "—"}
+        sub="Lo que Payway ya depositó y todavía no es saldo de ningún comercio. Es la única fuente de fondeo para los adelantos."
+      />
+      <StatItem
+        label="Adelantos en curso"
+        value={poolCabecera ? formatMoney(poolCabecera.adelantosEnCurso) : "—"}
+        sub="Adelantos acreditados que todavía no se compensaron con los lotes del comercio."
+      />
+      <StatItem
+        label="Cupo disponible del pool"
+        icon={
+          poolCabecera ? (
+            <span className={`h-1.5 w-1.5 rounded-full ${DOT[tone]}`} aria-hidden />
+          ) : undefined
         }
-      >
-        <div className="text-xs text-muted-foreground uppercase tracking-wide flex items-center justify-between">
-          <span>Cupo disponible del pool</span>
-          {(poolCabecera?.cupoDisponiblePool ?? 0) <= 0 && (
-            <span className="text-red-600 font-semibold">⚠ Sin liquidez</span>
-          )}
-        </div>
-        <div
-          className={
-            "font-mono text-2xl font-semibold mt-1 " +
-            ((poolCabecera?.cupoDisponiblePool ?? 0) <= 0
-              ? "text-red-600"
-              : (poolCabecera?.cupoDisponiblePool ?? 0) < 10000
-                ? "text-amber-700"
-                : "text-emerald-700")
-          }
-        >
-          {poolCabecera ? formatMoney(poolCabecera.cupoDisponiblePool) : "—"}
-        </div>
-        <div className="text-[11px] text-muted-foreground mt-1">
-          Pendiente de acreditar − adelantos sin compensar. Define si se puede seguir acreditando
-          adelantos.
-        </div>
-      </Card>
-    </div>
+        value={
+          <span className="flex items-baseline gap-2">
+            {poolCabecera ? formatMoney(cupo) : "—"}
+            {poolCabecera && tone !== "ok" && (
+              <span
+                className={`text-xs font-medium ${tone === "danger" ? "text-red-700" : "text-amber-700"}`}
+              >
+                {TEXT[tone]}
+              </span>
+            )}
+          </span>
+        }
+        sub="Pendiente de acreditar − adelantos sin compensar. Define si se puede seguir acreditando adelantos."
+      />
+    </StatStrip>
   );
 }

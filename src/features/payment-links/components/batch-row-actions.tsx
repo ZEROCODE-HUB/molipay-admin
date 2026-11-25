@@ -22,7 +22,7 @@ export type BatchRowHandlers = {
 export function batchRowActions(r: BatchCredit, h: BatchRowHandlers): ActionItem[] {
   const base: ActionItem[] = [
     {
-      label: r.estado === "Acreditado" ? "Ver liquidación" : "Ver detalle",
+      label: r.estado === "Acreditado" ? "Ver liquidacion" : "Ver detalle",
       icon: Eye,
       onClick: () => h.onDetail(r),
     },
@@ -71,7 +71,7 @@ export function BatchRowButton({ r, h }: { r: BatchCredit; h: BatchRowHandlers }
     return (
       <button
         onClick={() => h.onUploadCsv(r)}
-        className="h-8 px-3 rounded-md text-xs font-semibold bg-primary text-primary-foreground hover:opacity-90 inline-flex items-center gap-1"
+        className="h-8 px-3 rounded-md text-xs font-medium bg-primary text-primary-foreground hover:opacity-90 inline-flex items-center gap-1"
       >
         <FileUp size={13} /> Subir CSV
       </button>
@@ -82,7 +82,7 @@ export function BatchRowButton({ r, h }: { r: BatchCredit; h: BatchRowHandlers }
       return (
         <button
           onClick={() => h.onReconcile(r)}
-          className="h-8 px-3 rounded-md text-xs font-semibold bg-card border text-foreground hover:bg-muted inline-flex items-center gap-1"
+          className="h-8 px-3 rounded-md text-xs font-medium bg-card border text-foreground hover:bg-muted inline-flex items-center gap-1"
           title="Falta verificar que el neto entró a la recaudadora"
         >
           <CheckCircle2 size={13} /> Conciliar
@@ -94,7 +94,7 @@ export function BatchRowButton({ r, h }: { r: BatchCredit; h: BatchRowHandlers }
         onClick={() => h.onCredit(r)}
         disabled={!r.elegible}
         title={r.elegible ? undefined : (r.motivoNoElegible ?? undefined)}
-        className="h-8 px-3 rounded-md text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1 disabled:opacity-50"
+        className="h-8 px-3 rounded-md text-xs font-medium bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1 disabled:opacity-50"
       >
         <CheckCircle2 size={13} /> Acreditar
       </button>
@@ -104,7 +104,7 @@ export function BatchRowButton({ r, h }: { r: BatchCredit; h: BatchRowHandlers }
     return (
       <button
         onClick={() => h.onDetail(r)}
-        className="h-8 px-3 rounded-md text-xs font-semibold bg-card border text-foreground hover:bg-muted inline-flex items-center gap-1"
+        className="h-8 px-3 rounded-md text-xs font-medium bg-card border text-foreground hover:bg-muted inline-flex items-center gap-1"
       >
         <ReceiptIcon size={13} /> Ver liquidación
       </button>

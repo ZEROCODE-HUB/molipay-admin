@@ -8,7 +8,7 @@ import { BlockDetailDialog } from "@/features/alerts/components/block-detail-dia
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { formatMoney } from "@/shared/lib/format";
-import { PAGE_SIZES,SCOPE_LABEL } from "@/features/alerts/blocks-table.rules";
+import { PAGE_SIZES, SCOPE_LABEL } from "@/features/alerts/blocks-table.rules";
 
 /**
  * Listado de bloqueos con aceptación por Compliance y desbloqueo.
@@ -115,7 +115,7 @@ export function BlocksTable(props: { legajo?: string }) {
               saldo retenido a disponible con su asiento contable.
             </div>
           )}
-          <label className="text-xs font-semibold text-foreground mb-1.5 block">
+          <label className="text-xs font-medium text-foreground mb-1.5 block">
             Motivo de la liberación
           </label>
           <textarea

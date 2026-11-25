@@ -58,7 +58,7 @@ export function PrevisionRate({
       );
     return (
       <span>
-        <span className="font-mono font-semibold">{formatValue(p)}</span>
+        <span className="font-mono font-medium">{formatValue(p)}</span>
         {p.codigo && <span className="text-muted-foreground font-mono"> · {p.codigo}</span>}
       </span>
     );
@@ -66,7 +66,7 @@ export function PrevisionRate({
 
   return (
     <div className="sm:col-span-2 rounded-lg border border-border bg-muted/30 p-3 text-sm">
-      <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <Info size={12} /> Qué se le va a cobrar
       </div>
       <ul className="mt-2 space-y-1.5">

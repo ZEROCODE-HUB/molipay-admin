@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search,ArrowLeftRight,Banknote,Loader2 } from "lucide-react";
+import { Search, ArrowLeftRight, Banknote, Loader2 } from "lucide-react";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Input } from "@/shared/ui/form-controls";
 import { BtnPrimary } from "@/shared/ui/button";
@@ -107,9 +107,7 @@ export function SupportPage() {
 
         <div className="flex items-end gap-3">
           <div className="flex-1">
-            <label className="text-xs font-semibold text-foreground mb-1.5 block">
-              ID de Coelsa
-            </label>
+            <label className="text-xs font-medium text-foreground mb-1.5 block">ID de Coelsa</label>
             <Input
               placeholder={kind === "deposito" ? "Ej: COE-1293" : "Ej: COE-8841"}
               value={id}
@@ -135,7 +133,7 @@ export function SupportPage() {
       {result && !loading && (
         <div className="bg-card border rounded-lg p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-display font-semibold text-foreground">
+            <h3 className="font-display font-medium text-foreground">
               Resultado — {result.tipo === "deposito" ? "Depósito" : "Retiro"}
             </h3>
             <Badge tone={statusTone[result.estado] ?? "neutral"}>{result.estado}</Badge>
@@ -160,7 +158,7 @@ export function SupportPage() {
 function Field({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
     <div>
-      <div className="text-xs uppercase tracking-wide text-muted-foreground">{label}</div>
+      <div className="text-xs text-muted-foreground">{label}</div>
       <div className={`mt-0.5 font-medium text-foreground ${mono ? "font-mono text-xs" : ""}`}>
         {value}
       </div>

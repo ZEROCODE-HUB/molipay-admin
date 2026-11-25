@@ -1,5 +1,5 @@
-import { ChevronLeft,ChevronRight,ChevronsLeft,ChevronsRight } from "lucide-react";
-import { useId,useMemo } from "react";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+import { useId, useMemo } from "react";
 
 /**
  * Paginación controlada para tablas.
@@ -111,7 +111,7 @@ function NavButton({
     ? "opacity-40 cursor-not-allowed pointer-events-none text-muted-foreground bg-card"
     : active
       ? "z-10 bg-primary text-primary-foreground border-primary hover:bg-primary/90"
-      : "bg-card text-foreground hover:bg-accent";
+      : "bg-card text-foreground hover:bg-muted";
 
   return (
     <button
@@ -179,7 +179,7 @@ export function Pagination({
         <select
           id={selectId}
           aria-label="Filas por página"
-          className="h-9 px-2 rounded-md border border-input bg-card text-foreground text-xs outline-none focus:ring-2 focus:ring-ring/40 hover:bg-accent transition-colors"
+          className="h-9 px-2 rounded-md border border-input bg-card text-foreground text-xs outline-none focus:ring-2 focus:ring-ring/40 hover:bg-muted transition-colors"
           value={pageSize}
           disabled={disabled}
           onChange={(e) => onPageSizeChange(Number(e.target.value))}

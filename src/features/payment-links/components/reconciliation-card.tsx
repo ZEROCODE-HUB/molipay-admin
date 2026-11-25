@@ -16,6 +16,7 @@ import { Badge } from "@/shared/ui/badge";
 import { formatDateTime } from "@/shared/lib/format";
 import { Input } from "@/shared/ui/form-controls";
 import { BtnOutline } from "@/shared/ui/button";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 export function ReconciliationCard({ fechaPago: datePayment }: { fechaPago: string }) {
   const { can } = useCan();
@@ -58,7 +59,7 @@ export function ReconciliationCard({ fechaPago: datePayment }: { fechaPago: stri
     <Card className="space-y-3">
       <div className="flex items-center gap-2">
         <Scale size={16} />
-        <h3 className="text-sm font-semibold">
+        <h3 className="text-sm font-medium">
           Conciliación con la recaudadora de Payway · {date(datePayment)}
         </h3>
       </div>
@@ -68,7 +69,7 @@ export function ReconciliationCard({ fechaPago: datePayment }: { fechaPago: stri
         acredita lo que no está en la cuenta.
       </p>
       {q.isLoading ? (
-        <p className="text-sm text-muted-foreground">Cargando…</p>
+        <LoadingLines label="Cargando…" />
       ) : q.isError ? (
         <p className="text-sm text-red-700">{errMsg(q.error)}</p>
       ) : (q.data ?? []).length === 0 ? (
@@ -79,7 +80,7 @@ export function ReconciliationCard({ fechaPago: datePayment }: { fechaPago: stri
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-xs text-muted-foreground">
-              <tr className="text-left">
+              <tr className="">
                 <th className="py-1.5 pr-3">Bandera</th>
                 <th className="py-1.5 pr-3 text-right">Neto del archivo</th>
                 <th className="py-1.5 pr-3">Lotes sin conciliar</th>
@@ -91,7 +92,7 @@ export function ReconciliationCard({ fechaPago: datePayment }: { fechaPago: stri
             <tbody className="divide-y">
               {(q.data ?? []).map((m) => (
                 <tr key={m.marca}>
-                  <td className="py-2 pr-3 font-semibold">{m.marca}</td>
+                  <td className="py-2 pr-3 font-medium">{m.marca}</td>
                   <td className="py-2 pr-3 text-right">
                     <Amount v={m.neto_archivo} strong />
                   </td>

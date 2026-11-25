@@ -1,4 +1,4 @@
-import type { ConfigFee,ModalidadFee } from "@/features/customers/customers.data";
+import type { ConfigFee, ModalidadFee } from "@/features/customers/customers.data";
 
 export type ParametersCobro = {
   modalidad: ModalidadFee;

@@ -47,9 +47,9 @@ function CalcRow({
 }) {
   const color =
     tone === "final"
-      ? "font-semibold text-emerald-700"
+      ? "font-medium text-emerald-700"
       : tone === "total"
-        ? "font-semibold text-foreground"
+        ? "font-medium text-foreground"
         : tone === "subtract"
           ? "text-red-600"
           : "";
@@ -149,7 +149,7 @@ export function ConfirmCreditModal({ lote: batch, onClose, onAcreditado: onCredi
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="min-w-0">
                 <div className="text-muted-foreground">Comercio</div>
-                <div className="font-semibold truncate">
+                <div className="font-medium truncate">
                   {batch.comercio?.nombreComercio ?? batch.comercio?.usuario ?? batch.comercioId}
                 </div>
                 <div className="font-mono text-[11px] text-muted-foreground truncate">
@@ -158,18 +158,18 @@ export function ConfirmCreditModal({ lote: batch, onClose, onAcreditado: onCredi
               </div>
               <div>
                 <div className="text-muted-foreground">Bandera</div>
-                <div className="font-semibold">{batch.bandera}</div>
+                <div className="font-medium">{batch.bandera}</div>
                 <div className="text-[11px] text-muted-foreground">
                   {batch.cantidadOperaciones} ops
                 </div>
               </div>
               <div>
                 <div className="text-muted-foreground">Fecha de liquidación</div>
-                <div className="font-mono font-semibold">{formatIsoDate(batch.fecha)}</div>
+                <div className="font-mono font-medium">{formatIsoDate(batch.fecha)}</div>
               </div>
               <div>
                 <div className="text-muted-foreground">Recaudadora</div>
-                <div className="font-semibold flex items-center gap-1.5">
+                <div className="font-medium flex items-center gap-1.5">
                   {batch.conciliado ? (
                     <Badge tone="success">conciliado</Badge>
                   ) : (
@@ -193,7 +193,7 @@ export function ConfirmCreditModal({ lote: batch, onClose, onAcreditado: onCredi
             <>
               {/* Desglose calculado en la base */}
               <div className="rounded-lg border p-3">
-                <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <h4 className="mb-2 text-xs font-medium text-muted-foreground">
                   Desglose de la liquidación
                 </h4>
                 <CalcRow label="Importe bruto" value={formatMoney(calc.bruto)} />
@@ -257,7 +257,7 @@ export function ConfirmCreditModal({ lote: batch, onClose, onAcreditado: onCredi
               calc.compensacion_adelantos > 0 ||
               calc.recuperacion_deuda > 0 ? (
                 <div className="rounded-lg border p-3 space-y-2">
-                  <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground flex items-center gap-1.5">
+                  <h4 className="font-display text-sm font-medium text-foreground flex items-center gap-1.5">
                     <Wallet size={14} /> Adelantos y deudas
                   </h4>
                   {(calc.retencion_contracargos ?? 0) > 0 && (

@@ -1,4 +1,4 @@
-import { useEffect,useRef,useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MoreVertical } from "lucide-react";
 import { createPortal } from "react-dom";
 
@@ -29,7 +29,7 @@ export function ActionsMenu({
           e.stopPropagation();
           setOpen((v) => !v);
         }}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-input text-muted-foreground transition hover:bg-accent hover:text-foreground"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-input text-muted-foreground transition hover:bg-muted hover:text-foreground"
       >
         <MoreVertical size={16} />
       </button>
@@ -50,7 +50,7 @@ export function ActionsMenu({
                     setOpen(false);
                     it.onClick();
                   }}
-                  className="block w-full px-3 py-2 text-left text-sm hover:bg-accent disabled:opacity-50 disabled:hover:bg-transparent"
+                  className="block w-full px-3 py-2 text-left text-sm hover:bg-muted disabled:opacity-50 disabled:hover:bg-transparent"
                 >
                   {it.label}
                 </button>

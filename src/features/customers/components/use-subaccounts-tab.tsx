@@ -1,17 +1,17 @@
 import { userMessage } from "@/shared/lib/errors";
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
-type Subaccount,
-type SubaccountConfiguracion,
-type SubaccountParam,
-type SubaccountFee,
-updateSubaccount,
+  type Subaccount,
+  type SubaccountConfiguracion,
+  type SubaccountParam,
+  type SubaccountFee,
+  updateSubaccount,
 } from "@/features/customers/subaccounts.supabase";
 import {
-DEFAULT_PARAMS_ALERTS,
-DEFAULT_PARAMS_BLOCK,
+  DEFAULT_PARAMS_ALERTS,
+  DEFAULT_PARAMS_BLOCK,
 } from "@/features/customers/customer-modal.rules";
 
 /** Estado y acciones de SubaccountsTab: el componente solo dibuja. */
@@ -46,7 +46,6 @@ export function useSubaccountsTab({
       bloqueos: c.bloqueos.length ? c.bloqueos : DEFAULT_PARAMS_BLOCK.map((p) => ({ ...p })),
       comisiones: c.comisiones ?? [],
     }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const saveConfig = async () => {

@@ -14,7 +14,7 @@ export function Steps({ paso: step }: { paso: Step }) {
         return (
           <li key={n} className="flex items-center gap-2">
             <span
-              className={`flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-semibold ${
+              className={`flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-medium ${
                 active
                   ? "bg-primary text-primary-foreground border-primary"
                   : hecho
@@ -24,7 +24,7 @@ export function Steps({ paso: step }: { paso: Step }) {
             >
               {k}
             </span>
-            <span className={active ? "font-semibold" : "text-muted-foreground"}>{n}</span>
+            <span className={active ? "font-medium" : "text-muted-foreground"}>{n}</span>
             {k < 4 && <span className="text-muted-foreground">›</span>}
           </li>
         );
@@ -53,8 +53,8 @@ export function Dato({
     <div
       className={`rounded-md border px-2 py-1.5 ${tone === "danger" ? "border-red-300" : tone === "warn" ? "border-amber-300" : ""}`}
     >
-      <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</div>
-      <div className="font-semibold tabular-nums">{v}</div>
+      <div className="text-[11px] text-muted-foreground">{label}</div>
+      <div className="font-medium tabular-nums">{v}</div>
     </div>
   );
 }

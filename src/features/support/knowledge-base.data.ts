@@ -395,7 +395,7 @@ export const KB: KbEntry[] = [
       "gestor de integraciones",
     ],
     response:
-      "Configuración:\n\n• Gestor de Integraciones (Configuración): panel de estado de los logins de integración (Wondersoft QR, Pago Mis Cuentas, BDC Conecta, Coelsa CPF/CVU/DEBIN) con salud, última/próxima ejecución y ejecuciones totales. En modo desarrollador se ven controles técnicos (configurar logs, ejecutar todos o uno específico, actualizar datos).\n• Configuraciones de login: tabla de las URLs y métodos de cada login configurado.\n• Logins configurados: programación (cron), última/próxima ejecución, tiempo restante y ejecuciones de cada login.",
+      "Configuración:\n\n• Gestor de Integraciones (Configuración): panel de estado de los logins de integración (Wondersoft QR, Pago de servicios, BDC Conecta, Coelsa CPF/CVU/DEBIN) con salud, última/próxima ejecución y ejecuciones totales. En modo desarrollador se ven controles técnicos (configurar logs, ejecutar todos o uno específico, actualizar datos).\n• Configuraciones de login: tabla de las URLs y métodos de cada login configurado.\n• Logins configurados: programación (cron), última/próxima ejecución, tiempo restante y ejecuciones de cada login.",
   },
   {
     keywords: [
@@ -406,7 +406,7 @@ export const KB: KbEntry[] = [
       "login providers",
     ],
     response:
-      "Configuración → Configuraciones de login: tabla con cada login de integración, su URL y método HTTP (POST). Incluye Wondersoft, Pago Mis Cuentas, BDC Conecta y las integraciones de Coelsa (CPF, CVU, DEBIN).",
+      "Configuración → Configuraciones de login: tabla con cada login de integración, su URL y método HTTP (POST). Incluye Wondersoft, Pago de servicios, BDC Conecta y las integraciones de Coelsa (CPF, CVU, DEBIN).",
   },
   {
     keywords: [

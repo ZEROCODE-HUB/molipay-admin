@@ -39,7 +39,7 @@ export function DetailDay({
       label: "Comercio",
       render: (f) => (
         <div className="leading-tight">
-          <div className="text-sm font-semibold">{f.comercio}</div>
+          <div className="text-sm font-medium">{f.comercio}</div>
           <div className="text-[11px] font-mono text-muted-foreground">{f.legajo}</div>
         </div>
       ),
@@ -83,7 +83,7 @@ export function DetailDay({
     <div className="space-y-4">
       <ReconciliationCard fechaPago={datePayment} />
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold">Comercios del {date(datePayment)}</h3>
+        <h3 className="text-sm font-medium">Comercios del {date(datePayment)}</h3>
         <BtnPrimary onClick={() => llevar(eligibles)} disabled={eligibles.length === 0}>
           <Send size={15} /> Llevar a ejecución masiva ({eligibles.length})
         </BtnPrimary>

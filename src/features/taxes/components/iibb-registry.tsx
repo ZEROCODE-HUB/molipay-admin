@@ -106,7 +106,7 @@ export function RegistriesIibbTable({
   const columns: Column<RegistryIibb>[] = [
     {
       key: "periodo",
-      label: "Período",
+      label: "Periodo",
       render: (p) => <span className="font-mono tabular-nums">{p.periodo ?? "—"}</span>,
     },
     {
@@ -202,7 +202,7 @@ export function RegistriesIibbTable({
   };
 
   const actions = (p: RegistryIibb) => (
-    <div className="flex items-center gap-3 text-xs font-semibold text-primary">
+    <div className="flex items-center gap-3 text-xs font-medium text-primary">
       <button type="button" className="hover:underline" onClick={() => setDetail(p)}>
         Ver
       </button>
@@ -219,7 +219,7 @@ export function RegistriesIibbTable({
     <>
       {q.isError && <p className="mb-3 text-sm text-red-600">{userMessage(q.error)}</p>}
       {!limit && (
-        <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div className="mb-3 flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card p-3">
           <div className="relative w-full sm:w-64">
             <Search
               size={14}
@@ -228,7 +228,7 @@ export function RegistriesIibbTable({
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar por nombre o archivo…"
+              placeholder="Buscar por nombre o archivo"
               className="pl-8"
               aria-label="Buscar padrón"
             />
@@ -267,7 +267,7 @@ export function RegistriesIibbTable({
                 setPeriod("");
                 setStatus("");
               }}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
             >
               <X size={12} /> Limpiar
             </button>

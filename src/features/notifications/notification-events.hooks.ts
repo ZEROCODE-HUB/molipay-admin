@@ -1,9 +1,9 @@
-import { keepPreviousData,useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
-listEventsNotification,
-type EventNotificationFilters,
+  listEventsNotification,
+  type EventNotificationFilters,
 } from "@/features/notifications/notification-events.supabase";
-import type { EventNotification,Page } from "@/infrastructure/supabase/legacy/types";
+import type { EventNotification, Page } from "@/infrastructure/supabase/legacy/types";
 
 export function useEventsNotification(filters: EventNotificationFilters) {
   const query = useQuery<Page<EventNotification>>({

@@ -1,6 +1,6 @@
 import { usePaymentMethodsPage } from "@/features/merchants/components/use-payment-methods-page";
 import { PageHeader } from "@/shared/ui/page-header";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
 import { Plus } from "lucide-react";
 import { DataTable } from "@/shared/ui/data-table";
 import { ActionsDropdown } from "@/shared/ui/actions-dropdown";
@@ -26,7 +26,7 @@ export function PaymentMethodsPage() {
     <>
       <PageHeader
         title="Métodos de pago"
-        description="Gestión de métodos de pago disponibles para comercios."
+        description="Gestión de métodos de pago disponibles para comercios"
         action={
           <BtnPrimary type="button" onClick={() => setModal({ metodo: null })}>
             <Plus size={14} /> Crear método de pago
@@ -55,7 +55,7 @@ export function PaymentMethodsPage() {
       {confirmDelete && (
         <Modal open onClose={() => setConfirmDelete(null)} size="custom" className="max-w-md">
           <div className="min-h-0 flex-1 overflow-y-auto p-6">
-            <h3 className="font-display text-lg font-semibold">¿Eliminar método de pago?</h3>
+            <h3 className="font-display text-lg font-medium">¿Eliminar método de pago?</h3>
             <p className="text-sm text-muted-foreground mt-2">
               Esta acción no se puede deshacer. Se eliminarán también las cuotas asociadas.
             </p>

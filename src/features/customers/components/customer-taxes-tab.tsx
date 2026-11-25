@@ -1,4 +1,4 @@
-import { MOCK_TAXES_BY_COLLECT,formatTaxAmount } from "@/features/taxes/receivable-taxes.data";
+import { MOCK_TAXES_BY_COLLECT, formatTaxAmount } from "@/features/taxes/receivable-taxes.data";
 import { CustomerSection } from "./customer-section";
 import { TableTaxes } from "./table-taxes";
 
@@ -41,8 +41,8 @@ export function CustomerTaxesTab({
             const pagRows = paids.length ? paids : fallbackPag;
             return (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-4">
-                <div className="rounded-xl border border-border bg-card p-4">
-                  <h4 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <div className="rounded-lg border border-border bg-card p-4">
+                  <h4 className="mb-3 text-xs font-medium text-muted-foreground">
                     Impuestos pendientes de pago
                   </h4>
                   {pendRows.length === 0 ? (
@@ -51,7 +51,7 @@ export function CustomerTaxesTab({
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs">
                         <thead>
-                          <tr className="border-b text-left uppercase tracking-wide text-muted-foreground">
+                          <tr className="border-b">
                             <th className="px-2 py-1.5">Impuesto</th>
                             <th className="px-2 py-1.5">Lote</th>
                             <th className="px-2 py-1.5 text-right">Monto</th>
@@ -77,8 +77,8 @@ export function CustomerTaxesTab({
                     Mock tasa variable → lote correspondiente
                   </p>
                 </div>
-                <div className="rounded-xl border border-border bg-card p-4">
-                  <h4 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <div className="rounded-lg border border-border bg-card p-4">
+                  <h4 className="mb-3 text-xs font-medium text-muted-foreground">
                     Impuestos pagados
                   </h4>
                   {pagRows.length === 0 ? (
@@ -87,7 +87,7 @@ export function CustomerTaxesTab({
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs">
                         <thead>
-                          <tr className="border-b text-left uppercase tracking-wide text-muted-foreground">
+                          <tr className="border-b">
                             <th className="px-2 py-1.5">Impuesto</th>
                             <th className="px-2 py-1.5">Lote</th>
                             <th className="px-2 py-1.5 text-right">Monto</th>

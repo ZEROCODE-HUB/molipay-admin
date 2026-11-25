@@ -1,5 +1,5 @@
-import { describe,expect,it } from "vitest";
-import { createSetPasswordSchema,loginSchema } from "./auth.schema";
+import { describe, expect, it } from "vitest";
+import { createSetPasswordSchema, loginSchema } from "./auth.schema";
 
 describe("loginSchema", () => {
   it("normaliza el email y exige contraseña", () => {

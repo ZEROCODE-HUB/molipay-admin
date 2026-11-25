@@ -3,15 +3,15 @@ import { applyServerErrors } from "@/shared/forms/apply-server-errors";
 import { FieldError } from "@/shared/forms/field-error";
 import { useZodForm } from "@/shared/forms/use-zod-form";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
 import { useExternalApiActions } from "../external-apis.hooks";
 import { ENDPOINT_STATUS_LABEL } from "../external-apis.rules";
 import { endpointSchema } from "../external-apis.schema";
 import {
-ENDPOINT_GROUPS,
-ENDPOINT_STATUSES,
-HTTP_METHODS,
-type ApiEndpoint,
+  ENDPOINT_GROUPS,
+  ENDPOINT_STATUSES,
+  HTTP_METHODS,
+  type ApiEndpoint,
 } from "../external-apis.types";
 
 /** Alta (`endpoint` null) o edicion de un endpoint del catalogo. */

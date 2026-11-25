@@ -1,5 +1,5 @@
-import { useNavigate,useSearch } from "@tanstack/react-router";
-import { KeyRound,ShieldCheck } from "lucide-react";
+import { useNavigate, useSearch } from "@tanstack/react-router";
+import { KeyRound, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/shared/ui/page-header";
 import { RouteSkeleton } from "@/shared/ui/route-skeleton";
 import { SecurityEventsTab } from "./security-events-tab";
@@ -47,7 +47,7 @@ export function ActivityPage() {
     <>
       <PageHeader
         title="Actividad en backoffice"
-        description="Eventos de seguridad y cambios de roles y permisos. Los registros no se pueden modificar ni borrar."
+        description="Eventos de seguridad y cambios de roles y permisos; los registros no se modifican"
       />
       <div className="mb-3 flex flex-wrap gap-1 border-b border-border">
         {available.map((t) => (
@@ -57,7 +57,7 @@ export function ActivityPage() {
             onClick={() => navigate({ search: { tab: t.key }, replace: true })}
             className={`-mb-px inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium ${
               active.key === t.key
-                ? "border-primary text-primary"
+                ? "border-primary text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground"
             }`}
           >

@@ -1,6 +1,6 @@
-import { type BcraFile,type BcraFiling } from "@/features/regulatory-reports/bcra.supabase";
-import { ActionsDropdown,type ActionItem } from "@/shared/ui/actions-dropdown";
-import { AlertTriangle,Download,Eye,Loader2,Wand2 } from "lucide-react";
+import { type BcraFile, type BcraFiling } from "@/features/regulatory-reports/bcra.supabase";
+import { ActionsDropdown, type ActionItem } from "@/shared/ui/actions-dropdown";
+import { AlertTriangle, Download, Eye, Loader2, Wand2 } from "lucide-react";
 import { NAME_EN_PACKAGE } from "@/features/regulatory-reports/bcra/files";
 
 export function FileCell({
@@ -37,7 +37,7 @@ export function FileCell({
         <button
           type="button"
           onClick={onGenerate}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
         >
           <Wand2 size={14} /> Generar
         </button>
@@ -46,7 +46,7 @@ export function FileCell({
     );
 
   const link =
-    "inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline disabled:opacity-50";
+    "inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline disabled:opacity-50";
   return (
     <div>
       <div className="flex items-center gap-3">

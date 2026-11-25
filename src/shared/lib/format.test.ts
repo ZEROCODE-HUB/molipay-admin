@@ -1,5 +1,5 @@
-import { describe,expect,it } from "vitest";
-import { formatDateTime,formatIsoDate,formatMoney } from "./format";
+import { describe, expect, it } from "vitest";
+import { formatDateTime, formatIsoDate, formatMoney } from "./format";
 
 describe("formatMoney", () => {
   it("formatea con separador de miles y dos decimales", () => {

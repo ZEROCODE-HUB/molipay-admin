@@ -1,6 +1,6 @@
 import { ErrorNotice } from "@/shared/ui/error-notice";
 import { BtnOutline } from "@/shared/ui/button";
-import { Edit3,Trash2 } from "lucide-react";
+import { Edit3, Trash2 } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
 import { formatPct } from "@/features/merchants/merchants.rules";
 
@@ -37,22 +37,14 @@ export function BrandsTable({
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b bg-muted/50 text-left">
-                <th className="px-3 py-2.5 font-display font-semibold text-foreground">Bandera</th>
-                <th className="px-3 py-2.5 font-display font-semibold text-foreground">Método</th>
-                <th className="px-3 py-2.5 font-display font-semibold text-foreground text-right">
-                  % Comisión MoliPay
-                </th>
-                <th className="px-3 py-2.5 font-display font-semibold text-foreground text-right">
-                  % Comisión PayWay
-                </th>
-                <th className="px-3 py-2.5 font-display font-semibold text-foreground text-right">
-                  % Neto
-                </th>
-                <th className="px-3 py-2.5 font-display font-semibold text-foreground">Estado</th>
-                <th className="px-3 py-2.5 font-display font-semibold text-foreground text-right">
-                  Acciones
-                </th>
+              <tr className="border-b bg-muted/50">
+                <th className="px-3 py-2.5">Bandera</th>
+                <th className="px-3 py-2.5">Método</th>
+                <th className="px-3 py-2.5 text-right">% Comisión MoliPay</th>
+                <th className="px-3 py-2.5 text-right">% Comisión PayWay</th>
+                <th className="px-3 py-2.5 text-right">% Neto</th>
+                <th className="px-3 py-2.5">Estado</th>
+                <th className="px-3 py-2.5 text-right">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -68,7 +60,7 @@ export function BrandsTable({
                   <td className="px-3 py-2.5 text-right font-mono tabular-nums">
                     {formatPct(b.comisionPayway)}
                   </td>
-                  <td className="px-3 py-2.5 text-right font-mono tabular-nums font-semibold">
+                  <td className="px-3 py-2.5 text-right font-mono tabular-nums font-medium">
                     {formatPct(b.comisionNeta)}
                   </td>
                   <td className="px-3 py-2.5">
@@ -79,14 +71,14 @@ export function BrandsTable({
                       <button
                         type="button"
                         onClick={() => loadInstallments(b)}
-                        className="h-7 px-2 rounded-md border bg-card text-xs hover:bg-accent inline-flex items-center gap-1"
+                        className="h-7 px-2 rounded-md border bg-card text-xs hover:bg-muted inline-flex items-center gap-1"
                       >
                         Cuotas
                       </button>
                       <button
                         type="button"
                         onClick={() => openEdit(b)}
-                        className="h-7 px-2 rounded-md border bg-card text-xs hover:bg-accent inline-flex items-center gap-1"
+                        className="h-7 px-2 rounded-md border bg-card text-xs hover:bg-muted inline-flex items-center gap-1"
                       >
                         <Edit3 size={12} /> Editar
                       </button>

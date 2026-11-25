@@ -40,13 +40,13 @@ export function TaxUsersPage() {
       <div className="flex gap-2 mb-4 border-b">
         <button
           onClick={() => setTab("asignaciones")}
-          className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${tab === "asignaciones" ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+          className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${tab === "asignaciones" ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
         >
           Asignaciones
         </button>
         <button
           onClick={() => setTab("por_cobrar")}
-          className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${tab === "por_cobrar" ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+          className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${tab === "por_cobrar" ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
         >
           Impuestos
         </button>

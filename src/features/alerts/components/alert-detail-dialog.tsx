@@ -1,14 +1,14 @@
-import { CheckCircle,XCircle,FileWarning,ShieldCheck } from "lucide-react";
+import { CheckCircle, XCircle, FileWarning, ShieldCheck } from "lucide-react";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { BtnOutline } from "@/shared/ui/button";
 import { AlertGestionPanel } from "@/features/alerts/components/alert-management-panel";
 import {
-ALERT_RESOLUTION_LABEL,
-ALERT_STATUS_LABEL,
+  ALERT_RESOLUTION_LABEL,
+  ALERT_STATUS_LABEL,
 } from "@/features/regulatory-reports/compliance.supabase";
-import { formatMoney,formatDateTime } from "@/shared/lib/format";
+import { formatMoney, formatDateTime } from "@/shared/lib/format";
 import { Field } from "@/features/alerts/components/alerts-table-parts";
-import { fmtDay,WITHOUT_ASSIGN } from "@/features/alerts/alerts-table.rules";
+import { fmtDay, WITHOUT_ASSIGN } from "@/features/alerts/alerts-table.rules";
 import type { AlertsTableVm } from "./use-alerts-table";
 
 export function AlertDetailDialog({

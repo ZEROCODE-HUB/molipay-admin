@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import {
-listStatusesMovement,
-listStatusesByKind,
+  listStatusesMovement,
+  listStatusesByKind,
 } from "@/features/rbac/legacy-role-permissions.supabase";
 import type { StatusMovement } from "@/infrastructure/supabase/legacy/types";
 import { createKeyValueStore } from "@/infrastructure/browser-storage/key-value-store";

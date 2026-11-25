@@ -1,18 +1,18 @@
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import { isSupabaseConfigured } from "@/infrastructure/supabase/client";
 import {
-createReconciliationFile,
-listReconciliationsFiles,
+  createReconciliationFile,
+  listReconciliationsFiles,
 } from "@/features/payment-links/reconciliations.supabase";
 import { toast } from "sonner";
 import { parseBankFile } from "@/features/payment-links/reconciliation/parse";
 import { userMessage } from "@/shared/lib/errors";
-import { DataTable,type Column } from "@/shared/ui/data-table";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
+import { DataTable, type Column } from "@/shared/ui/data-table";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
 import { downloadXlsx } from "@/shared/lib/download";
-import { Download,Plus } from "lucide-react";
+import { Download, Plus } from "lucide-react";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { FileDropzone } from "@/shared/ui/file-dropzone";
 import { type Archivo } from "@/features/regulatory-reports/reports.types";
 import { FILES_INITIALS } from "@/features/regulatory-reports/reports.rules";
@@ -154,7 +154,7 @@ export function Reconciliations() {
     },
     {
       key: "analizar",
-      label: "Acción",
+      label: "Accion",
       render: (r) => (
         <div className="flex items-center gap-1">
           <BtnOutline

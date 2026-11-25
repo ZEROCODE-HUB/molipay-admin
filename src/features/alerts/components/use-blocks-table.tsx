@@ -1,32 +1,32 @@
 import { userMessage } from "@/shared/lib/errors";
 import { useNavigate } from "@tanstack/react-router";
-import { useMemo,useState } from "react";
-import { keepPreviousData,useQuery,useQueryClient } from "@tanstack/react-query";
-import { Eye,CheckCircle,Unlock,ArrowRightLeft } from "lucide-react";
+import { useMemo, useState } from "react";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Eye, CheckCircle, Unlock, ArrowRightLeft } from "lucide-react";
 import { toast } from "sonner";
-import { type Column,type TableServerFilters } from "@/shared/ui/data-table";
+import { type Column, type TableServerFilters } from "@/shared/ui/data-table";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
 import { Badge } from "@/shared/ui/badge";
 import { LegajoCell } from "@/shared/ui/legajo-label";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { downloadCsv } from "@/features/alerts/alert-rules.supabase";
 import {
-acceptBlock,
-listAllBlocks,
-listBlocks,
-releaseBlock,
-type AccountBlock,
-type BlockFilters,
+  acceptBlock,
+  listAllBlocks,
+  listBlocks,
+  releaseBlock,
+  type AccountBlock,
+  type BlockFilters,
 } from "@/features/regulatory-reports/compliance.supabase";
-import { formatMoney,formatDateTime } from "@/shared/lib/format";
+import { formatMoney, formatDateTime } from "@/shared/lib/format";
 import {
-STATUS_BY_LABEL,
-COMPLIANCE_BY_LABEL,
-SCOPE_BY_LABEL,
-BLOCKS_QUERY_KEY,
-SCOPE_LABEL,
-STATUS_LABEL,
-COMPLIANCE_LABEL,
+  STATUS_BY_LABEL,
+  COMPLIANCE_BY_LABEL,
+  SCOPE_BY_LABEL,
+  BLOCKS_QUERY_KEY,
+  SCOPE_LABEL,
+  STATUS_LABEL,
+  COMPLIANCE_LABEL,
 } from "@/features/alerts/blocks-table.rules";
 
 /** Estado y acciones de BlocksTable: el componente solo dibuja. */
@@ -175,7 +175,7 @@ export function useBlocksTable({ legajo }: { legajo?: string }) {
     ...(b.idTxn
       ? [
           {
-            label: "Ver operación",
+            label: "Ver operacion",
             icon: ArrowRightLeft,
             onClick: () =>
               navigate({ to: "/admin/general/movimientos", search: { txid: b.idTxn! } }),

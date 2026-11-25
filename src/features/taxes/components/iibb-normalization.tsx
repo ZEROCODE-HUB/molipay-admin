@@ -164,7 +164,7 @@ export function NormalizationIibbDialog({ onClose }: { onClose: () => void }) {
       key: "alicuotaNueva",
       label: "Alícuota nueva",
       render: (f) => (
-        <span className="font-mono tabular-nums font-semibold">{pct(f.alicuotaNueva)}</span>
+        <span className="font-mono tabular-nums font-medium">{pct(f.alicuotaNueva)}</span>
       ),
     },
     {
@@ -182,7 +182,7 @@ export function NormalizationIibbDialog({ onClose }: { onClose: () => void }) {
       label: "Ajuste",
       render: (f) => (
         <span
-          className={`font-mono tabular-nums font-semibold ${f.ajuste > 0 ? "text-red-700" : "text-emerald-700"}`}
+          className={`font-mono tabular-nums font-medium ${f.ajuste > 0 ? "text-red-700" : "text-emerald-700"}`}
         >
           {f.ajuste > 0 ? "+" : ""}
           {money(f.ajuste)}
@@ -196,7 +196,7 @@ export function NormalizationIibbDialog({ onClose }: { onClose: () => void }) {
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="sticky top-0 z-10 bg-card border-b px-6 py-4 flex justify-between items-start">
           <div>
-            <h3 className="font-display text-lg font-semibold">Normalización retroactiva</h3>
+            <h3 className="font-display text-lg font-medium">Normalización retroactiva</h3>
             <p className="text-sm text-muted-foreground">
               Recalcula con el padrón vigente lo ya retenido en {month}. Nada cambia hasta
               confirmar.

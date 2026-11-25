@@ -1,12 +1,12 @@
 import { parseMoneyInput } from "@/shared/lib/money";
 import { userMessage } from "@/shared/lib/errors";
 import { useState } from "react";
-import { useQuery,useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
-deleteTransactionProfile,
-getTransactionProfile,
-saveTransactionProfile,
+  deleteTransactionProfile,
+  getTransactionProfile,
+  saveTransactionProfile,
 } from "@/features/alerts/alert-rules.supabase";
 
 /** Estado y acciones de CustomerMonitoringCards: el componente solo dibuja. */

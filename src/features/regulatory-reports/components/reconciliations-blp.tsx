@@ -1,17 +1,17 @@
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import { isSupabaseConfigured } from "@/infrastructure/supabase/client";
 import {
-createReconciliationFile,
-listReconciliationsFiles,
+  createReconciliationFile,
+  listReconciliationsFiles,
 } from "@/features/payment-links/reconciliations.supabase";
 import { toast } from "sonner";
 import { userMessage } from "@/shared/lib/errors";
-import { DataTable,type Column } from "@/shared/ui/data-table";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
+import { DataTable, type Column } from "@/shared/ui/data-table";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
 import { downloadText } from "@/shared/lib/download";
-import { Download,Plus } from "lucide-react";
+import { Download, Plus } from "lucide-react";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { FileDropzone } from "@/shared/ui/file-dropzone";
 import { type BlpFile } from "@/features/regulatory-reports/reports.types";
 import { blpData } from "@/features/regulatory-reports/reports.rules";
@@ -118,7 +118,7 @@ export function ReconciliationsBLP() {
     },
     {
       key: "accion",
-      label: "Acción",
+      label: "Accion",
       render: (r) => (
         <div className="flex items-center gap-1">
           <BtnOutline
@@ -164,7 +164,7 @@ export function ReconciliationsBLP() {
           open
           onClose={() => (saving ? null : setLoading(false))}
           title="Cargar nuevo archivo"
-          description="Se guarda en la base de datos (tipo BLP)."
+          description="Se guarda en la base de datos (tipo BLP)"
           onSubmit={saveFile}
           submitLabel={saving ? "Guardando..." : "Guardar"}
           size="md"

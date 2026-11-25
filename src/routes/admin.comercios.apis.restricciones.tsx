@@ -11,7 +11,7 @@ export const Route = createFileRoute("/admin/comercios/apis/restricciones")({
       { title: "Permisos — APIs externas — Admin — Moli" },
       {
         name: "description",
-        content: "Endpoints y métodos habilitados por comercio y ambiente, límites y IPs.",
+        content: "Endpoints y metodos habilitados por comercio y ambiente, límites y IPs.",
       },
     ],
   }),

@@ -1,3 +1,8 @@
+import { useState } from "react";
+import { FlaskConical } from "lucide-react";
+import { useDeveloperMode } from "@/app/use-developer-mode";
+import { BtnOutline } from "@/shared/ui/button";
+import { OnboardingTestModal } from "./onboarding-test-modal";
 import { CustomersTable } from "./customers-table";
 import { useCustomersPage } from "./use-customers-page";
 import { CustomerListFilters } from "./customer-list-filters";
@@ -8,6 +13,9 @@ import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 // --- Tipos y mapeo de filas con enrichment --------------------------------
 
 export function CustomersPage() {
+  // En produccion la prueba se habilita con el modo desarrollador.
+  const { devMode } = useDeveloperMode();
+  const [testOpen, setTestOpen] = useState(false);
   const vm = useCustomersPage();
   const { confirmAction, setConfirmAction } = vm;
 
@@ -15,11 +23,21 @@ export function CustomersPage() {
     <PermissionGuard recurso="usuarios">
       <PageHeader
         title="Usuarios de la plataforma"
-        description="Personas físicas — flujo homologado: Pendiente → Registrado → Preactivado → Activado."
+        description="Personas físicas — flujo homologado: Pendiente → Registrado → Preactivado → Activado"
+        action={
+          (import.meta.env.DEV || devMode) && (
+            <BtnOutline
+              onClick={() => setTestOpen(true)}
+              title="Crea un cliente de prueba y recorre el alta completa"
+            >
+              <FlaskConical size={14} /> Probar onboarding
+            </BtnOutline>
+          )
+        }
       />
 
       <CustomerListFilters
-        placeholder="Buscar por nombre, correo, CUIT o legajo"
+        placeholder="Nombre, correo, CUIT o legajo"
         status={vm.filterStatus}
         onSearchChange={vm.applySearch}
         onStatusChange={vm.applyStatus}
@@ -37,6 +55,7 @@ export function CustomersPage() {
           onConfirm={confirmAction.onConfirm}
         />
       )}
+      {testOpen && <OnboardingTestModal onClose={() => setTestOpen(false)} />}
     </PermissionGuard>
   );
 }

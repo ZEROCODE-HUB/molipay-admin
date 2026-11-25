@@ -1,7 +1,7 @@
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import type { RuleConditionKey,RuleConditions } from "@/features/alerts/alert-rules.supabase";
-import { ChipsSelect,PROVINCIAS_AR,unirValues } from "@/features/alerts/components/chips-select";
+import type { RuleConditionKey, RuleConditions } from "@/features/alerts/alert-rules.supabase";
+import { ChipsSelect, PROVINCIAS_AR, unirValues } from "@/features/alerts/components/chips-select";
 
 type Def = {
   key: RuleConditionKey;
@@ -117,10 +117,10 @@ export function RuleConditionsDialog({
       submitLabel="Aplicar"
       size="lg"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {DEFS.map((d) => (
           <div key={d.key}>
-            <div className="text-xs font-semibold text-foreground mb-1.5">{d.label}</div>
+            <div className="text-xs font-medium text-foreground mb-1.5">{d.label}</div>
             <ChipsSelect
               value={draft[d.key] ?? []}
               onChange={(v) => setDraft((p) => ({ ...p, [d.key]: v }))}

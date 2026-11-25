@@ -1,5 +1,5 @@
 import { type SubaccountKind } from "@/features/customers/subaccounts.supabase";
-import { Coins,ShieldCheck,Wallet } from "lucide-react";
+import { Coins, ShieldCheck, Wallet } from "lucide-react";
 
 export const PAGE_SIZES = [10, 20, 50];
 

@@ -23,7 +23,7 @@ export const BATCH_COLUMNS: Column<BatchCredit>[] = [
     maxWidth: 320,
     render: (r) => (
       <div>
-        <div className="font-semibold text-sm truncate max-w-[180px]">
+        <div className="font-medium text-sm truncate max-w-[180px]">
           {r.comercio?.nombreComercio ?? r.comercio?.usuario ?? "—"}
         </div>
         <div className="font-mono text-xs text-muted-foreground">
@@ -34,7 +34,7 @@ export const BATCH_COLUMNS: Column<BatchCredit>[] = [
   },
   {
     key: "fecha",
-    label: "Fecha de liquidación",
+    label: "Fecha de liquidacion",
     hint: "Día en que Payway procesó la planilla de pago (FECHA del archivo). En los lotes Programado es la fecha estimada.",
     minWidth: 150,
     render: (r) => (
@@ -58,10 +58,10 @@ export const BATCH_COLUMNS: Column<BatchCredit>[] = [
     minWidth: 120,
     render: (r) => (
       <div className="flex flex-col gap-0.5">
-        <span className="inline-flex w-fit items-center rounded-full border px-2 py-0.5 text-xs font-semibold bg-muted/50">
+        <span className="inline-flex w-fit items-center rounded-md border px-2 py-0.5 text-xs font-medium bg-muted/50">
           {r.bandera}
         </span>
-        <span className="font-mono text-[10px] text-muted-foreground">{r.codigo}</span>
+        <span className="font-mono text-[11px] text-muted-foreground">{r.codigo}</span>
       </div>
     ),
   },
@@ -76,7 +76,7 @@ export const BATCH_COLUMNS: Column<BatchCredit>[] = [
       >
         {formatMoney(r.importeBruto)}
         {esBatchEstimated(r) && (
-          <span className="ml-1 text-[10px] text-muted-foreground/70">(Est.)</span>
+          <span className="ml-1 text-[11px] text-muted-foreground/70">(Est.)</span>
         )}
       </span>
     ),
@@ -94,7 +94,7 @@ export const BATCH_COLUMNS: Column<BatchCredit>[] = [
         >
           - {formatMoney(totalDescuentos(r))}
           {estimated && (
-            <span className="ml-1 text-[10px] text-muted-foreground/70">(sin 0,45%)</span>
+            <span className="ml-1 text-[11px] text-muted-foreground/70">(sin 0,45%)</span>
           )}
         </span>
       );
@@ -110,7 +110,7 @@ export const BATCH_COLUMNS: Column<BatchCredit>[] = [
       const net = netBatch(r);
       return (
         <span
-          className={`font-mono tabular-nums font-semibold ${
+          className={`font-mono tabular-nums font-medium ${
             net < 0 ? "text-red-600" : estimated ? "text-muted-foreground/70" : "text-emerald-700"
           }`}
         >
@@ -126,7 +126,7 @@ export const BATCH_COLUMNS: Column<BatchCredit>[] = [
   },
   {
     key: "fechaAcreditacion",
-    label: "Fecha de acreditación",
+    label: "Fecha de acreditacion",
     hint: "Fecha efectiva de liberación del dinero al comercio.",
     minWidth: 130,
     render: (r) => (
@@ -138,20 +138,20 @@ export const BATCH_COLUMNS: Column<BatchCredit>[] = [
   {
     key: "estado",
     label: "Estado",
-    hint: "Programado: Payway todavía no pagó. Pendiente: llegó en el archivo y falta acreditar. Adelantado: el comercio ya cobró parte por un adelanto. Acreditado: es saldo del comercio. Contracargo: liquidación negativa o con contracargo.",
+    hint: "Programado: Payway todavía no pagó. Pendiente: llegó en el archivo y falta acreditar. Adelantado: el comercio ya cobró parte por un adelanto. Acreditado: es saldo del comercio. Contracargo: liquidacion negativa o con contracargo.",
     minWidth: 140,
     render: (r) => (
       <div className="flex flex-col gap-0.5">
         <Badge tone={tone(statusMostrado(r))}>{statusMostrado(r)}</Badge>
         {r.estado === "Pendiente" && r.subestado && r.subestado !== "listo" && (
           <span
-            className="text-[10px] text-muted-foreground"
+            className="text-[11px] text-muted-foreground"
             title={r.motivoNoElegible ?? undefined}
           >
             {SUBESTADO_TXT[r.subestado] ?? r.subestado}
           </span>
         )}
-        {r.legacy && <span className="text-[10px] text-muted-foreground">histórico</span>}
+        {r.legacy && <span className="text-[11px] text-muted-foreground">histórico</span>}
       </div>
     ),
   },
@@ -165,7 +165,7 @@ export const SUMMARY_COLUMNS: Column<SummaryMerchant>[] = [
     maxWidth: 320,
     render: (r) => (
       <div>
-        <div className="font-semibold text-sm truncate max-w-[160px]">{r.comercio}</div>
+        <div className="font-medium text-sm truncate max-w-[160px]">{r.comercio}</div>
         <div className="font-mono text-xs text-muted-foreground">{r.legajo}</div>
       </div>
     ),
@@ -175,7 +175,7 @@ export const SUMMARY_COLUMNS: Column<SummaryMerchant>[] = [
     label: "Pendiente de acreditar",
     minWidth: 150,
     render: (r) => (
-      <span className="font-mono text-xs font-semibold">{formatMoney(r.pendienteAcreditar)}</span>
+      <span className="font-mono text-xs font-medium">{formatMoney(r.pendienteAcreditar)}</span>
     ),
   },
   {
@@ -186,7 +186,7 @@ export const SUMMARY_COLUMNS: Column<SummaryMerchant>[] = [
   },
   {
     key: "totalPayWay",
-    label: "Comisión PayWay",
+    label: "Comision PayWay",
     minWidth: 140,
     render: (r) => <span className="font-mono text-xs">{formatMoney(r.totalPayWay)}</span>,
   },
@@ -203,7 +203,7 @@ export const SUMMARY_COLUMNS: Column<SummaryMerchant>[] = [
     label: "Total a pagar",
     minWidth: 140,
     render: (r) => (
-      <span className="font-mono font-semibold text-emerald-700">{formatMoney(r.totalFinal)}</span>
+      <span className="font-mono font-medium text-emerald-700">{formatMoney(r.totalFinal)}</span>
     ),
   },
 ];

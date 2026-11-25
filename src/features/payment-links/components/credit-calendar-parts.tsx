@@ -28,14 +28,14 @@ export function Celda({
         active ? "ring-2 ring-primary" : ""
       }`}
     >
-      <div className={`font-semibold ${esToday ? "text-primary" : "text-muted-foreground"}`}>
+      <div className={`font-medium ${esToday ? "text-primary" : "text-muted-foreground"}`}>
         {Number(f.slice(8))}
       </div>
       {tieneAlgo &&
         CAPAS.filter((c) => capas[c.k] && Number(d![c.k]) !== 0).map((c) => (
           <div key={c.k} className="flex items-center gap-1 mt-0.5">
             <span className={`h-1.5 w-1.5 rounded-full ${c.color}`} />
-            <Amount v={Number(d![c.k])} className="text-[10px]" />
+            <Amount v={Number(d![c.k])} className="text-[11px]" />
           </div>
         ))}
       {noHabil && tieneAlgo && (

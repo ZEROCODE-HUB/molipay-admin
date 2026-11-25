@@ -4,6 +4,7 @@ import { formatMoney } from "@/shared/lib/format";
 import { ModalDialog } from "@/shared/ui/modal-dialog";
 
 import type { CustomerDetailPageVm } from "./use-customer-detail-page";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 export function CustomerLinksModal({
   linksOpen,
@@ -19,12 +20,12 @@ export function CustomerLinksModal({
       open={linksOpen}
       onClose={() => setLinksOpen(false)}
       title="Links de pago"
-      description="Comercios vinculados y sus links de pago."
+      description="Comercios vinculados y sus links de pago"
     >
       {linksPaymentQuery.isLoading ? (
-        <p className="text-sm text-muted-foreground">Cargando…</p>
+        <LoadingLines label="Cargando…" />
       ) : linksPayment.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-8 text-sm text-muted-foreground">
+        <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-border bg-card px-6 py-8 text-sm text-muted-foreground">
           <Inbox size={22} />
           <p>Sin links de pago vinculados.</p>
         </div>
@@ -33,7 +34,7 @@ export function CustomerLinksModal({
           {linksPayment.map((l) => (
             <div key={l.id} className="rounded-lg border border-border p-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold">{l.comercio_nombre}</span>
+                <span className="text-sm font-medium">{l.comercio_nombre}</span>
                 {l.estado && (
                   <Badge tone={l.estado === "Activo" ? "success" : "neutral"}>{l.estado}</Badge>
                 )}

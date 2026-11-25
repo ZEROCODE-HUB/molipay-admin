@@ -69,12 +69,12 @@ export function RatesSection({
   };
 
   const totalPages = Math.max(1, Math.ceil(total / RATE_PAGE_SIZE));
-  const th = "px-3 py-2.5 font-medium text-muted-foreground text-xs uppercase tracking-wide";
+  const th = "px-3 py-2.5 font-medium text-muted-foreground text-xs";
 
   return (
     <div>
       <div className="flex items-center justify-between mb-3">
-        <h4 className="font-display text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <h4 className="font-display text-xs font-medium text-muted-foreground">
           Alícuotas ({total})
         </h4>
         {canEdit && (
@@ -92,7 +92,7 @@ export function RatesSection({
       <div className="overflow-x-auto border border-border rounded-lg">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-border bg-muted/40 text-left">
+            <tr className="border-b border-border bg-muted/40">
               <th className={th}>Código</th>
               <th className={th}>Valor</th>
               <th className={th}>Dirección</th>
@@ -106,7 +106,7 @@ export function RatesSection({
             {rows.map((a) => (
               <tr key={a.id} className="border-b border-border last:border-0 hover:bg-muted/30">
                 <td className="px-3 py-2.5">
-                  <div className="font-mono text-xs font-semibold">{a.codigo}</div>
+                  <div className="font-mono text-xs font-medium">{a.codigo}</div>
                   {a.descripcion && (
                     <div className="text-[11px] text-muted-foreground">{a.descripcion}</div>
                   )}

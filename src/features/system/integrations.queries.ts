@@ -1,4 +1,4 @@
-import { keepPreviousData,queryOptions } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { STALE } from "@/app/query-client";
 import { privateScope } from "@/shared/lib/query-scope";
 import { listIntegrations } from "./integrations.supabase";

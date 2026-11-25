@@ -24,17 +24,17 @@ export function UserActionDialog({
     password: isInvitation
       ? {
           title: "Reenviar invitación",
-          body: `Se envía un nuevo email a ${user.email} para definir su contraseña.`,
+          body: `Se envía un nuevo email a ${user.email} para definir su contrasena.`,
           cta: "Reenviar",
         }
       : {
-          title: "Resetear contraseña",
-          body: `${user.fullName} queda sin acceso hasta definir una contraseña nueva con el link que le llega a ${user.email}.`,
+          title: "Resetear contrasena",
+          body: `${user.fullName} queda sin acceso hasta definir una contrasena nueva con el link que le llega a ${user.email}.`,
           cta: "Resetear y enviar email",
         },
     deactivate: {
       title: "Desactivar usuario",
-      body: `${user.fullName} pierde el acceso de inmediato (se cierran sus sesiones abiertas). Podés reactivarlo después.`,
+      body: `${user.fullName} pierde el acceso de inmediato (se cierran sus sesiones abiertas). Podés reactivarlo despues.`,
       cta: "Desactivar",
     },
     activate: {

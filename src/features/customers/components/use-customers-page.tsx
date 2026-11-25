@@ -214,7 +214,7 @@ export function useCustomersPage() {
         onClick: () =>
           setConfirmAction({
             title: "Activar usuario",
-            message: `¿Activar a ${row.nombres}? Requiere CVU y comisión cargados.`,
+            message: `¿Activar a ${row.nombres}? Requiere CVU y comision cargados.`,
             confirmLabel: "Activar",
             variant: "default",
             onConfirm: () => run(row.legajo, "activar"),

@@ -14,7 +14,7 @@ export function ReportsPage() {
       <>
         <button
           onClick={() => setSelected(null)}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary/80 mb-4"
+          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary/80 mb-4"
         >
           <ChevronLeft size={16} /> Volver a Reportes
         </button>
@@ -37,10 +37,10 @@ export function ReportsPage() {
             <button
               key={r.key}
               onClick={() => setSelected(r.key)}
-              className="bg-card border border-border rounded-xl p-5 text-left hover:border-primary/50 hover:shadow-lg shadow-sm transition-all"
+              className="bg-card border border-border rounded-lg p-5 text-left hover:border-foreground/20 hover:bg-muted/30 transition-colors"
             >
               <Icon size={28} className={`${r.color} mb-3`} strokeWidth={1.75} />
-              <div className="font-semibold text-foreground text-sm">{r.name}</div>
+              <div className="font-medium text-foreground text-sm">{r.name}</div>
               <div className="text-xs text-muted-foreground mt-1">{r.description}</div>
             </button>
           );

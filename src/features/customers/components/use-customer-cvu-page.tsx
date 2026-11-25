@@ -1,16 +1,16 @@
-import { isAppError,userMessage } from "@/shared/lib/errors";
+import { isAppError, userMessage } from "@/shared/lib/errors";
 import { useState } from "react";
-import { Eye,Edit3,XCircle,Zap } from "lucide-react";
+import { Eye, Edit3, XCircle, Zap } from "lucide-react";
 import { type TableServerFilters } from "@/shared/ui/data-table";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
-import { useQuery,useQueryClient } from "@tanstack/react-query";
-import { listAllCvus,updateSubaccount } from "@/features/customers/subaccounts.supabase";
-import { assignCvuForNew,assignCvuForExistente } from "@/features/customers/cvu.supabase";
+import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
+import { listAllCvus, updateSubaccount } from "@/features/customers/subaccounts.supabase";
+import { assignCvuForNew, assignCvuForExistente } from "@/features/customers/cvu.supabase";
 import { getCustomerByEmail } from "@/features/customers/customers.supabase";
 import { useCustomersForSelect } from "@/features/merchants/merchants.hooks";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { toast } from "sonner";
-import type { CvuRow,SubaccountKind } from "@/features/customers/subaccounts.supabase";
+import type { CvuRow, SubaccountKind } from "@/features/customers/subaccounts.supabase";
 import { useCan } from "@/features/rbac/rbac.hooks";
 
 /** Estado y acciones de CustomerCvuPage: el componente solo dibuja. */
@@ -34,6 +34,7 @@ export function useCustomerCvuPage() {
   };
 
   const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: ["cvus", page, pageSize, statusFilter, search, rangeDate?.from, rangeDate?.to],
     queryFn: () =>
       listAllCvus({

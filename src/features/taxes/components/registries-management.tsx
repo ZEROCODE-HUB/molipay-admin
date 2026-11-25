@@ -68,7 +68,7 @@ export function RegistriesManagement({
   return (
     <>
       <div className="mb-4">
-        <h3 className="font-display font-semibold text-base">Gestión de padrones</h3>
+        <h3 className="font-display font-medium text-base">Gestión de padrones</h3>
         <p className="text-sm text-muted-foreground">
           Un padrón por mes: de él salen la alícuota y el CRC de cada CUIT
         </p>
@@ -108,7 +108,7 @@ export function RegistriesManagement({
       </div>
 
       <div className="border-t pt-4">
-        <h4 className="mb-3 text-sm font-semibold">Padrones cargados</h4>
+        <h4 className="mb-3 text-sm font-medium">Padrones cargados</h4>
         <RegistriesIibbTable
           puedeEditar={canEdit}
           vacio="Todavía no cargaste padrones. Al cargar uno, aparece acá."

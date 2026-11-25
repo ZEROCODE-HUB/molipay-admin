@@ -9,7 +9,7 @@ import type { BatchDetailVm } from "./use-batch-detail";
 export function BatchMovementsSection({ movs }: Pick<BatchDetailVm, "movs">) {
   return (
     <Card className="p-4">
-      <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">
+      <h4 className="font-display text-sm font-medium text-foreground mb-3">
         Movimientos incluidos ({movs.length})
       </h4>
       {movs.length === 0 ? (
@@ -21,12 +21,12 @@ export function BatchMovementsSection({ movs }: Pick<BatchDetailVm, "movs">) {
         <div className="overflow-x-auto max-h-64 overflow-y-auto border rounded-lg">
           <table className="w-full text-xs">
             <thead className="sticky top-0 bg-muted/50 border-b">
-              <tr className="text-left text-muted-foreground">
-                <th className="px-3 py-2 font-medium">ID Txn</th>
-                <th className="px-3 py-2 font-medium">Cliente</th>
-                <th className="px-3 py-2 font-medium text-right">Importe</th>
-                <th className="px-3 py-2 font-medium">Fecha</th>
-                <th className="px-3 py-2 font-medium">Estado</th>
+              <tr className="">
+                <th className="px-3 py-2">ID Txn</th>
+                <th className="px-3 py-2">Cliente</th>
+                <th className="px-3 py-2 text-right">Importe</th>
+                <th className="px-3 py-2">Fecha</th>
+                <th className="px-3 py-2">Estado</th>
               </tr>
             </thead>
             <tbody className="divide-y">
@@ -37,9 +37,9 @@ export function BatchMovementsSection({ movs }: Pick<BatchDetailVm, "movs">) {
                     <div className="font-medium truncate max-w-[140px]">
                       {m.cliente?.nombre ?? "—"}
                     </div>
-                    <div className="text-muted-foreground text-[10px]">{m.cliente?.correo}</div>
+                    <div className="text-muted-foreground text-[11px]">{m.cliente?.correo}</div>
                   </td>
-                  <td className="px-3 py-2 text-right font-mono font-semibold">
+                  <td className="px-3 py-2 text-right font-mono font-medium">
                     {formatMoney(m.montoOperacion)}
                   </td>
                   <td className="px-3 py-2 font-mono text-muted-foreground">

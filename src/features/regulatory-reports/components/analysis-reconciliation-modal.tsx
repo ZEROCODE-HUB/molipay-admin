@@ -19,7 +19,7 @@ export function AnalysisReconciliationModal(props: {
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="sticky top-0 bg-card border-b border-border px-5 py-3.5 flex justify-between items-start z-10">
           <div>
-            <h3 className="font-display text-[15px] font-semibold leading-none">
+            <h3 className="font-display text-[15px] font-medium leading-none">
               Análisis de conciliación
             </h3>
             <p className="text-xs text-muted-foreground mt-1 font-mono">
@@ -28,7 +28,7 @@ export function AnalysisReconciliationModal(props: {
             {rangeLabel && (
               <p className="text-[11px] text-muted-foreground mt-0.5">
                 Rango plataforma: {rangeLabel} — 1er reporte histórico, siguientes delta desde
-                último.
+                ultimo.
               </p>
             )}
           </div>
@@ -53,10 +53,10 @@ export function AnalysisReconciliationModal(props: {
               {/* Resumen + éxito */}
               <Card className="p-4">
                 <div className="flex items-center justify-between mb-3">
-                  <h4 className="font-display text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                  <h4 className="font-display text-[11px] font-medium text-muted-foreground">
                     Resumen general
                   </h4>
-                  <span className="inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                  <span className="inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 tabular-nums">
                     {porcentaje}% éxito · {summary.encontrados}/{summary.total}
                   </span>
                 </div>
@@ -76,7 +76,7 @@ export function AnalysisReconciliationModal(props: {
               </Card>
 
               <Card className="p-4">
-                <h4 className="font-display text-[11px] font-semibold uppercase tracking-widest text-muted-foreground mb-3">
+                <h4 className="font-display text-[11px] font-medium text-muted-foreground mb-3">
                   Distribución por tipo (TIPO_MOV_COELSA: CREDITO=Depósito / DEBITO=Retiro)
                 </h4>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">

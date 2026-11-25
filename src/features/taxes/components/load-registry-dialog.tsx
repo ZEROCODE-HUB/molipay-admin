@@ -140,7 +140,7 @@ export function LoadRegistryDialog({ onClose }: { onClose: () => void }) {
           </div>
           <div className="h-2 rounded-full bg-muted overflow-hidden">
             <div
-              className="h-full bg-primary transition-all"
+              className="h-full bg-primary transition-[width]"
               style={{ width: `${progress.progreso}%` }}
             />
           </div>
@@ -201,7 +201,7 @@ export function LoadRegistryDialog({ onClose }: { onClose: () => void }) {
               onChange={(e) => setPrueba(e.target.checked)}
             />
             <span>
-              <span className="font-semibold">Archivo de prueba</span>: acepta CUIT de 11 dígitos
+              <span className="font-medium">Archivo de prueba</span>: acepta CUIT de 11 dígitos
               aunque el dígito verificador no cierre (clientes de test). No usar con padrones
               reales.
             </span>

@@ -1,6 +1,6 @@
-import { keepPreviousData,useQuery } from "@tanstack/react-query";
-import { listFees,type FeeFilters } from "@/features/customers/fees.supabase";
-import type { FeeCustomer,Page } from "@/infrastructure/supabase/legacy/types";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { listFees, type FeeFilters } from "@/features/customers/fees.supabase";
+import type { FeeCustomer, Page } from "@/infrastructure/supabase/legacy/types";
 
 export function useFees(filters: FeeFilters) {
   const query = useQuery<Page<FeeCustomer>>({

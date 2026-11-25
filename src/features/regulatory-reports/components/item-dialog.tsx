@@ -1,14 +1,14 @@
 import {
-saveItem,
-type BcraItem,
-type BcraItemParams,
-type BcraRule,
+  saveItem,
+  type BcraItem,
+  type BcraItemParams,
+  type BcraRule,
 } from "@/features/regulatory-reports/bcra.supabase";
 import { useState } from "react";
 import { AppError } from "@/shared/lib/errors";
 import { toast } from "sonner";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { KINDS_OPERATION,RULES,errMsg } from "@/features/regulatory-reports/bcra-reports.rules";
+import { KINDS_OPERATION, RULES, errMsg } from "@/features/regulatory-reports/bcra-reports.rules";
 
 export function ItemDialog({
   partida: item,
@@ -112,7 +112,7 @@ export function ItemDialog({
     >
       <div className="space-y-3">
         <div>
-          <label className="text-xs font-semibold mb-1.5 block">Descripción</label>
+          <label className="text-xs font-medium mb-1.5 block">Descripción</label>
           <input
             className={inputCls}
             value={descripcion}
@@ -121,7 +121,7 @@ export function ItemDialog({
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="sm:col-span-3">
-            <label className="text-xs font-semibold mb-1.5 block">Regla de cálculo</label>
+            <label className="text-xs font-medium mb-1.5 block">Regla de cálculo</label>
             <select
               className={inputCls}
               value={rule}
@@ -139,9 +139,7 @@ export function ItemDialog({
           {item.apartado !== "A" && (
             <>
               <div>
-                <label className="text-xs font-semibold mb-1.5 block">
-                  Medio de pago (Tabla 1)
-                </label>
+                <label className="text-xs font-medium mb-1.5 block">Medio de pago (Tabla 1)</label>
                 <input
                   className={`${inputCls} font-mono`}
                   value={method}
@@ -150,7 +148,7 @@ export function ItemDialog({
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold mb-1.5 block">Esquema (Tabla 2)</label>
+                <label className="text-xs font-medium mb-1.5 block">Esquema (Tabla 2)</label>
                 <input
                   className={`${inputCls} font-mono`}
                   value={esquema}
@@ -162,7 +160,7 @@ export function ItemDialog({
           )}
           {usaUnidad && (
             <div>
-              <label className="text-xs font-semibold mb-1.5 block">Unidad del monto</label>
+              <label className="text-xs font-medium mb-1.5 block">Unidad del monto</label>
               <select
                 className={inputCls}
                 value={params.unidad ?? "miles"}
@@ -177,7 +175,7 @@ export function ItemDialog({
 
         {usaKinds && (
           <div>
-            <label className="text-xs font-semibold mb-1.5 block">Tipos de operación</label>
+            <label className="text-xs font-medium mb-1.5 block">Tipos de operación</label>
             <div className="flex flex-wrap gap-1.5">
               {KINDS_OPERATION.map(([code, label]) => {
                 const on = params.tipos?.includes(code) ?? false;
@@ -186,7 +184,7 @@ export function ItemDialog({
                     key={code}
                     type="button"
                     onClick={() => toggleList("tipos", code)}
-                    className={`h-7 px-2.5 rounded-full border text-[11px] font-semibold ${
+                    className={`h-7 px-2.5 rounded-full border text-[11px] font-medium ${
                       on
                         ? "border-primary bg-primary/10 text-primary"
                         : "border-border text-muted-foreground hover:text-foreground"
@@ -208,7 +206,7 @@ export function ItemDialog({
             {usaFilters && (
               <>
                 <div>
-                  <label className="text-xs font-semibold mb-1.5 block">Sentido</label>
+                  <label className="text-xs font-medium mb-1.5 block">Sentido</label>
                   <select
                     className={inputCls}
                     value={params.sentido ?? "todos"}
@@ -220,7 +218,7 @@ export function ItemDialog({
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold mb-1.5 block">Contraparte</label>
+                  <label className="text-xs font-medium mb-1.5 block">Contraparte</label>
                   <select
                     className={inputCls}
                     value={params.contraparte ?? "externa"}
@@ -239,7 +237,7 @@ export function ItemDialog({
             )}
             {(rule === "b_operaciones" || rule === "i_internas") && (
               <div>
-                <label className="text-xs font-semibold mb-1.5 block">Monto a informar</label>
+                <label className="text-xs font-medium mb-1.5 block">Monto a informar</label>
                 <select
                   className={inputCls}
                   value={params.monto ?? ""}
@@ -260,7 +258,7 @@ export function ItemDialog({
             )}
             {usaPerson && (
               <div>
-                <label className="text-xs font-semibold mb-1.5 block">Tipo de persona</label>
+                <label className="text-xs font-medium mb-1.5 block">Tipo de persona</label>
                 <select
                   className={inputCls}
                   value={params.tipo_persona ?? ""}
@@ -281,7 +279,7 @@ export function ItemDialog({
 
         {rule === "a_saldo_clientes" && (
           <div>
-            <label className="text-xs font-semibold mb-1.5 block">Saldos que se suman</label>
+            <label className="text-xs font-medium mb-1.5 block">Saldos que se suman</label>
             <div className="flex gap-4 text-sm">
               {["disponible", "retenido"].map((b) => (
                 <label key={b} className="inline-flex items-center gap-2">
@@ -300,7 +298,7 @@ export function ItemDialog({
         {rule === "a_saldo_cuenta" && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold mb-1.5 block">Cuenta contable</label>
+              <label className="text-xs font-medium mb-1.5 block">Cuenta contable</label>
               <input
                 className={`${inputCls} font-mono`}
                 list="bcra-cuentas"
@@ -313,7 +311,7 @@ export function ItemDialog({
               </datalist>
             </div>
             <div>
-              <label className="text-xs font-semibold mb-1.5 block">Columna aux (parámetro)</label>
+              <label className="text-xs font-medium mb-1.5 block">Columna aux (parámetro)</label>
               <input
                 className={`${inputCls} font-mono`}
                 value={params.aux_param ?? ""}
@@ -327,7 +325,7 @@ export function ItemDialog({
         {rule === "manual" && (
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold mb-1.5 block">Cantidad</label>
+              <label className="text-xs font-medium mb-1.5 block">Cantidad</label>
               <input
                 className={inputCls}
                 type="number"
@@ -336,9 +334,7 @@ export function ItemDialog({
               />
             </div>
             <div>
-              <label className="text-xs font-semibold mb-1.5 block">
-                Monto (vacío = sin monto)
-              </label>
+              <label className="text-xs font-medium mb-1.5 block">Monto (vacío = sin monto)</label>
               <input
                 className={inputCls}
                 type="number"

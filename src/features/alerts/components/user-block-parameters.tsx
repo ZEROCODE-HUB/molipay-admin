@@ -42,10 +42,10 @@ export function UserBlockParameters({
   | "setPageSize"
 >) {
   return (
-    <div className="bg-card border rounded-lg p-6 mt-6">
+    <div className="mt-6 rounded-lg border border-border bg-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <h3 className="font-display text-sm font-semibold text-foreground">
+          <h3 className="font-display text-sm font-medium text-foreground">
             Parámetros de usuarios
           </h3>
           <p className="text-xs text-muted-foreground mt-0.5">

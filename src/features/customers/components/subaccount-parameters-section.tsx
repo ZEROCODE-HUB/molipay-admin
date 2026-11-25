@@ -23,7 +23,7 @@ export function SubaccountParametersSection({
   return (
     <div className="space-y-4">
       <div className="rounded-lg border border-border p-4">
-        <h4 className="mb-2 text-sm font-semibold">Parámetros de alerta</h4>
+        <h4 className="mb-2 text-sm font-medium">Parámetros de alerta</h4>
         {config.alertas.map((p, i) => (
           <div key={i} className="mb-2 flex gap-2">
             <input
@@ -56,7 +56,7 @@ export function SubaccountParametersSection({
       </div>
 
       <div className="rounded-lg border border-border p-4">
-        <h4 className="mb-2 text-sm font-semibold">Parámetros de bloqueo</h4>
+        <h4 className="mb-2 text-sm font-medium">Parámetros de bloqueo</h4>
         {config.bloqueos.map((p, i) => (
           <div key={i} className="mb-2 flex gap-2">
             <input
@@ -89,7 +89,7 @@ export function SubaccountParametersSection({
       </div>
 
       <div className="rounded-lg border border-border p-4">
-        <h4 className="mb-2 text-sm font-semibold">Comisiones</h4>
+        <h4 className="mb-2 text-sm font-medium">Comisiones</h4>
         {config.comisiones.length === 0 && (
           <p className="mb-2 text-xs text-muted-foreground">Sin comisiones configuradas.</p>
         )}

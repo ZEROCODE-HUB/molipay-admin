@@ -1,6 +1,6 @@
-import { keepPreviousData,useQuery } from "@tanstack/react-query";
-import { listResolvers,type ResolverFilters } from "@/features/external-apis/resolvers.supabase";
-import type { Page,Resolver } from "@/infrastructure/supabase/legacy/types";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { listResolvers, type ResolverFilters } from "@/features/external-apis/resolvers.supabase";
+import type { Page, Resolver } from "@/infrastructure/supabase/legacy/types";
 
 export function useResolvers(filters: ResolverFilters) {
   const query = useQuery<Page<Resolver>>({

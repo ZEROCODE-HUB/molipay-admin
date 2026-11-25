@@ -1,7 +1,7 @@
 import { type CodeCategory } from "@/infrastructure/supabase/legacy/types";
 import { useState } from "react";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { type CategoryForm } from "@/features/merchants/merchant-category.types";
 
 export function CategoryFormModal({

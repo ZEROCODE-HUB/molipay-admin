@@ -1,8 +1,18 @@
-import { useState,useMemo,useRef,useEffect,type ReactNode } from "react";
-import { ChevronUp,ChevronDown,ChevronsUpDown,Download,X,Search } from "lucide-react";
+import { useState, useMemo, useRef, useEffect, useLayoutEffect, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { ChevronUp, ChevronDown, ChevronsUpDown, Download } from "lucide-react";
 import { BtnOutline } from "@/shared/ui/button";
 import { HeaderHint } from "./header-hint";
 import { Pagination } from "./pagination";
+import {
+  ClearFiltersButton,
+  FilterBar,
+  FilterField,
+  SearchInput,
+  filterControlCls,
+} from "./filter-bar";
+import { SkeletonRows } from "./table-skeleton";
+import { PAGE_HEADER_ACTIONS_ID } from "./page-header";
 
 export type FilterType = "text" | "date" | "enum";
 
@@ -38,7 +48,10 @@ type DataTableProps<T> = {
   data: T[];
   keyExtractor: (row: T) => string | number;
   actions?: (row: T) => ReactNode;
+  /** Primera carga: muestra filas skeleton dentro de la tabla. */
   loading?: boolean;
+  /** Recarga con datos previos en pantalla (buscar, filtrar, paginar): solo atenua la tabla. */
+  refreshing?: boolean;
   emptyMessage?: string;
   pageSize?: number;
   selection?: {
@@ -90,6 +103,7 @@ export function DataTable<T>({
   keyExtractor,
   actions,
   loading = false,
+  refreshing = false,
   emptyMessage = "Sin datos",
   pageSize: defaultPageSize = 10,
   selection,
@@ -178,13 +192,11 @@ export function DataTable<T>({
 
   const searchPlaceholder =
     textSearchableCols.length > 0
-      ? `Buscar por ${textSearchableCols
-          .slice(0, 4)
-          .map((c) => c.label.toLowerCase())
-          .join(
-            ", ",
-          )}${textSearchableCols.length > 4 ? ` +${textSearchableCols.length - 4} más` : ""}...`
-      : "Buscar...";
+      ? `${textSearchableCols
+          .slice(0, 3)
+          .map((c) => c.label)
+          .join(", ")}${textSearchableCols.length > 3 ? "…" : ""}`
+      : "Buscar";
 
   const clearAllFilters = () => {
     if (controlled) {
@@ -330,199 +342,169 @@ export function DataTable<T>({
     selection && filteredKeys.length > 0 && filteredKeys.every((k) => selection.selected.has(k));
   const someSelected = selection && filteredKeys.some((k) => selection.selected.has(k));
 
+  // Los botones de exportar van en el encabezado de la pagina (misma fila que el titulo).
+  // Fuera de un modal, el primer listado de la pagina toma ese lugar; si no hay, quedan arriba de la tabla.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (!showDownloadButton) return;
+    const el = rootRef.current;
+    if (!el || el.closest('[role="dialog"]')) return;
+    const slot = document.getElementById(PAGE_HEADER_ACTIONS_ID);
+    if (!slot || slot.dataset.claimed) return;
+    slot.dataset.claimed = "1";
+    setHeaderSlot(slot);
+    return () => {
+      delete slot.dataset.claimed;
+      setHeaderSlot(null);
+    };
+  }, [showDownloadButton]);
+
   const SortIcon = ({ columnKey }: { columnKey: string }) => {
     if (sortKey !== columnKey)
-      return <ChevronsUpDown size={14} className="text-muted-foreground" />;
-    return sortDir === "asc" ? <ChevronUp size={14} /> : <ChevronDown size={14} />;
+      return <ChevronsUpDown size={13} className="text-muted-foreground/60" />;
+    return sortDir === "asc" ? <ChevronUp size={13} /> : <ChevronDown size={13} />;
   };
-
-  if (loading) {
-    return (
-      <div className="bg-card border rounded-lg overflow-hidden animate-pulse">
-        <div className="p-4 space-y-3">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-10 bg-muted rounded" />
-          ))}
-        </div>
-      </div>
-    );
-  }
 
   const colspan = columns.length + (selection ? 1 : 0) + (actions ? 1 : 0);
   const showSpecificFilters = filterCols.length > 0 || enumCols.length > 0;
+  const showSearch = showGlobalFilter && textSearchableCols.length > 0;
+  const hasFilterBar = showSearch || showSpecificFilters || !!extraFilters;
+  const activeCount = specificFilterCount + (effectiveGlobal ? 1 : 0);
+
+  const setDate = (key: string, field: "from" | "to", v: string) => {
+    if (controlled) {
+      const prev = serverFilterState ?? EMPTY_TABLE_FILTERS;
+      const dates = { ...prev.dates };
+      dates[key] = { ...(dates[key] ?? { from: "", to: "" }), [field]: v };
+      emitServer({ ...prev, dates });
+    } else {
+      setDateRanges((prev) => ({
+        ...prev,
+        [key]: { ...(prev[key] ?? { from: "", to: "" }), [field]: v },
+      }));
+    }
+  };
+
+  const setEnum = (key: string, v: string) => {
+    if (controlled) {
+      const prev = serverFilterState ?? EMPTY_TABLE_FILTERS;
+      const enums = { ...prev.enums };
+      if (v) enums[key] = v;
+      else delete enums[key];
+      emitServer({ ...prev, enums });
+    } else {
+      setEnumFilters((prev) => {
+        const next = { ...prev, [key]: v };
+        if (!v) delete next[key];
+        return next;
+      });
+    }
+  };
+
+  const downloadActions = showDownloadButton ? (
+    <>
+      <BtnOutline
+        className="h-10"
+        onClick={() => (onDownloadCSV ? onDownloadCSV(sortedData) : exportCSV())}
+      >
+        <Download size={14} /> CSV
+      </BtnOutline>
+      {downloadExcel && (
+        <BtnOutline className="h-10" onClick={() => downloadExcel(sortedData)}>
+          <Download size={14} /> Excel
+        </BtnOutline>
+      )}
+    </>
+  ) : null;
+
+  const cell = "px-4 py-2.5";
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="text-sm text-muted-foreground">
-          {controlled ? (serverResultCount ?? data.length) : sortedData.length} resultados
-        </span>
-        {showDownloadButton && (
-          <div className="flex items-center gap-3">
-            <BtnOutline onClick={() => (onDownloadCSV ? onDownloadCSV(sortedData) : exportCSV())}>
-              <Download size={16} /> Descargar CSV
-            </BtnOutline>
-            {downloadExcel && (
-              <BtnOutline onClick={() => downloadExcel(sortedData)}>
-                <Download size={16} /> Descargar Excel
-              </BtnOutline>
-            )}
-          </div>
-        )}
-      </div>
-
-      {((showGlobalFilter && textSearchableCols.length > 0) || showSpecificFilters) && (
-        <div className="bg-card border rounded-lg p-3 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            {showGlobalFilter && textSearchableCols.length > 0 && (
-              <div className="relative flex-1 max-w-md">
-                <Search
-                  size={14}
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
-                />
-                <input
-                  type="text"
-                  placeholder={searchPlaceholder}
-                  value={effectiveGlobal}
-                  onChange={(e) => setEffectiveGlobal(e.target.value)}
-                  className="w-full h-8 pl-8 pr-3 rounded-md border border-input bg-background text-sm outline-none focus:ring-2 focus:ring-ring/40 placeholder:text-muted-foreground/50"
-                />
-                {effectiveGlobal && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (controlled) setEffectiveGlobal("");
-                      else {
-                        setGlobalQuery("");
-                        setDebouncedQuery("");
-                      }
-                    }}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  >
-                    <X size={14} />
-                  </button>
-                )}
-              </div>
-            )}
-            {specificFilterCount > 0 && (
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary/80 transition-colors shrink-0"
-              >
-                <X size={14} />
-                Limpiar filtros ({specificFilterCount + (effectiveGlobal ? 1 : 0)})
-              </button>
-            )}
-          </div>
-
-          {(showSpecificFilters || !!extraFilters) && (
-            <div className="flex flex-wrap items-end gap-3">
-              {extraFilters && <div className="space-y-1 min-w-0">{extraFilters}</div>}
-              {filterCols.map((col) => (
-                <div key={col.key} className="space-y-1 min-w-0">
-                  <label className="text-xs font-medium text-muted-foreground">
-                    {col.label} (desde – hasta)
-                  </label>
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-1.5">
-                    <input
-                      type="date"
-                      value={effectiveDates[col.key]?.from ?? ""}
-                      onChange={(e) => {
-                        const v = e.target.value;
-                        if (controlled) {
-                          const prev = serverFilterState ?? EMPTY_TABLE_FILTERS;
-                          const dates = { ...prev.dates };
-                          const cur = dates[col.key] ?? { from: "", to: "" };
-                          dates[col.key] = { ...cur, from: v };
-                          emitServer({ ...prev, dates });
-                        } else {
-                          setDateRanges((prev) => ({
-                            ...prev,
-                            [col.key]: {
-                              ...(prev[col.key] ?? { from: "", to: "" }),
-                              from: v,
-                            },
-                          }));
-                        }
-                      }}
-                      className="w-full sm:w-auto sm:flex-1 h-8 px-2 rounded-md border border-input bg-background text-xs outline-none focus:ring-2 focus:ring-ring/40 [color-scheme:light] dark:[color-scheme:dark]"
-                    />
-                    <span className="text-xs text-muted-foreground shrink-0 self-center sm:self-auto">
-                      →
-                    </span>
-                    <input
-                      type="date"
-                      value={effectiveDates[col.key]?.to ?? ""}
-                      onChange={(e) => {
-                        const v = e.target.value;
-                        if (controlled) {
-                          const prev = serverFilterState ?? EMPTY_TABLE_FILTERS;
-                          const dates = { ...prev.dates };
-                          const cur = dates[col.key] ?? { from: "", to: "" };
-                          dates[col.key] = { ...cur, to: v };
-                          emitServer({ ...prev, dates });
-                        } else {
-                          setDateRanges((prev) => ({
-                            ...prev,
-                            [col.key]: {
-                              ...(prev[col.key] ?? { from: "", to: "" }),
-                              to: v,
-                            },
-                          }));
-                        }
-                      }}
-                      className="w-full sm:w-auto sm:flex-1 h-8 px-2 rounded-md border border-input bg-background text-xs outline-none focus:ring-2 focus:ring-ring/40 [color-scheme:light] dark:[color-scheme:dark]"
-                    />
-                  </div>
-                </div>
-              ))}
-              {enumCols.map((col) => (
-                <div key={col.key} className="space-y-1 min-w-0">
-                  <label className="text-xs font-medium text-muted-foreground">{col.label}</label>
-                  <select
-                    value={effectiveEnums[col.key] ?? ""}
-                    onChange={(e) => {
-                      const v = e.target.value;
-                      if (controlled) {
-                        const prev = serverFilterState ?? EMPTY_TABLE_FILTERS;
-                        const enums = { ...prev.enums };
-                        if (v) enums[col.key] = v;
-                        else delete enums[col.key];
-                        emitServer({ ...prev, enums });
-                      } else {
-                        setEnumFilters((prev) => {
-                          const next = { ...prev, [col.key]: v };
-                          if (!v) delete next[col.key];
-                          return next;
-                        });
-                      }
-                    }}
-                    className="w-full sm:w-auto sm:min-w-[130px] h-8 px-2 rounded-md border border-input bg-background text-xs outline-none focus:ring-2 focus:ring-ring/40"
-                  >
-                    {showEnumAllOption && <option value="">Todos</option>}
-                    {(col.filterOptions ?? []).map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              ))}
-            </div>
+    <div ref={rootRef}>
+      {downloadActions &&
+        (headerSlot ? (
+          createPortal(downloadActions, headerSlot)
+        ) : (
+          <div className="mb-3 flex justify-end gap-2">{downloadActions}</div>
+        ))}
+      {hasFilterBar && (
+        <FilterBar>
+          {showSearch && (
+            <SearchInput
+              value={effectiveGlobal}
+              onChange={(v) => {
+                if (controlled || v) setEffectiveGlobal(v);
+                else {
+                  setGlobalQuery("");
+                  setDebouncedQuery("");
+                }
+              }}
+              placeholder={searchPlaceholder}
+              className="max-w-md"
+            />
           )}
-        </div>
+          {extraFilters}
+          {filterCols.map((col) => (
+            <FilterField key={col.key} label={col.label}>
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="date"
+                  aria-label={`${col.label} desde`}
+                  value={effectiveDates[col.key]?.from ?? ""}
+                  onChange={(e) => setDate(col.key, "from", e.target.value)}
+                  className={`${filterControlCls} w-[150px] px-2`}
+                />
+                <span className="text-xs text-muted-foreground">a</span>
+                <input
+                  type="date"
+                  aria-label={`${col.label} hasta`}
+                  value={effectiveDates[col.key]?.to ?? ""}
+                  onChange={(e) => setDate(col.key, "to", e.target.value)}
+                  className={`${filterControlCls} w-[150px] px-2`}
+                />
+              </div>
+            </FilterField>
+          ))}
+          {enumCols.map((col) => (
+            <FilterField key={col.key} label={col.label}>
+              <select
+                aria-label={col.label}
+                value={effectiveEnums[col.key] ?? ""}
+                onChange={(e) => setEnum(col.key, e.target.value)}
+                className={`${filterControlCls} min-w-[140px]`}
+              >
+                {showEnumAllOption && <option value="">Todos</option>}
+                {(col.filterOptions ?? []).map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+            </FilterField>
+          ))}
+          {activeCount > 0 && <ClearFiltersButton onClick={clearAllFilters} count={activeCount} />}
+        </FilterBar>
       )}
 
-      <div className="bg-card border rounded-lg overflow-x-auto">
+      <div
+        className="relative overflow-x-auto rounded-lg border border-border bg-card"
+        aria-busy={loading || refreshing}
+      >
+        {refreshing && !loading && (
+          <div className="absolute inset-x-0 top-0 z-10 h-0.5 overflow-hidden bg-primary/10">
+            <div className="h-full w-1/3 animate-[table-progress_1s_ease-in-out_infinite] bg-primary" />
+          </div>
+        )}
         <table className="w-full text-sm" style={{ tableLayout: "auto" }}>
           <thead>
-            <tr className="border-b bg-muted/50">
+            <tr className="border-b border-border bg-muted/40">
               {selection && (
-                <th className="px-2 py-2 sm:px-4 sm:py-3 w-10" style={{ minWidth: 40 }}>
+                <th className={`${cell} w-10`} style={{ minWidth: 40 }}>
                   <input
                     type="checkbox"
                     className="accent-primary"
+                    aria-label="Seleccionar todo"
                     checked={allFilteredSelected ?? false}
                     ref={(el) => {
                       if (el) el.indeterminate = !!(!allFilteredSelected && someSelected);
@@ -534,14 +516,14 @@ export function DataTable<T>({
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className="px-2 py-2 sm:px-4 sm:py-3 text-left whitespace-nowrap"
+                  className={`${cell} text-left whitespace-nowrap`}
                   style={{ minWidth: col.minWidth ?? 100 }}
                 >
                   <button
                     type="button"
-                    className={`font-display font-semibold text-foreground flex items-center gap-1 ${
-                      col.sortable ? "cursor-pointer hover:text-primary" : ""
-                    }`}
+                    className={`inline-flex items-center gap-1 text-xs font-medium text-muted-foreground ${
+                      col.sortable ? "cursor-pointer hover:text-foreground" : ""
+                    } ${sortKey === col.key ? "text-foreground" : ""}`}
                     onClick={() => col.sortable && handleSort(col.key)}
                     disabled={!col.sortable}
                   >
@@ -553,7 +535,7 @@ export function DataTable<T>({
               ))}
               {actions && (
                 <th
-                  className="px-2 py-2 sm:px-4 sm:py-3 w-20 text-right whitespace-nowrap"
+                  className={`${cell} w-20 text-right text-xs font-medium whitespace-nowrap text-muted-foreground`}
                   style={{ minWidth: 120 }}
                 >
                   Acciones
@@ -561,12 +543,18 @@ export function DataTable<T>({
               )}
             </tr>
           </thead>
-          <tbody>
-            {paginatedData.length === 0 ? (
+          <tbody
+            className={
+              refreshing && !loading ? "opacity-60 transition-opacity" : "transition-opacity"
+            }
+          >
+            {loading ? (
+              <SkeletonRows columns={colspan} rows={Math.min(pageSize, 8)} />
+            ) : paginatedData.length === 0 ? (
               <tr>
                 <td
                   colSpan={colspan}
-                  className="px-4 py-8 sm:py-12 text-center text-muted-foreground"
+                  className="px-4 py-12 text-center text-sm text-muted-foreground"
                 >
                   {emptyMessage}
                 </td>
@@ -578,10 +566,12 @@ export function DataTable<T>({
                 return (
                   <tr
                     key={key}
-                    className="border-b last:border-0 hover:bg-muted/30 transition-colors"
+                    className={`border-b border-border last:border-0 transition-colors hover:bg-muted/40 ${
+                      checked ? "bg-primary/5" : ""
+                    }`}
                   >
                     {selection && (
-                      <td className="px-2 py-2 sm:px-4 sm:py-3" style={{ minWidth: 40 }}>
+                      <td className={cell} style={{ minWidth: 40 }}>
                         <input
                           type="checkbox"
                           className="accent-primary"
@@ -599,7 +589,7 @@ export function DataTable<T>({
                       return (
                         <td
                           key={col.key}
-                          className="px-2 py-2 sm:px-4 sm:py-3"
+                          className={cell}
                           style={{
                             minWidth: col.minWidth ?? 100,
                             maxWidth: col.maxWidth,
@@ -614,10 +604,7 @@ export function DataTable<T>({
                       );
                     })}
                     {actions && (
-                      <td
-                        className="px-2 py-2 sm:px-4 sm:py-3 text-right"
-                        style={{ minWidth: 120 }}
-                      >
+                      <td className={`${cell} text-right`} style={{ minWidth: 120 }}>
                         {actions(row)}
                       </td>
                     )}
@@ -629,12 +616,12 @@ export function DataTable<T>({
         </table>
       </div>
 
-      {!hidePagination && (
+      {!hidePagination && !loading && (
         <Pagination
           page={safePage}
           totalPages={totalPages}
           pageSize={pageSize}
-          total={sortedData.length}
+          total={controlled ? (serverResultCount ?? data.length) : sortedData.length}
           pageSizes={PAGE_SIZES}
           countLabel={undefined}
           onPageChange={(p) => setPage(p)}

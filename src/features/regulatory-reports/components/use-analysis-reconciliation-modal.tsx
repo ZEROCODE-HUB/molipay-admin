@@ -1,12 +1,12 @@
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import {
-cruzarReconciliation,
-type AnalysisSummary,
+  cruzarReconciliation,
+  type AnalysisSummary,
 } from "@/features/payment-links/reconciliation/engine";
 import { parseBankFile } from "@/features/payment-links/reconciliation/parse";
 import { isSupabaseConfigured } from "@/infrastructure/supabase/client";
 import { reconciliationFilesStorage } from "@/app/dependencies";
-import { AppError,userMessage } from "@/shared/lib/errors";
+import { AppError, userMessage } from "@/shared/lib/errors";
 import { listMovements } from "@/features/movements/movements.supabase";
 import { type Archivo } from "@/features/regulatory-reports/reports.types";
 
@@ -172,10 +172,10 @@ export function useAnalysisReconciliationModal({
         accent ? "bg-primary/[0.06] border-primary/20" : "bg-muted/30 border-border/50"
       }`}
     >
-      <div className="font-display text-[18px] font-semibold leading-none tracking-tight tabular-nums text-foreground">
+      <div className="font-display text-[18px] font-medium leading-none tracking-tight tabular-nums text-foreground">
         {value}
       </div>
-      <div className="text-[10.5px] font-medium uppercase tracking-widest text-muted-foreground mt-1.5 leading-none">
+      <div className="text-[10.5px] font-medium text-muted-foreground mt-1.5 leading-none">
         {label}
       </div>
     </div>

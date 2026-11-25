@@ -34,7 +34,7 @@ export function CustomerFeesPage() {
     <PermissionGuard recurso="usuarios">
       <PageHeader
         title="Carga de comisiones"
-        description="Comisión e IVA de Retiro (transferencias salientes) y Depósito (ingresos al CVU), por CVU o para toda la cuenta del cliente como respaldo. La del CVU manda. Entre CVUs del mismo cliente no se cobra."
+        description="Comisión e IVA de depósitos y retiros por CVU; la general aplica a los CVU sin comisión propia"
         action={
           <BtnPrimary onClick={openNew} disabled={!canCreate}>
             <Plus size={16} />

@@ -38,7 +38,7 @@ export function TabLayout({ tabs, children }: { tabs: Tab[]; children: ReactNode
             >
               {tab.label}
               {!!tab.badge && tab.badge > 0 && (
-                <span className="ml-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-semibold leading-5 text-primary-foreground">
+                <span className="ml-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-muted px-1.5 text-[11px] font-medium leading-5 text-muted-foreground">
                   {tab.badge > 99 ? "99+" : tab.badge}
                 </span>
               )}

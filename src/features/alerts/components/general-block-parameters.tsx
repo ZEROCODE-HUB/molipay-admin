@@ -1,6 +1,7 @@
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 import { ErrorNotice } from "@/shared/ui/error-notice";
 import { userMessage } from "@/shared/lib/errors";
-import { Loader2,Save } from "lucide-react";
+import { Loader2, Save } from "lucide-react";
 
 import type { BlockSettingsPageVm } from "./use-block-settings-page";
 
@@ -25,14 +26,12 @@ export function GeneralBlockParameters({
   | "genWithoutChanges"
 >) {
   return (
-    <div className="bg-card border rounded-lg p-6">
-      <h3 className="font-display text-sm font-semibold text-foreground mb-4 pb-2 border-b border-border">
+    <div className="rounded-lg border border-border bg-card p-5">
+      <h3 className="mb-4 font-display text-sm font-medium text-foreground">
         Parámetros generales de bloqueos
       </h3>
       {rules.isLoading ? (
-        <div className="flex items-center text-sm text-muted-foreground py-4">
-          <Loader2 size={14} className="animate-spin mr-2" /> Cargando…
-        </div>
+        <LoadingLines label="Cargando parámetros…" />
       ) : rules.isError || !rule ? (
         <ErrorNotice>
           {rules.isError
@@ -41,7 +40,7 @@ export function GeneralBlockParameters({
         </ErrorNotice>
       ) : (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {(
               [
                 [
@@ -59,7 +58,7 @@ export function GeneralBlockParameters({
               <div key={k}>
                 <label
                   htmlFor={`gen-${k}`}
-                  className="block text-xs font-semibold text-muted-foreground mb-1"
+                  className="block text-xs font-medium text-muted-foreground mb-1"
                 >
                   {label}
                 </label>
@@ -71,7 +70,7 @@ export function GeneralBlockParameters({
                   value={params[k]}
                   onChange={(e) => setParams((p) => ({ ...p, [k]: e.target.value }))}
                   aria-invalid={Boolean(errGen[k])}
-                  className={`w-full h-10 rounded-md border bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring/40 ${errGen[k] ? "border-red-400" : "border-input"}`}
+                  className={`w-full h-10 rounded-md border bg-background px-3 font-mono text-sm tabular-nums outline-none focus:border-ring focus:ring-2 focus:ring-ring/20 ${errGen[k] ? "border-red-400" : "border-input"}`}
                 />
                 {errGen[k] ? (
                   <p className="text-[11px] font-medium text-red-600 mt-1">{errGen[k]}</p>
@@ -86,7 +85,7 @@ export function GeneralBlockParameters({
               type="button"
               onClick={() => void saveGenerales()}
               disabled={savingGen || genWithoutChanges}
-              className="inline-flex items-center gap-2 h-10 px-6 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 h-10 px-5 rounded-md bg-primary text-primary-foreground text-sm font-medium transition-colors hover:bg-moli-red-dark disabled:opacity-50"
             >
               {savingGen ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
               {savingGen ? "Guardando…" : "Guardar configuración"}

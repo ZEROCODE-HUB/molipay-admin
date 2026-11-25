@@ -6,7 +6,7 @@ import { Plus } from "lucide-react";
 import { CvuTable } from "@/features/customers/components/cvu-table";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { LegajoCell } from "@/shared/ui/legajo-label";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { NewCvuDialog } from "@/features/customers/components/new-cvu-dialog";
 
 export function CustomerCvuPage() {
@@ -27,7 +27,7 @@ export function CustomerCvuPage() {
     <PermissionGuard recurso="usuarios">
       <PageHeader
         title="Usuarios con CVU"
-        description="Cuentas Virtuales creadas — búsqueda rápida por email, refleja en detalle Subcuentas y CVUs recientes."
+        description="Cuentas virtuales creadas, con búsqueda por email"
         action={
           <BtnPrimary onClick={() => setShowNew(true)} disabled={!canCreate}>
             <Plus size={16} /> Nuevo CVU

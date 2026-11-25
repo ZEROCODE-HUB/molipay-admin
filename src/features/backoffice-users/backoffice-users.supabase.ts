@@ -3,7 +3,7 @@ import { invokeEdgeFunction } from "@/infrastructure/supabase/edge-functions";
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { callRpc } from "@/infrastructure/supabase/rpc";
 import type { BackofficeUsersRepository } from "./backoffice-users.repository";
-import type { BackofficeUser,BackofficeUserStatus } from "./backoffice-users.types";
+import type { BackofficeUser, BackofficeUserStatus } from "./backoffice-users.types";
 
 const context = { feature: "backoffice-users" };
 

@@ -79,7 +79,7 @@ export function BalanceCheckCard() {
   return (
     <Card className="mb-4 space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-sm font-semibold">
+        <h3 className="flex items-center gap-2 text-sm font-medium">
           {q.data && !q.data.ok ? (
             <ShieldAlert size={16} className="text-red-600" />
           ) : (
@@ -115,7 +115,7 @@ export function BalanceCheckCard() {
           <ul className="max-h-60 divide-y overflow-auto rounded-md border text-xs">
             {list.map((i, n) => (
               <li key={n} className="px-3 py-2">
-                <div className="font-semibold">{i.titulo}</div>
+                <div className="font-medium">{i.titulo}</div>
                 <div className="text-muted-foreground">{i.detalle}</div>
               </li>
             ))}

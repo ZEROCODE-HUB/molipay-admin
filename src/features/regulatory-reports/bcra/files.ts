@@ -6,11 +6,11 @@
 
 import * as XLSX from "xlsx";
 import type {
-BcraFile,
-RowA,
-RowB,
-RowBcra,
-RowI,
+  BcraFile,
+  RowA,
+  RowB,
+  RowBcra,
+  RowI,
 } from "@/features/regulatory-reports/bcra.supabase";
 import type { RowRegistry } from "@/features/regulatory-reports/bcra/registry";
 import { construirXlsxRegistry } from "@/features/regulatory-reports/bcra/xlsx";

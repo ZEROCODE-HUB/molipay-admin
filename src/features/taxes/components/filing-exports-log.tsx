@@ -33,7 +33,7 @@ export function FilingExportsLog() {
     },
     {
       key: "version",
-      label: "Versión",
+      label: "Version",
       render: (e) => (
         <span className="text-xs">
           v{e.version}
@@ -65,7 +65,9 @@ export function FilingExportsLog() {
       pageSize={15}
       showGlobalFilter={false}
       showDownloadButton={false}
-      emptyMessage={q.isLoading ? "Cargando…" : "Todavía no hay descargas."}
+      loading={q.isLoading}
+      refreshing={q.isFetching && !q.isLoading}
+      emptyMessage="Todavía no hay descargas."
     />
   );
 }

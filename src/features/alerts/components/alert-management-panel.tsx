@@ -1,20 +1,20 @@
 import { userMessage } from "@/shared/lib/errors";
-import { useRef,useState } from "react";
-import { useQuery,useQueryClient } from "@tanstack/react-query";
-import { Paperclip,Send,UserCheck,Loader2,FileText,Info } from "lucide-react";
+import { useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Paperclip, Send, UserCheck, Loader2, FileText, Info } from "lucide-react";
 import { toast } from "sonner";
 import {
-ALERT_ATTACHMENT_ACCEPT,
-ALERT_ATTACHMENT_MAX_BYTES,
-addAlertComment,
-assignAlert,
-getAlertAttachmentUrl,
-listAlertAttachments,
-listAlertComments,
-listAnalysts,
-uploadAlertAttachment,
-type AlertAttachment,
-type AlertItem,
+  ALERT_ATTACHMENT_ACCEPT,
+  ALERT_ATTACHMENT_MAX_BYTES,
+  addAlertComment,
+  assignAlert,
+  getAlertAttachmentUrl,
+  listAlertAttachments,
+  listAlertComments,
+  listAnalysts,
+  uploadAlertAttachment,
+  type AlertAttachment,
+  type AlertItem,
 } from "@/features/regulatory-reports/compliance.supabase";
 import { formatDateTime } from "@/shared/lib/format";
 
@@ -126,7 +126,7 @@ export function AlertGestionPanel({
   return (
     <div className="mt-4 space-y-4 border-t pt-4">
       <div>
-        <div className="text-xs font-semibold text-foreground mb-1.5">Analista responsable</div>
+        <div className="text-xs font-medium text-foreground mb-1.5">Analista responsable</div>
         <div className="flex flex-wrap items-center gap-2">
           <select
             value={analista}
@@ -146,7 +146,7 @@ export function AlertGestionPanel({
               type="button"
               onClick={() => void assign()}
               disabled={asignando || !analista || analista === alert.assignedTo}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-input text-sm hover:bg-accent disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-input text-sm hover:bg-muted disabled:opacity-50"
             >
               {asignando ? <Loader2 size={14} className="animate-spin" /> : <UserCheck size={14} />}
               {alert.assignedTo ? "Reasignar" : "Asignar"}
@@ -161,7 +161,7 @@ export function AlertGestionPanel({
       </div>
 
       <div>
-        <div className="text-xs font-semibold text-foreground mb-1.5">
+        <div className="text-xs font-medium text-foreground mb-1.5">
           Análisis y documentación respaldatoria
         </div>
         {comentarios.isLoading || attachments.isLoading ? (
@@ -214,7 +214,7 @@ export function AlertGestionPanel({
             value={text}
             onChange={(e) => setText(e.target.value)}
             maxLength={5000}
-            placeholder="Escribí el análisis: documentación revisada, contacto con el cliente, conclusiones parciales…"
+            placeholder="Escribí el análisis: documentación revisada, contacto con el cliente, conclusiones parciales"
             className="w-full h-20 rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring/40 resize-none"
           />
           {files.length > 0 && (
@@ -238,7 +238,7 @@ export function AlertGestionPanel({
             </div>
           )}
           <div className="flex items-center justify-between gap-2">
-            <label className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-input text-sm cursor-pointer hover:bg-accent">
+            <label className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-input text-sm cursor-pointer hover:bg-muted">
               <Paperclip size={14} /> Adjuntar
               <input
                 ref={fileRef}
@@ -285,7 +285,7 @@ function ListAttachments({
           type="button"
           onClick={() => onOpen(a)}
           title={`${a.uploadedByName ?? "—"} · ${formatDateTime(a.createdAt)}`}
-          className="inline-flex items-center gap-1 rounded-md border border-input bg-card px-2 py-1 text-xs hover:bg-accent"
+          className="inline-flex items-center gap-1 rounded-md border border-input bg-card px-2 py-1 text-xs hover:bg-muted"
         >
           <Paperclip size={12} /> {a.fileName}{" "}
           <span className="text-muted-foreground">{fmtTamano(a.sizeBytes)}</span>

@@ -1,7 +1,7 @@
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { escapeLike } from "@/infrastructure/supabase/query-helpers";
-import type { Integration,IntegrationFilters,IntegrationPage } from "./integrations.types";
+import type { Integration, IntegrationFilters, IntegrationPage } from "./integrations.types";
 
 /*
  * Feature chica sin contrato: hoy solo se lista. Lo usa solo integrations.queries.ts.

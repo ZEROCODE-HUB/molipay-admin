@@ -1,10 +1,10 @@
 import type {
-ApiEnvironment,
-EndpointPermission,
-EndpointStatus,
-IntegrationStatus,
-ReasonAction,
-WebhookDeliveryStatus,
+  ApiEnvironment,
+  EndpointPermission,
+  EndpointStatus,
+  IntegrationStatus,
+  ReasonAction,
+  WebhookDeliveryStatus,
 } from "./external-apis.types";
 
 type Tone = "success" | "neutral" | "warn" | "danger";

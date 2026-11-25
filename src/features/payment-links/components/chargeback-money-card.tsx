@@ -23,7 +23,7 @@ export function ChargebackMoneyCard({ c, recupero }: Pick<ChargebacksDetailVm, "
 
   return (
     <Card className="space-y-2 p-4">
-      <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <h4 className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <Wallet size={12} /> Plata y lote
       </h4>
       {c.esSimulacion ? (

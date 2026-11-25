@@ -1,11 +1,12 @@
 import { useCustomerMonitoringCards } from "@/features/alerts/components/use-customer-monitoring-cards";
-import { Activity,Pencil,Trash2 } from "lucide-react";
+import { Activity, Pencil, Trash2 } from "lucide-react";
 import { userMessage } from "@/shared/lib/errors";
 import { formatMoney } from "@/shared/lib/format";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { Cabecera } from "./customer-monitoring-cards-parts";
-import { btnCls,inputCls } from "@/features/alerts/customer-monitoring-cards.rules";
+import { btnCls, inputCls } from "@/features/alerts/customer-monitoring-cards.rules";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 /** Perfil transaccional esperado (base de la alerta "Exceso del perfil transaccional"). */
 export function ProfileTransaccionalCustomerCard(props: { legajo: string }) {
@@ -46,7 +47,7 @@ export function ProfileTransaccionalCustomerCard(props: { legajo: string }) {
       </Cabecera>
 
       {q.isLoading ? (
-        <p className="text-xs text-muted-foreground">Cargando…</p>
+        <LoadingLines label="Cargando…" />
       ) : q.isError ? (
         <p className="text-xs text-red-600">No se pudo cargar: {userMessage(q.error)}</p>
       ) : !p ? (
@@ -57,16 +58,12 @@ export function ProfileTransaccionalCustomerCard(props: { legajo: string }) {
         <>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <div className="text-[10px] text-muted-foreground uppercase">
-                Volumen mensual esperado
-              </div>
-              <div className="text-sm font-semibold tabular-nums">
-                {formatMoney(p.monthlyAmount)}
-              </div>
+              <div className="text-[11px] text-muted-foreground">Volumen mensual esperado</div>
+              <div className="text-sm font-medium tabular-nums">{formatMoney(p.monthlyAmount)}</div>
             </div>
             <div>
-              <div className="text-[10px] text-muted-foreground uppercase">Operaciones por mes</div>
-              <div className="text-sm font-semibold tabular-nums">
+              <div className="text-[11px] text-muted-foreground">Operaciones por mes</div>
+              <div className="text-sm font-medium tabular-nums">
                 {p.monthlyOperations ?? "Sin límite"}
               </div>
             </div>
@@ -77,7 +74,7 @@ export function ProfileTransaccionalCustomerCard(props: { legajo: string }) {
                 Este mes: {formatMoney(p.currentMonthAmount)} · {p.currentMonthOperations}{" "}
                 operación(es)
               </span>
-              {pct != null && <span className="font-semibold text-foreground">{pct}%</span>}
+              {pct != null && <span className="font-medium text-foreground">{pct}%</span>}
             </div>
             {pct != null && (
               <div className="mt-1 h-1.5 rounded-full bg-muted overflow-hidden">
@@ -103,7 +100,7 @@ export function ProfileTransaccionalCustomerCard(props: { legajo: string }) {
           <div className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-semibold mb-1.5 block">
+                <label className="text-xs font-medium mb-1.5 block">
                   Volumen mensual esperado ($)
                 </label>
                 <input
@@ -116,7 +113,7 @@ export function ProfileTransaccionalCustomerCard(props: { legajo: string }) {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold mb-1.5 block">
+                <label className="text-xs font-medium mb-1.5 block">
                   Operaciones por mes (opcional)
                 </label>
                 <input
@@ -130,11 +127,11 @@ export function ProfileTransaccionalCustomerCard(props: { legajo: string }) {
               </div>
             </div>
             <div>
-              <label className="text-xs font-semibold mb-1.5 block">Fundamento (opcional)</label>
+              <label className="text-xs font-medium mb-1.5 block">Fundamento (opcional)</label>
               <textarea
                 value={form.notas}
                 onChange={(e) => setForm((f) => ({ ...f, notas: e.target.value }))}
-                placeholder="Ej.: declaración jurada de ingresos, balance, facturación estimada…"
+                placeholder="Ej.: declaración jurada de ingresos, balance, facturación estimada"
                 className="w-full h-20 rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring/40 resize-none"
               />
             </div>

@@ -1,19 +1,19 @@
-import { isAppError,userMessage } from "@/shared/lib/errors";
+import { isAppError, userMessage } from "@/shared/lib/errors";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { CheckCircle,XCircle,Edit3 } from "lucide-react";
+import { CheckCircle, XCircle, Edit3 } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
 import { type Column } from "@/shared/ui/data-table";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
 import { useResolvers } from "@/features/external-apis/resolvers.hooks";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import {
-createResolver,
-deleteResolver,
-setResolverStatus,
-updateResolver,
+  createResolver,
+  deleteResolver,
+  setResolverStatus,
+  updateResolver,
 } from "@/features/external-apis/resolvers.supabase";
-import type { Resolver,ResolverStatus } from "@/infrastructure/supabase/legacy/types";
+import type { Resolver, ResolverStatus } from "@/infrastructure/supabase/legacy/types";
 import { useCan } from "@/features/rbac/rbac.hooks";
 import { PAGE_SIZE } from "@/features/external-apis/resolvers.rules";
 import { type ResolverForm } from "@/features/external-apis/resolvers.types";
@@ -166,7 +166,7 @@ export function useResolversPage() {
       key: "nombre",
       label: "Nombre del resolver",
       sortable: true,
-      render: (r) => <span className="font-semibold">{r.nombre}</span>,
+      render: (r) => <span className="font-medium">{r.nombre}</span>,
     },
     {
       key: "cuit",

@@ -1,33 +1,33 @@
 import { isAppError } from "@/shared/lib/errors";
 import { useNavigate } from "@tanstack/react-router";
-import { useMemo,useState } from "react";
-import { Eye,FilterX,ShieldAlert,Layers } from "lucide-react";
-import { type Column,type TableServerFilters } from "@/shared/ui/data-table";
+import { useMemo, useState } from "react";
+import { Eye, FilterX, ShieldAlert, Layers } from "lucide-react";
+import { type Column, type TableServerFilters } from "@/shared/ui/data-table";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
-import { statusBadge,type Movimiento } from "@/features/movements/components/movement-detail";
-import { LegajoCell,LEGAJO_TOOLTIP } from "@/shared/ui/legajo-label";
+import { statusBadge, type Movimiento } from "@/features/movements/components/movement-detail";
+import { LegajoCell, LEGAJO_TOOLTIP } from "@/shared/ui/legajo-label";
 import { useLinesMovement } from "@/features/movements/movement-lines.hooks";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { useChangeStatusMovement } from "@/features/movements/movement-actions.hooks";
 import { useStatusesMovement } from "@/features/movements/statuses.hooks";
 import { getMovement } from "@/features/movements/movements.supabase";
 import {
-KINDS_LINE,
-labelLine,
-type LineMovement,
-type KindLine,
+  KINDS_LINE,
+  labelLine,
+  type LineMovement,
+  type KindLine,
 } from "@/features/movements/movement-lines.supabase";
 import { STATUSES_MOVEMENT } from "@/infrastructure/supabase/legacy/types";
 import { useCan } from "@/features/rbac/rbac.hooks";
 import {
-KIND_LINE_CODE,
-toViewMovement,
-KIND_LINE_STYLE,
-KIND_LINE_LABEL,
-OPERATION_LABEL,
-fmtAmount,
-fmtDate,
-OPERATIONS,
+  KIND_LINE_CODE,
+  toViewMovement,
+  KIND_LINE_STYLE,
+  KIND_LINE_LABEL,
+  OPERATION_LABEL,
+  fmtAmount,
+  fmtDate,
+  OPERATIONS,
 } from "@/features/movements/movement-lines-table.rules";
 
 /** Estado y acciones de MovementLinesTable: el componente solo dibuja. */
@@ -180,7 +180,7 @@ export function useMovementLinesTable({
     ...columnsCustomer,
     {
       key: "idTxn",
-      label: "ID transacción",
+      label: "ID transaccion",
       minWidth: 180,
       maxWidth: 240,
       tooltip: (r) => r.idTxn,
@@ -205,7 +205,7 @@ export function useMovementLinesTable({
       render: (r) => (
         <div className="flex items-center gap-1.5">
           <span
-            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${KIND_LINE_STYLE[r.tipoLinea]}`}
+            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${KIND_LINE_STYLE[r.tipoLinea]}`}
             title={r.detalle ?? undefined}
           >
             {labelLine(r, KIND_LINE_LABEL.get(r.tipoLinea) ?? r.tipoLinea)}
@@ -260,7 +260,7 @@ export function useMovementLinesTable({
       minWidth: 150,
       render: (r) => (
         <span
-          className={`font-mono tabular-nums font-semibold ${r.monto >= 0 ? "text-emerald-700" : "text-red-700"}`}
+          className={`font-mono tabular-nums font-medium ${r.monto >= 0 ? "text-emerald-700" : "text-red-700"}`}
         >
           {fmtAmount(r.monto)}
         </span>
@@ -297,7 +297,7 @@ export function useMovementLinesTable({
         <input
           value={txid}
           onChange={(e) => filtrarTxid(e.target.value)}
-          placeholder="ORD6LEN8..."
+          placeholder="ORD6LEN8"
           className={`${inputCls} font-mono`}
         />
       </div>
@@ -321,7 +321,7 @@ export function useMovementLinesTable({
             setCvu(e.target.value);
             setPage(0);
           }}
-          placeholder="0000003100..."
+          placeholder="0000003100…"
           className={`${inputCls} font-mono`}
         />
       </div>

@@ -5,7 +5,7 @@ import { AlertRulesPanel } from "./alert-rules-panel";
 import { useAlertSettingsPage } from "./use-alert-settings-page";
 import { userMessage } from "@/shared/lib/errors";
 import { PageHeader } from "@/shared/ui/page-header";
-import { Info,Loader2,Save } from "lucide-react";
+import { Info, Loader2, Save } from "lucide-react";
 import { RuleConditionsDialog } from "@/features/alerts/components/rule-conditions";
 import { ProfilesTransaccionalesCard } from "@/features/alerts/components/transaction-profiles-card";
 
@@ -34,14 +34,13 @@ export function AlertSettingsPage() {
         description="Configuración de umbrales que activan alertas (solo notifican, no bloquean)"
       />
 
-      <div className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg p-4 mb-6 flex gap-3">
-        <Info size={18} className="text-amber-600 shrink-0 mt-0.5" />
-        <div className="text-sm text-amber-800 dark:text-amber-300">
-          Una <strong>alerta</strong> solo notifica y queda pendiente de revisión manual. No
-          suspende la cuenta automáticamente. Cada regla puede limitarse a ciertos clientes según su
-          ficha (tipo de persona, estado, actividad, provincia, riesgo, PEP) con{" "}
-          <strong>Aplica a</strong>. Los cambios rigen desde la próxima operación.
-        </div>
+      <div className="mb-6 flex items-start gap-2.5 rounded-lg border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
+        <Info size={16} className="mt-0.5 shrink-0" />
+        <p>
+          Una alerta solo notifica y queda pendiente de revisión: no suspende la cuenta. Con{" "}
+          <span className="font-medium text-foreground">Aplica a</span> cada regla se limita a
+          ciertos clientes según su ficha. Los cambios rigen desde la próxima operación.
+        </p>
       </div>
 
       {isLoading ? (
@@ -54,7 +53,7 @@ export function AlertSettingsPage() {
           onRetry={() => refetch()}
         />
       ) : (
-        <div className="bg-card border rounded-lg p-4 md:p-6">
+        <div>
           {faltantes.length > 0 && (
             <ErrorNotice className="mb-4" icon={false}>
               Faltan reglas en la base ({faltantes.join(", ")}). Aplicá la migración de
@@ -63,15 +62,19 @@ export function AlertSettingsPage() {
           )}
           <AlertRulesPanel {...vm} />
 
-          <div className="flex items-center justify-end gap-3 pt-6 mt-6 border-t border-border">
-            {!withoutChanges && (
-              <span className="text-xs text-muted-foreground">Hay cambios sin guardar</span>
-            )}
+          <div
+            className={`sticky bottom-0 z-10 mt-8 flex items-center justify-end gap-3 border-t px-1 py-3 backdrop-blur ${
+              withoutChanges ? "border-border bg-background/80" : "border-amber-200 bg-amber-50/90"
+            }`}
+          >
+            <span className="mr-auto text-xs text-muted-foreground">
+              {withoutChanges ? "Sin cambios" : "Hay cambios sin guardar"}
+            </span>
             <button
               type="button"
               onClick={() => void save()}
               disabled={saving || withoutChanges}
-              className="inline-flex items-center gap-2 h-10 px-6 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition disabled:opacity-50"
+              className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-moli-red-dark disabled:opacity-50"
             >
               {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
               {saving ? "Guardando…" : "Guardar configuración"}

@@ -5,7 +5,7 @@ import { type TableServerFilters } from "@/shared/ui/data-table";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
 import { Badge } from "@/shared/ui/badge";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import {
   listLinks,
   updateLinkStatus,
@@ -40,6 +40,7 @@ export function usePaymentLinksPage() {
   };
 
   const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: ["enlaces-pago", page, pageSize, search, statusFilter],
     queryFn: () =>
       listLinks({ page, pageSize, search: search || undefined, estado: statusFilter || undefined }),
@@ -135,7 +136,7 @@ export function usePaymentLinksPage() {
         onClick: () =>
           setConfirm({
             title: "Marcar como pagado",
-            message: `¿Marcar ${r.url ?? r.id} como Pagado? Se habilitará detalle de método/tarjeta/cuotas.`,
+            message: `¿Marcar ${r.url ?? r.id} como Pagado? Se habilitará detalle de metodo/tarjeta/cuotas.`,
             confirmLabel: "Pagado",
             variant: "default" as const,
             onConfirm: () => {

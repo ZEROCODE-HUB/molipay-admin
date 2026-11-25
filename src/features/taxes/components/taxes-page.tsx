@@ -1,5 +1,4 @@
 import { Pagination } from "@/shared/ui/pagination";
-import { LoadingBlock } from "@/shared/ui/loading-block";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
@@ -156,9 +155,9 @@ export function TaxesPage() {
   const columns: Column<Tax>[] = [
     {
       key: "codigo",
-      label: "Código",
+      label: "Codigo",
       sortable: true,
-      render: (r) => <span className="font-mono text-xs font-semibold">{r.codigo}</span>,
+      render: (r) => <span className="font-mono text-xs font-medium">{r.codigo}</span>,
     },
     {
       key: "nombre",
@@ -213,7 +212,7 @@ export function TaxesPage() {
     <PermissionGuard recurso="impuestos">
       <PageHeader
         title="Impuestos"
-        description="Catálogo de impuestos y de dónde sale su alícuota: fija por ley, padrón mensual o por cliente."
+        description="Catálogo de impuestos y de dónde sale su alícuota: fija por ley, padrón mensual o por cliente"
         action={
           <BtnPrimary type="button" onClick={() => setShowNew(true)} disabled={!canCreate}>
             <Plus size={14} /> Nuevo impuesto
@@ -246,7 +245,7 @@ export function TaxesPage() {
         </button>
       </div>
 
-      <div className="mb-4 flex flex-wrap items-end gap-3">
+      <div className="mb-3 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-card p-3">
         <div className="flex-1 min-w-[200px]">
           <Label htmlFor="buscar">Buscar</Label>
           <Input
@@ -256,7 +255,7 @@ export function TaxesPage() {
               setSearchInput(e.target.value);
               setPage(0);
             }}
-            placeholder="Código, nombre o descripción…"
+            placeholder="Código, nombre o descripción"
           />
         </div>
         <div>
@@ -277,20 +276,20 @@ export function TaxesPage() {
         </div>
       </div>
 
-      {isLoading ? (
-        <LoadingBlock label="Cargando impuestos…" />
-      ) : isError ? (
+      {isError ? (
         <StatusMessage
           kind={err?.kind === "permission" ? "permission" : "error"}
           errorTitle="Ocurrió un error al cargar los impuestos"
           message={err?.message ?? "Error desconocido"}
           onRetry={() => refetch()}
         />
-      ) : isEmpty ? (
+      ) : !isLoading && isEmpty ? (
         <StatusMessage kind="empty" message="No hay impuestos que coincidan con la búsqueda." />
       ) : (
         <>
           <DataTable
+            loading={isLoading}
+            refreshing={isFetching && !isLoading}
             columns={columns}
             data={filteredRows}
             keyExtractor={(r) => r.id}

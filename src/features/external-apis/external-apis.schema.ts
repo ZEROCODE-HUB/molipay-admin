@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { requiredText } from "@/shared/validation/primitives";
-import { ENDPOINT_GROUPS,ENDPOINT_STATUSES,HTTP_METHODS } from "./external-apis.types";
+import { ENDPOINT_GROUPS, ENDPOINT_STATUSES, HTTP_METHODS } from "./external-apis.types";
 
 export const reasonSchema = z.object({ reason: requiredText("Ingresá el motivo.") });
 

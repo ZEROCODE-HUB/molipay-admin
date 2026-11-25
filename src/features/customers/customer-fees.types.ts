@@ -1,7 +1,7 @@
 import {
-type KindOperation,
-type ModalidadFee,
-type StatusFee,
+  type KindOperation,
+  type ModalidadFee,
+  type StatusFee,
 } from "@/infrastructure/supabase/legacy/types";
 
 export type Fee = {
@@ -21,6 +21,12 @@ export type Fee = {
   /** CVU al que aplica la comisión (null = comisión del cliente, respaldo). */
   subcuentaId: string | null;
   cvu: string | null;
+  /** Comisión general: CVU del cliente a los que alcanza (propia = tiene comisión propia y manda esa). */
+  cvusAplica?: { cvu: string | null; propia: boolean }[];
+  /** Clave unica de la fila (una comision general se lista una vez por cada CVU al que aplica). */
+  rowKey?: string;
+  /** Fila de una comision general, mostrada en uno de los CVU a los que aplica. */
+  general?: boolean;
 };
 
 export type FeeDraft = {

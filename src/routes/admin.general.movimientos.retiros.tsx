@@ -14,7 +14,7 @@ export const Route = createFileRoute("/admin/general/movimientos/retiros")({
     <PermissionGuard recurso="movimientos">
       <PageHeader
         title="Retiros"
-        description="Retiros y transferencias salientes (sin las internas entre subcuentas propias), una fila por concepto (egreso, comisión, impuesto)."
+        description="Retiros y transferencias salientes (sin las internas entre subcuentas propias), una fila por concepto (egreso, comisión, impuesto)"
       />
       <MovementsLinesTable tiposOperacion={["retiro", "transferencia"]} excluirInternas />
     </PermissionGuard>

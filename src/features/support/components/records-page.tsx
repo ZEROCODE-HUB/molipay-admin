@@ -1,213 +1,235 @@
-import { useState } from "react";
-import { Download,Eye } from "lucide-react";
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Download, Eye } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/shared/ui/page-header";
-import { DataTable,type Column } from "@/shared/ui/data-table";
-import { FormDialog } from "@/shared/ui/form-dialog";
-import { ActionsDropdown,type ActionItem } from "@/shared/ui/actions-dropdown";
+import { DataTable, type Column } from "@/shared/ui/data-table";
+import { Modal, ModalBody, ModalHeader } from "@/shared/ui/modal";
+import { ActionsDropdown, type ActionItem } from "@/shared/ui/actions-dropdown";
 import { Badge } from "@/shared/ui/badge";
+import { BtnOutline } from "@/shared/ui/button";
+import { StatItem, StatStrip } from "@/shared/ui/stat-strip";
 import { downloadXlsx } from "@/shared/lib/download";
+import { formatMoney } from "@/shared/lib/format";
+import { userMessage } from "@/shared/lib/errors";
+import { QK_FUNDS, listFundsByUser, type FundRow } from "@/features/support/records.supabase";
 
-type Fondo = {
-  legajo: string;
-  email: string;
-  nombre: string;
-  cvu: string;
-  alias: string;
-  balance: string;
-  estado: string;
-  alerta?: string;
+const tone = (estado: string) => {
+  const e = estado.toLowerCase();
+  if (e.startsWith("activ")) return "success" as const;
+  if (e.startsWith("suspend") || e.startsWith("bloque")) return "danger" as const;
+  return "neutral" as const;
 };
 
-const mock: Fondo[] = [
-  {
-    legajo: "LPF-20123456789",
-    email: "jperez@empresa.com",
-    nombre: "Juan Pérez",
-    cvu: "1234567890123456789012",
-    alias: "juanp.moli",
-    balance: "$ 1.690.000.00",
-    estado: "Activo",
-  },
-  {
-    legajo: "LPF-20123456789",
-    email: "jperez@empresa.com",
-    nombre: "Juan Pérez",
-    cvu: "1234567890123456789013",
-    alias: "juanp.sueldos",
-    balance: "$ 340.000.00",
-    estado: "Activo",
-  },
-  {
-    legajo: "LPF-27234567890",
-    email: "mgarcia@corp.com",
-    nombre: "María García",
-    cvu: "1234567890123456789023",
-    alias: "mariag.corp",
-    balance: "$ 2.550.000.00",
-    estado: "Activo",
-  },
-  {
-    legajo: "LPF-27234567890",
-    email: "mgarcia@corp.com",
-    nombre: "María García",
-    cvu: "1234567890123456789024",
-    alias: "mariag.sueldos",
-    balance: "$ 450.000.00",
-    estado: "Activo",
-  },
-  {
-    legajo: "LPF-20345678901",
-    email: "carlosm@firma.com",
-    nombre: "Carlos Martínez",
-    cvu: "1234567890123456789034",
-    alias: "carlos.firma",
-    balance: "$ 610.000.00",
-    estado: "Activo",
-    alerta: "Diferencia vs banco: -$12.000",
-  },
-  {
-    legajo: "LPF-27456789012",
-    email: "analopez@sa.com",
-    nombre: "Ana López",
-    cvu: "1234567890123456789045",
-    alias: "analopez.sa",
-    balance: "$ 3.400.000.00",
-    estado: "Activo",
-  },
-  {
-    legajo: "LPF-20567890123",
-    email: "robertod@com.com",
-    nombre: "Roberto Díaz",
-    cvu: "1234567890123456789056",
-    alias: "roberto.com",
-    balance: "$ 180.000.00",
-    estado: "Suspendido",
-  },
-];
+const excelRows = (data: FundRow[]) =>
+  data.map((r) => ({
+    Legajo: r.legajo,
+    Email: r.email ?? "",
+    Nombre: r.nombre ?? "",
+    Subcuenta: r.subcuenta ?? r.tipo,
+    CVU: r.cvu ?? "",
+    Alias: r.alias ?? "",
+    Disponible: r.disponible,
+    Retenido: r.retenido,
+    "Pendiente de acreditar": r.pendiente_acreditar,
+    Balance: r.balance,
+    Estado: r.estado,
+  }));
 
 export function RecordsPage() {
-  const [viewing, setViewing] = useState<Fondo | null>(null);
+  const q = useQuery({ queryKey: [...QK_FUNDS, "por-usuario"], queryFn: listFundsByUser });
+  const rows = useMemo(() => q.data ?? [], [q.data]);
+  const [viewing, setViewing] = useState<FundRow | null>(null);
 
-  const getActions = (r: Fondo): ActionItem[] => [
-    { label: "Ver detalles", icon: Eye, onClick: () => setViewing(r) },
+  const totals = useMemo(
+    () => ({
+      balance: rows.reduce((a, r) => a + r.balance, 0),
+      pendiente: rows.reduce((a, r) => a + r.pendiente_acreditar, 0),
+      legajos: new Set(rows.map((r) => r.legajo)).size,
+    }),
+    [rows],
+  );
+  const estados = useMemo(() => [...new Set(rows.map((r) => r.estado))].sort(), [rows]);
+
+  const getActions = (r: FundRow): ActionItem[] => [
+    { label: "Ver detalle", icon: Eye, onClick: () => setViewing(r) },
   ];
 
-  const columns: Column<Fondo>[] = [
+  const columns: Column<FundRow>[] = [
     {
       key: "legajo",
       label: "Legajo",
       sortable: true,
       filterable: true,
-      render: (r) => <span className="font-mono tabular-nums">{r.legajo}</span>,
+      render: (r) => <span className="font-mono text-xs tabular-nums">{r.legajo}</span>,
     },
-    { key: "email", label: "Email", filterable: true, render: (r) => r.email },
-    { key: "nombre", label: "Nombre", filterable: true, render: (r) => r.nombre },
+    {
+      key: "email",
+      label: "Email / nombre",
+      filterable: true,
+      maxWidth: 260,
+      tooltip: (r) => `${r.nombre ?? ""} · ${r.email ?? ""}`,
+      render: (r) => (
+        <div className="min-w-0">
+          <div className="truncate">{r.nombre ?? "—"}</div>
+          <div className="truncate text-xs text-muted-foreground">{r.email ?? "—"}</div>
+        </div>
+      ),
+    },
+    {
+      key: "subcuenta",
+      label: "Subcuenta",
+      render: (r) => <span className="text-xs text-muted-foreground">{r.subcuenta ?? r.tipo}</span>,
+    },
     {
       key: "cvu",
       label: "CVU",
       filterable: true,
-      render: (r) => <span className="font-mono text-xs tabular-nums">{r.cvu}</span>,
+      render: (r) => <span className="font-mono text-xs tabular-nums">{r.cvu ?? "—"}</span>,
     },
-    { key: "alias", label: "Alias", filterable: true, render: (r) => r.alias },
+    {
+      key: "alias",
+      label: "Alias",
+      filterable: true,
+      render: (r) => <span className="text-xs">{r.alias ?? "—"}</span>,
+    },
     {
       key: "balance",
       label: "Balance",
       sortable: true,
-      render: (r) => <span className="font-semibold font-mono text-xs">{r.balance}</span>,
+      hint: "Disponible + retenido + ventas pendientes de acreditacion (solo en la subcuenta operativa del comercio).",
+      render: (r) => (
+        <span className="font-mono text-sm tabular-nums">{formatMoney(r.balance)}</span>
+      ),
     },
     {
       key: "estado",
       label: "Estado",
       filterable: "enum",
-      filterOptions: ["Activo", "Suspendido"],
-      render: (r) => <Badge tone={r.estado === "Activo" ? "success" : "danger"}>{r.estado}</Badge>,
+      filterOptions: estados,
+      render: (r) => <Badge tone={tone(r.estado)}>{r.estado}</Badge>,
     },
   ];
-
-  const excelRows = (data: Fondo[]) =>
-    data.map((r) => ({
-      Legajo: r.legajo,
-      Email: r.email,
-      Nombre: r.nombre,
-      CVU: r.cvu,
-      Alias: r.alias,
-      Balance: r.balance,
-    }));
 
   return (
     <>
       <PageHeader
         title="Fondos por usuario"
-        description="Incluye subcuentas por usuario"
+        description="Saldo de cada subcuenta/CVU; la suma es el total de fondos de usuarios"
         action={
-          <button
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90"
+          <BtnOutline
+            disabled={rows.length === 0}
             onClick={() => {
-              downloadXlsx("fondos_por_usuario.xlsx", excelRows(mock));
-              toast.success("Archivo Excel descargado correctamente");
+              downloadXlsx("fondos_por_usuario.xlsx", excelRows(rows));
+              toast.success("Archivo Excel descargado");
             }}
           >
-            <Download size={14} /> Descargar Excel
-          </button>
+            <Download size={14} /> Excel
+          </BtnOutline>
         }
       />
-      <DataTable
-        columns={columns}
-        data={mock}
-        keyExtractor={(r) => r.cvu}
-        pageSize={10}
-        actions={(r) => <ActionsDropdown actions={getActions(r)} />}
-        onDownloadCSV={() => downloadXlsx("fondos_filtrados.xlsx", excelRows(mock))}
-      />
+
+      <StatStrip cols={3}>
+        <StatItem
+          loading={q.isLoading}
+          label="Fondos de usuarios"
+          value={formatMoney(totals.balance)}
+          sub="Suma de los balances de todas las subcuentas"
+        />
+        <StatItem
+          loading={q.isLoading}
+          label="Ventas pendientes de acreditación"
+          value={formatMoney(totals.pendiente)}
+          sub="Incluidas en el balance de los comercios"
+        />
+        <StatItem
+          loading={q.isLoading}
+          label="Subcuentas"
+          value={rows.length.toLocaleString("es-AR")}
+          sub={`${totals.legajos.toLocaleString("es-AR")} legajos`}
+        />
+      </StatStrip>
+
+      {q.isError ? (
+        <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {userMessage(q.error)}
+        </p>
+      ) : (
+        <DataTable
+          columns={columns}
+          data={rows}
+          keyExtractor={(r) => r.subcuenta_id}
+          loading={q.isLoading}
+          refreshing={q.isFetching && !q.isLoading}
+          pageSize={20}
+          showDownloadButton={false}
+          dateFilterColumns={[]}
+          emptyMessage="No hay subcuentas con esos filtros."
+          actions={(r) => <ActionsDropdown actions={getActions(r)} />}
+        />
+      )}
 
       {viewing && (
-        <FormDialog
-          open={!!viewing}
-          onClose={() => setViewing(null)}
-          title="Detalle de fondo"
-          description={`${viewing.nombre} — ${viewing.cvu}`}
-          onSubmit={() => setViewing(null)}
-          submitLabel="Cerrar"
-        >
-          <div className="grid grid-cols-2 gap-3 text-sm">
-            <div>
-              <span className="text-muted-foreground">Legajo:</span>{" "}
-              <span className="font-medium font-mono">{viewing.legajo}</span>
-            </div>
-            <div>
-              <span className="text-muted-foreground">Nombre:</span>{" "}
-              <span className="font-medium">{viewing.nombre}</span>
-            </div>
-            <div className="col-span-2">
-              <span className="text-muted-foreground">Email:</span>{" "}
-              <span className="font-medium">{viewing.email}</span>
-            </div>
-            <div>
-              <span className="text-muted-foreground">CVU:</span>{" "}
-              <span className="font-medium font-mono text-xs">{viewing.cvu}</span>
-            </div>
-            <div>
-              <span className="text-muted-foreground">Alias:</span>{" "}
-              <span className="font-medium">{viewing.alias}</span>
-            </div>
-            <div>
-              <span className="text-muted-foreground">Balance:</span>{" "}
-              <span className="font-medium font-mono">{viewing.balance}</span>
-            </div>
-            <div>
-              <span className="text-muted-foreground">Estado:</span>{" "}
-              <span className="font-medium">{viewing.estado}</span>
-            </div>
-            {viewing.alerta && (
-              <div className="col-span-2">
-                <span className="text-muted-foreground">Alerta:</span>{" "}
-                <span className="font-medium text-amber-600">{viewing.alerta}</span>
+        <Modal open onClose={() => setViewing(null)} size="md">
+          <ModalHeader
+            title={viewing.nombre ?? viewing.legajo}
+            description={`${viewing.legajo} · ${viewing.subcuenta ?? viewing.tipo}`}
+            onClose={() => setViewing(null)}
+          />
+          <ModalBody>
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+              <Field label="Email" value={viewing.email ?? "—"} wide />
+              <Field label="CVU" value={viewing.cvu ?? "—"} mono />
+              <Field label="Alias" value={viewing.alias ?? "—"} />
+              <Field
+                label="Estado"
+                value={<Badge tone={tone(viewing.estado)}>{viewing.estado}</Badge>}
+              />
+              <Field label="Tipo" value={viewing.tipo} />
+            </dl>
+            <div className="mt-5 space-y-2 rounded-lg border p-4 text-sm">
+              <Line label="Disponible" value={viewing.disponible} />
+              <Line label="+ Retenido" value={viewing.retenido} />
+              <Line
+                label="+ Ventas pendientes de acreditación"
+                value={viewing.pendiente_acreditar}
+              />
+              <div className="flex justify-between border-t pt-2 font-medium">
+                <span>Balance</span>
+                <span className="font-mono tabular-nums">{formatMoney(viewing.balance)}</span>
               </div>
-            )}
-          </div>
-        </FormDialog>
+            </div>
+          </ModalBody>
+        </Modal>
       )}
     </>
+  );
+}
+
+function Field({
+  label,
+  value,
+  mono,
+  wide,
+}: {
+  label: string;
+  value: React.ReactNode;
+  mono?: boolean;
+  wide?: boolean;
+}) {
+  return (
+    <div className={wide ? "col-span-2" : ""}>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className={`mt-0.5 ${mono ? "font-mono text-xs tabular-nums" : ""}`}>{value}</dd>
+    </div>
+  );
+}
+
+function Line({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="flex justify-between text-muted-foreground">
+      <span>{label}</span>
+      <span className="font-mono tabular-nums text-foreground">{formatMoney(value)}</span>
+    </div>
   );
 }

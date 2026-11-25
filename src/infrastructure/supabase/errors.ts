@@ -1,4 +1,4 @@
-import { AppError,type AppErrorContext,type AppErrorKind } from "@/shared/lib/errors";
+import { AppError, type AppErrorContext, type AppErrorKind } from "@/shared/lib/errors";
 
 /**
  * Errores de Postgres/Supabase que indican falta de permiso por RLS (o política).

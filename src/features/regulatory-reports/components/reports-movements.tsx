@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { DataTable,type Column } from "@/shared/ui/data-table";
-import { Input,Label } from "@/shared/ui/form-controls";
-import { Download,Search } from "lucide-react";
+import { DataTable, type Column } from "@/shared/ui/data-table";
+import { Input, Label } from "@/shared/ui/form-controls";
+import { Download, Search } from "lucide-react";
 import { BtnOutline } from "@/shared/ui/button";
 import { downloadXlsx } from "@/shared/lib/download";
 import { MOVEMENTS } from "@/features/regulatory-reports/reports.rules";
@@ -123,7 +123,7 @@ export function ReportsMovements() {
         <button
           disabled={!valid}
           onClick={() => setConsulta(cuit)}
-          className="inline-flex items-center gap-2 h-10 px-4 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
+          className="inline-flex items-center gap-2 h-10 px-4 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <Search size={14} /> Buscar
         </button>

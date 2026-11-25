@@ -11,7 +11,7 @@ export function DetailExemption({ e, onClose }: { e: Exemption; onClose: () => v
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="border-b px-6 py-4 flex justify-between items-start">
           <div>
-            <h3 className="font-display text-lg font-semibold">
+            <h3 className="font-display text-lg font-medium">
               Exención {e.impuestoCodigo} · {e.direccion}
             </h3>
             <p className="text-sm text-muted-foreground">

@@ -67,12 +67,7 @@ export function statusMovementTone(
 ): "success" | "warn" | "danger" | "neutral" {
   if (!code) return "neutral";
   const c = code.toUpperCase();
-  if (
-    c === "APROBADO" ||
-    c === "ACREDITADO" ||
-    c === "COMPLETADO" ||
-    c === "CONTRACARGO_GANADO"
-  )
+  if (c === "APROBADO" || c === "ACREDITADO" || c === "COMPLETADO" || c === "CONTRACARGO_GANADO")
     return "success";
   if (c === "RECHAZADO" || c === "CANCELADO" || c === "DEVUELTO" || c === "CONTRACARGO")
     return "danger";

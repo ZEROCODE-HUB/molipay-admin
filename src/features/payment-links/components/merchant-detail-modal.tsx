@@ -2,7 +2,7 @@ import { Modal } from "@/shared/ui/modal";
 import { type BatchCredit } from "@/infrastructure/supabase/legacy/types";
 import { useQuery } from "@tanstack/react-query";
 import { listAdvancesByMerchant } from "@/features/payment-links/advances.supabase";
-import { Store, Wallet } from "lucide-react";
+import { Store, Wallet, X } from "lucide-react";
 import { Card } from "@/shared/ui/card";
 import { formatMoney } from "@/shared/lib/format";
 import { Badge } from "@/shared/ui/badge";
@@ -13,6 +13,7 @@ import {
   statusMostrado,
   tone,
 } from "@/features/payment-links/batches.rules";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 export function MerchantDetailModal({
   data,
@@ -33,7 +34,7 @@ export function MerchantDetailModal({
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="sticky top-0 bg-card border-b px-6 py-4 flex justify-between items-start">
           <div>
-            <h3 className="font-display text-lg font-semibold flex items-center gap-2">
+            <h3 className="font-display text-lg font-medium flex items-center gap-2">
               <Store size={18} /> {data.comercio}
             </h3>
             <p className="text-sm font-mono text-muted-foreground">
@@ -41,14 +42,14 @@ export function MerchantDetailModal({
             </p>
           </div>
           <button onClick={onClose} className="p-1.5 hover:bg-muted rounded-md">
-            ✕
+            <X size={16} aria-hidden />
           </button>
         </div>
         <div className="p-6 space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <Card className="p-3">
               <div className="text-xs text-muted-foreground">Total pendiente de acreditar</div>
-              <div className="font-mono font-semibold mt-1">
+              <div className="font-mono font-medium mt-1">
                 {formatMoney(data.pendienteAcreditar)}
               </div>
               <div className="text-[11px] text-muted-foreground">
@@ -60,24 +61,24 @@ export function MerchantDetailModal({
             </Card>
             <Card className="p-3">
               <div className="text-xs text-muted-foreground">Pendiente de impuestos</div>
-              <div className="font-mono font-semibold mt-1">
+              <div className="font-mono font-medium mt-1">
                 {formatMoney(data.pendienteImpuestos)}
               </div>
             </Card>
             <Card className="p-3">
               <div className="text-xs text-muted-foreground">Comisión total PayWay</div>
-              <div className="font-mono font-semibold mt-1">{formatMoney(data.totalPayWay)}</div>
+              <div className="font-mono font-medium mt-1">{formatMoney(data.totalPayWay)}</div>
             </Card>
             <Card className="p-3">
               <div className="text-xs text-muted-foreground">Neto MoliPay</div>
-              <div className="font-mono font-semibold mt-1 text-emerald-700">
+              <div className="font-mono font-medium mt-1 text-emerald-700">
                 {formatMoney(data.totalMoliPay)}
               </div>
             </Card>
             {data.totalContracargo > 0 && (
               <Card className="p-3 border-red-200 bg-red-50">
                 <div className="text-xs text-red-700">Contracargos y deudas</div>
-                <div className="font-mono font-semibold mt-1 text-red-600">
+                <div className="font-mono font-medium mt-1 text-red-600">
                   - {formatMoney(data.totalContracargo)}
                 </div>
                 <div className="text-[11px] text-red-600">Restado del total a acreditar</div>
@@ -86,7 +87,7 @@ export function MerchantDetailModal({
             {data.totalAdelantos > 0 && (
               <Card className="p-3 border-amber-200 bg-amber-50">
                 <div className="text-xs text-amber-800">Adelantos compensados</div>
-                <div className="font-mono font-semibold mt-1 text-amber-800">
+                <div className="font-mono font-medium mt-1 text-amber-800">
                   - {formatMoney(data.totalAdelantos)}
                 </div>
                 <div className="text-[11px] text-amber-800">Ya cobrados antes por el comercio</div>
@@ -96,19 +97,19 @@ export function MerchantDetailModal({
               className={`p-3 ${(data.totalContracargo > 0 ? 1 : 0) + (data.totalAdelantos > 0 ? 1 : 0) === 1 ? "" : "col-span-2"}`}
             >
               <div className="text-xs text-muted-foreground">Total a pagar al comercio</div>
-              <div className="font-mono font-semibold mt-1 text-emerald-700">
+              <div className="font-mono font-medium mt-1 text-emerald-700">
                 {formatMoney(data.totalFinal)}
               </div>
             </Card>
           </div>
           <Card className="p-4">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
+            <h4 className="font-display text-sm font-medium text-foreground mb-2">
               Lotes por bandera de este comercio ({batchesDelMerchant.length})
             </h4>
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="border-b text-left text-muted-foreground">
+                  <tr className="border-b">
                     <th className="px-2 py-1.5">Lote</th>
                     <th className="px-2 py-1.5">Bandera</th>
                     <th className="px-2 py-1.5">Fecha</th>
@@ -152,11 +153,11 @@ export function MerchantDetailModal({
             </div>
           </Card>
           <Card className="p-4">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2 flex items-center gap-1">
+            <h4 className="font-display text-sm font-medium text-foreground mb-2 flex items-center gap-1">
               <Wallet size={12} /> Adelantos
             </h4>
             {advancesLoading ? (
-              <p className="text-sm text-muted-foreground">Cargando adelantos…</p>
+              <LoadingLines label="Cargando adelantos…" />
             ) : !advances || advances.length === 0 ? (
               <p className="text-sm text-muted-foreground">
                 Sin solicitudes de adelanto para este comercio.
@@ -183,7 +184,7 @@ export function MerchantDetailModal({
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-muted-foreground">Monto solicitado</span>
-                      <span className="font-mono font-semibold">
+                      <span className="font-mono font-medium">
                         {formatMoney(a.montoSolicitado)}
                       </span>
                     </div>
@@ -203,7 +204,7 @@ export function MerchantDetailModal({
                     {a.montoPorAcreditar != null && a.montoPorAcreditar > 0 && (
                       <div className="flex justify-between text-xs">
                         <span className="text-muted-foreground">Monto por acreditar</span>
-                        <span className="font-mono font-semibold text-amber-700">
+                        <span className="font-mono font-medium text-amber-700">
                           {formatMoney(a.montoPorAcreditar)}
                         </span>
                       </div>

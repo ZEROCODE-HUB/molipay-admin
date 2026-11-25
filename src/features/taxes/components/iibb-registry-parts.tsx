@@ -16,7 +16,7 @@ export function TarjetaAction({
   return (
     <div className="flex flex-col justify-between gap-4 rounded-lg border bg-muted/20 p-5">
       <div>
-        <h4 className="font-semibold">{title}</h4>
+        <h4 className="font-medium">{title}</h4>
         <p className="mt-1 text-sm text-muted-foreground">{text}</p>
       </div>
       <div>{children}</div>

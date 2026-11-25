@@ -1,8 +1,8 @@
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import type {
-MerchantBrandInstallment,
-MerchantBrandInstallmentRow,
+  MerchantBrandInstallment,
+  MerchantBrandInstallmentRow,
 } from "@/infrastructure/supabase/legacy/types";
 
 const COLUMNS = "id, comercio_bandera_id, cuotas, tasa_mensual, estado";

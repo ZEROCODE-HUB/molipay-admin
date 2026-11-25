@@ -21,6 +21,7 @@ import {
 } from "@/features/payment-links/credits.supabase";
 import { formatDateTime } from "@/shared/lib/format";
 import { useCan } from "@/features/rbac/rbac.hooks";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 /**
  * Apertura de un lote de acreditacion: como se formo el total.
@@ -77,10 +78,8 @@ export function BatchBreakdown({
       <div className="min-h-0 flex-1 overflow-y-auto border my-6">
         <div className="flex items-start justify-between gap-3 border-b px-5 py-4">
           <div>
-            <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
-              Apertura del lote
-            </div>
-            <div className="font-mono text-sm font-semibold">{l?.codigo ?? "…"}</div>
+            <div className="text-[11px] text-muted-foreground">Apertura del lote</div>
+            <div className="font-mono text-sm font-medium">{l?.codigo ?? "…"}</div>
           </div>
           <button
             type="button"
@@ -159,7 +158,7 @@ export function BatchBreakdown({
             {l.origen === "archivo" ? (
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <h4 className="font-display text-sm font-medium text-foreground">
                     Cadena de importes
                   </h4>
                   {l.estado === "Pendiente" && !l.legacy && can("modificar", "comercios") && (
@@ -204,11 +203,11 @@ export function BatchBreakdown({
             )}
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
+              <h4 className="font-display text-sm font-medium text-foreground mb-2">
                 Ventas incluidas ({salesQ.data?.length ?? 0})
               </h4>
               {salesQ.isLoading ? (
-                <p className="text-sm text-muted-foreground">Cargando…</p>
+                <LoadingLines label="Cargando…" />
               ) : (salesQ.data ?? []).length === 0 ? (
                 <p className="text-xs text-muted-foreground">
                   Sin ventas vinculadas. Con el archivo actual de Payway (totales por fecha y
@@ -218,7 +217,7 @@ export function BatchBreakdown({
                 <div className="max-h-64 overflow-y-auto rounded-lg border">
                   <table className="w-full text-xs">
                     <thead className="sticky top-0 bg-muted/60 text-muted-foreground">
-                      <tr className="text-left">
+                      <tr className="">
                         <th className="px-2 py-1.5">Fecha de venta</th>
                         <th className="px-2 py-1.5">Operación</th>
                         <th className="px-2 py-1.5">Bandera</th>
@@ -245,9 +244,7 @@ export function BatchBreakdown({
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
-                Historial
-              </h4>
+              <h4 className="font-display text-sm font-medium text-foreground mb-2">Historial</h4>
               <ul className="text-xs space-y-1">
                 <li>Creado: {formatDateTime(l.created_at)}</li>
                 {l.importacion_archivo && <li>Importación: {l.importacion_archivo}</li>}
@@ -297,7 +294,7 @@ export function BatchBreakdown({
 function Field({ label, v }: { label: string; v: ReactNode }) {
   return (
     <div className="min-w-0">
-      <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</div>
+      <div className="text-[11px] text-muted-foreground">{label}</div>
       <div className="truncate">{v}</div>
     </div>
   );
@@ -320,7 +317,7 @@ export function ConfirmacionesCredit({
   const items: { k: keyof Confirmaciones; label: string }[] = [
     {
       k: "totales",
-      label: "Revisé que los totales coinciden con la liquidación de Payway del día.",
+      label: "Revisé que los totales coinciden con la liquidacion de Payway del día.",
     },
     {
       k: "compensaciones",
@@ -328,7 +325,7 @@ export function ConfirmacionesCredit({
     },
     {
       k: "irreversible",
-      label: "Entiendo que la acreditación no se puede deshacer; solo se corrige con un ajuste.",
+      label: "Entiendo que la acreditacion no se puede deshacer; solo se corrige con un ajuste.",
     },
   ];
   return (
@@ -345,7 +342,7 @@ export function ConfirmacionesCredit({
         </label>
       ))}
       <div className="pt-1">
-        <label className="text-xs font-semibold mb-1 block">Para ejecutar, escribí ACREDITAR</label>
+        <label className="text-xs font-medium mb-1 block">Para ejecutar, escribí ACREDITAR</label>
         <input
           value={text}
           onChange={(e) => onText(e.target.value)}

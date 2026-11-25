@@ -41,7 +41,7 @@ export function DebitsCreditsPanel({
   | "total"
 >) {
   return (
-    <div className="mb-4 flex flex-wrap items-end gap-3">
+    <div className="mb-3 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-card p-3">
       <div className="flex-1 min-w-[200px]">
         <Label htmlFor="f-cuit">CUIT</Label>
         <Input
@@ -49,7 +49,7 @@ export function DebitsCreditsPanel({
           inputMode="numeric"
           value={cuitInput}
           onChange={(e) => setCuitInput(e.target.value)}
-          placeholder="CUIT o comienzo del CUIT…"
+          placeholder="CUIT o comienzo del CUIT"
         />
       </div>
       <div className="min-w-[170px]">

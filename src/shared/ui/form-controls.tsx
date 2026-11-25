@@ -8,7 +8,7 @@ export function Input(
   return (
     <input
       {...p}
-      className={`w-full h-10 px-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground/50 outline-none transition-all duration-200 focus:border-ring focus:ring-2 focus:ring-ring/20 ${p.className ?? ""}`}
+      className={`w-full h-10 px-3 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground/50 outline-none transition-colors duration-200 focus:border-ring focus:ring-2 focus:ring-ring/20 ${p.className ?? ""}`}
     />
   );
 }
@@ -26,7 +26,7 @@ export function Select(
 
 export function Label({ children, htmlFor }: { children: ReactNode; htmlFor?: string }) {
   return (
-    <label htmlFor={htmlFor} className="text-xs font-semibold text-foreground mb-1.5 block">
+    <label htmlFor={htmlFor} className="mb-1.5 block text-xs font-medium text-foreground/80">
       {children}
     </label>
   );

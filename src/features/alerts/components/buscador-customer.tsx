@@ -18,7 +18,7 @@ export function BuscadorCustomer({
 
   return (
     <div className="relative">
-      <label className="text-xs font-semibold mb-1.5 block">Cliente</label>
+      <label className="text-xs font-medium mb-1.5 block">Cliente</label>
       <div className="relative">
         <Search
           size={14}
@@ -33,7 +33,7 @@ export function BuscadorCustomer({
           }}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
-          placeholder="Buscar por legajo, correo o nombre…"
+          placeholder="Buscar por legajo, correo o nombre"
           className={`${inputCls} pl-9`}
           autoComplete="off"
         />
@@ -50,7 +50,7 @@ export function BuscadorCustomer({
                 onSelect(c.legajo, c.correo);
                 setOpen(false);
               }}
-              className="w-full text-left px-3 py-2 text-sm hover:bg-accent flex flex-col"
+              className="w-full text-left px-3 py-2 text-sm hover:bg-muted flex flex-col"
             >
               <span className="font-medium">{c.correo}</span>
               <span className="text-xs text-muted-foreground font-mono">

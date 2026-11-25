@@ -36,7 +36,7 @@ export function RateFormModal({
       onClose={onClose}
       size="lg"
       title={rate ? "Editar alícuota" : "Nueva alícuota"}
-      description="Si la ley cambia la tasa, cerrá la vigencia de la actual y creá una nueva: así queda el historial."
+      description="Si la ley cambia la tasa, cerrá la vigencia de la actual y creá una nueva: así queda el historial"
       onSubmit={() => !error && onSave(form)}
       submitLabel={rate ? "Guardar cambios" : "Crear alícuota"}
     >

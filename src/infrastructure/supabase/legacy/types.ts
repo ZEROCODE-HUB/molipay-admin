@@ -157,6 +157,8 @@ export type FeeCustomer = {
     nombre: string;
     tipoPersona: KindPerson;
   } | null;
+  /** Solo en comisiones generales: los CVU del cliente y si alguno tiene comisión propia del mismo tipo. */
+  cvusAplica?: { cvu: string | null; propia: boolean }[];
 };
 
 // --- movimientos (estado_id FK a estados_movimiento) ----------------------
@@ -1452,7 +1454,11 @@ export const STATUSES_ADVANCE: StatusAdvance[] = [
 
 export type AdvanceRow = {
   transaction_id?: string | null;
-  transactions?: { id_txn: string | null; monto_operacion: number | string; bandera: string | null } | null;
+  transactions?: {
+    id_txn: string | null;
+    monto_operacion: number | string;
+    bandera: string | null;
+  } | null;
   id: string;
   comercio_id: string;
   monto_solicitado: number;

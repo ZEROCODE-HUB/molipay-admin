@@ -2,23 +2,23 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import {
-type LevelMerchant,
-type Merchant,
-type StatusMerchant,
+  type LevelMerchant,
+  type Merchant,
+  type StatusMerchant,
 } from "@/infrastructure/supabase/legacy/types";
 import { useCan } from "@/features/rbac/rbac.hooks";
-import { useCustomersForSelect,useMerchants } from "@/features/merchants/merchants.hooks";
+import { useCustomersForSelect, useMerchants } from "@/features/merchants/merchants.hooks";
 import { useCodesCategory } from "@/features/merchants/category-codes.hooks";
 import { useActiveBackofficeUsers } from "@/features/backoffice-users/backoffice-users.hooks";
 import {
-createMerchant,
-disableMerchant,
-setMerchantStatus,
-updateMerchant,
+  createMerchant,
+  disableMerchant,
+  setMerchantStatus,
+  updateMerchant,
 } from "@/features/merchants/merchants.supabase";
-import { isAppError,userMessage } from "@/shared/lib/errors";
+import { isAppError, userMessage } from "@/shared/lib/errors";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
-import { CheckCircle,Edit3,Eye,Trash2,XCircle } from "lucide-react";
+import { CheckCircle, Edit3, Eye, Trash2, XCircle } from "lucide-react";
 import { type Column } from "@/shared/ui/data-table";
 import { LegajoCell } from "@/shared/ui/legajo-label";
 import { Badge } from "@/shared/ui/badge";
@@ -200,7 +200,7 @@ export function useMerchantsPage() {
       maxWidth: 280,
       render: (r) => (
         <div>
-          <div className="font-semibold">{r.usuario}</div>
+          <div className="font-medium">{r.usuario}</div>
           {r.cliente?.nombre && (
             <div className="text-xs text-muted-foreground">{r.cliente.nombre}</div>
           )}
@@ -218,7 +218,7 @@ export function useMerchantsPage() {
     },
     {
       key: "categoria",
-      label: "Categoría",
+      label: "Categoria",
       sortable: true,
       minWidth: 140,
       render: (r) =>

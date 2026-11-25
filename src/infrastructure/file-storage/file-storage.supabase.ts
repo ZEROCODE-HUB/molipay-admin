@@ -1,5 +1,5 @@
 import { requireSupabase } from "@/infrastructure/supabase/client";
-import { FileStorageError,type FileStorage } from "./file-storage";
+import { FileStorageError, type FileStorage } from "./file-storage";
 
 /** Supabase Storage para un bucket. El cliente se pide en cada operacion (puede no estar configurado). */
 export function createSupabaseFileStorage(bucket: string): FileStorage {

@@ -40,7 +40,7 @@ export function IibbNextAction({
 }: {
   item: { s: Segment; st: SegmentState } | undefined;
   others: number;
-  onOpen: (periodo: string, tramo: 1 | 2 | 3) => void;
+  onOpen: (periodo: string, tramo: number) => void;
   onShowPending: () => void;
 }) {
   if (!item)
@@ -90,7 +90,7 @@ export function IibbNextAction({
       <button
         type="button"
         onClick={() => onOpen(s.periodo, s.tramo)}
-        className={`inline-flex items-center gap-1 text-sm font-semibold hover:underline ${
+        className={`inline-flex items-center gap-1 text-sm font-medium hover:underline ${
           urgent ? "text-red-700" : "text-amber-800"
         }`}
       >

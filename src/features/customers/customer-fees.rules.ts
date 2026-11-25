@@ -1,5 +1,5 @@
 import { type KindOperation } from "@/infrastructure/supabase/legacy/types";
-import { desgloseFromConfig,fmtPct,type Desglose } from "@/shared/lib/fee-schedule";
+import { desgloseFromConfig, fmtPct, type Desglose } from "@/shared/lib/fee-schedule";
 import { formatMoney } from "@/shared/lib/format";
 import { type Fee } from "./customer-fees.types";
 

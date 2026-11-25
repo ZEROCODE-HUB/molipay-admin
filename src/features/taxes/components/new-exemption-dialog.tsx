@@ -88,7 +88,7 @@ export function NewExemptionDialog({
       open
       onClose={onClose}
       title="Nueva exención"
-      description="Mientras esté vigente, el impuesto elegido se calcula en 0% para ese CUIT."
+      description="Mientras esté vigente, el impuesto elegido se calcula en 0% para ese CUIT"
       onSubmit={save}
       submitLabel={saving ? "Creando…" : "Crear exención"}
       size="lg"

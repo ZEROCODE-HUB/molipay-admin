@@ -2,7 +2,7 @@ import { type TaxAssignment } from "@/infrastructure/supabase/legacy/types";
 import { type Subaccount } from "@/features/customers/subaccounts.supabase";
 import { Eye } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
-import { MOCK_TAXES_BY_COLLECT,formatTaxAmount } from "@/features/taxes/receivable-taxes.data";
+import { MOCK_TAXES_BY_COLLECT, formatTaxAmount } from "@/features/taxes/receivable-taxes.data";
 import { ModalDialog } from "@/shared/ui/modal-dialog";
 import { KpiCard } from "./customer-detail-parts";
 import { MiniDashboard } from "./mini-dashboard";
@@ -38,11 +38,8 @@ export function CustomerFeesTab({
   return (
     <>
       {activeTab === "contexto" && (
-        <section className="mt-6">
-          <h2 className="font-display text-base font-semibold text-foreground mb-3">
-            Contexto operativo
-          </h2>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+        <section className="mt-4">
+          <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-border bg-card md:grid-cols-3 lg:grid-cols-6 [&>*]:rounded-none [&>*]:border-0 [&>*]:border-r [&>*]:border-b lg:[&>*]:border-b-0 [&>*:last-child]:border-r-0">
             <KpiCard
               label="CVUs"
               value={
@@ -95,9 +92,7 @@ export function CustomerFeesTab({
               datos={(subaccountsQuery.data ?? []).slice(0, 10)}
             />
             <div className="rounded-lg border border-border p-4">
-              <h4 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Últimas comisiones
-              </h4>
+              <h4 className="mb-3 text-xs font-medium text-muted-foreground">Últimas comisiones</h4>
               {(() => {
                 const feesFiltradas = (feesRealesQuery.data?.rows ?? []).filter(
                   (c) => c.tipo === "Depósito" || c.tipo === "Retiro",
@@ -108,7 +103,7 @@ export function CustomerFeesTab({
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs">
                       <thead>
-                        <tr className="border-b text-left uppercase tracking-wide text-muted-foreground">
+                        <tr className="border-b">
                           <th className="px-2 py-1.5">Operación</th>
                           <th className="px-2 py-1.5">Tipo</th>
                           <th className="px-2 py-1.5">Estado</th>
@@ -128,7 +123,7 @@ export function CustomerFeesTab({
                             <td className="px-2 py-1.5 text-right">
                               <button
                                 onClick={() => setFeeDetail(c)}
-                                className="inline-flex items-center gap-1 h-6 px-2 rounded border text-[11px] hover:bg-accent"
+                                className="inline-flex items-center gap-1 h-6 px-2 rounded border text-[11px] hover:bg-muted"
                               >
                                 <Eye size={11} /> Ver detalle
                               </button>
@@ -142,7 +137,7 @@ export function CustomerFeesTab({
               })()}
             </div>
             <div className="rounded-lg border border-border p-4 mt-3">
-              <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <h4 className="mb-1 text-xs font-medium text-muted-foreground">
                 Comisiones Link de Pago / E-commerce
               </h4>
               <p className="text-[11px] text-muted-foreground mb-2">Se gestionan separadamente.</p>
@@ -158,7 +153,7 @@ export function CustomerFeesTab({
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs">
                       <thead>
-                        <tr className="border-b text-left uppercase tracking-wide text-muted-foreground">
+                        <tr className="border-b">
                           <th className="px-2 py-1.5">Tipo</th>
                           <th className="px-2 py-1.5">Porcentaje</th>
                           <th className="px-2 py-1.5">Estado</th>
@@ -271,7 +266,7 @@ export function CustomerFeesTab({
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div>
                   <span className="text-muted-foreground">Operación</span>
-                  <div className="font-mono font-semibold">{feeDetail.operacion}</div>
+                  <div className="font-mono font-medium">{feeDetail.operacion}</div>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Tipo</span>

@@ -130,7 +130,7 @@ export function IncidentsPage() {
         <Modal open onClose={() => setVer(null)} size="custom" className="max-w-lg">
           <div className="min-h-0 flex-1 overflow-y-auto border mx-4 p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-display font-semibold">{ver.subject}</h3>
+              <h3 className="font-display font-medium">{ver.subject}</h3>
               <button onClick={() => setVer(null)} className="p-1 hover:opacity-70">
                 <X size={18} />
               </button>

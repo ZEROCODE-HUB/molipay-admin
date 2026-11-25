@@ -77,11 +77,11 @@ export function Selection({
     <div className="space-y-3">
       <Card className="p-4 flex flex-wrap items-end gap-3">
         <div>
-          <label className="text-xs font-semibold mb-1 block">Fecha de pago hasta</label>
+          <label className="text-xs font-medium mb-1 block">Fecha de pago hasta</label>
           <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
         </div>
         <div className="min-w-[260px]">
-          <label className="text-xs font-semibold mb-1 block">Comercio</label>
+          <label className="text-xs font-medium mb-1 block">Comercio</label>
           <MerchantPicker value={merchant} onChange={(id) => setMerchant(id)} />
         </div>
         <label className="flex items-center gap-1.5 text-xs">
@@ -127,7 +127,7 @@ export function Selection({
           <div className="max-h-[560px] overflow-y-auto">
             <table className="w-full text-sm">
               <thead className="sticky top-0 bg-muted/80 text-xs text-muted-foreground">
-                <tr className="text-left">
+                <tr className="">
                   <th className="px-3 py-2 w-8" />
                   <th className="px-3 py-2">Lote</th>
                   <th className="px-3 py-2">Bandera</th>
@@ -153,7 +153,7 @@ export function Selection({
                             onChange={() => toggle(eleg, !todo)}
                           />
                         </td>
-                        <td colSpan={5} className="px-3 py-1.5 text-xs font-semibold">
+                        <td colSpan={5} className="px-3 py-1.5 text-xs font-medium">
                           {date(ls[0].fecha)} · {ls[0].comercio_nombre ?? ls[0].comercio_usuario}{" "}
                           <span className="font-mono text-muted-foreground">
                             {ls[0].comercio_legajo}

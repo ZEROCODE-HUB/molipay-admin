@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft,Info } from "lucide-react";
+import { ArrowLeft, Info } from "lucide-react";
 import { MollyLogo } from "@/shared/ui/molly-logo";
 import { fmtPct } from "@/shared/lib/fee-schedule";
 
@@ -58,7 +58,7 @@ export function LegalFeesPage() {
         </div>
       </header>
       <article className="max-w-4xl mx-auto px-6 py-16">
-        <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight">
+        <h1 className="font-display text-3xl md:text-4xl font-medium tracking-tight">
           Tabla de Comisiones
         </h1>
         <p className="text-sm text-muted-foreground mt-2">
@@ -68,27 +68,25 @@ export function LegalFeesPage() {
 
         <div className="mt-8 border rounded-lg overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
+            <thead className="bg-muted/40 text-xs text-muted-foreground">
               <tr>
-                <th className="text-left px-4 py-3 font-display font-semibold">Operacion</th>
-                <th className="text-right px-4 py-3 font-display font-semibold">Comision</th>
-                <th className="text-right px-4 py-3 font-display font-semibold">
-                  Impuesto (IVA {IVA}%)
-                </th>
-                <th className="text-right px-4 py-3 font-display font-semibold">Total cobrado</th>
+                <th className="text-left px-4 py-2.5">Operación</th>
+                <th className="text-right px-4 py-2.5">Comisión</th>
+                <th className="text-right px-4 py-2.5">Impuesto (IVA {IVA}%)</th>
+                <th className="text-right px-4 py-2.5">Total cobrado</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((f) => (
                 <tr key={f.op} className="border-t">
-                  <td className="px-4 py-3">{f.op}</td>
-                  <td className="px-4 py-3 text-right font-semibold whitespace-nowrap font-mono tabular-nums">
+                  <td className="px-4 py-2.5">{f.op}</td>
+                  <td className="px-4 py-2.5 text-right font-medium whitespace-nowrap font-mono tabular-nums">
                     {comLabel(f)}
                   </td>
-                  <td className="px-4 py-3 text-right whitespace-nowrap font-mono tabular-nums text-muted-foreground">
+                  <td className="px-4 py-2.5 text-right whitespace-nowrap font-mono tabular-nums text-muted-foreground">
                     {f.comTexto ? "—" : `IVA ${fmtPct(IVA)}`}
                   </td>
-                  <td className="px-4 py-3 text-right font-semibold whitespace-nowrap font-mono tabular-nums">
+                  <td className="px-4 py-2.5 text-right font-medium whitespace-nowrap font-mono tabular-nums">
                     {totalLabel(f)}
                   </td>
                 </tr>
@@ -100,7 +98,7 @@ export function LegalFeesPage() {
         <div className="mt-4 flex items-start gap-2 rounded-lg border border-muted bg-muted/30 px-4 py-3 text-xs text-muted-foreground">
           <Info size={14} className="shrink-0 mt-0.5" />
           <p>
-            El impuesto (IVA {fmtPct(IVA)}) se aplica <strong>sobre la comision</strong> y MoliPay
+            El impuesto (IVA {fmtPct(IVA)}) se aplica <strong>sobre la comisión</strong> y MoliPay
             lo retiene y liquida por el servicio. Formula del total cobrado:{" "}
             <span className="font-mono">comision x (1 + {fmtPct(IVA)})</span>. Es independiente de
             retenciones impositivas que correspondan al comercio (Ingresos Brutos, debito/credito).
@@ -109,7 +107,7 @@ export function LegalFeesPage() {
 
         <p className="mt-6 text-xs text-muted-foreground">
           Todas las comisiones estan expresadas en pesos argentinos. IVA no incluido salvo
-          indicacion contraria. Los aranceles pueden modificarse con un preaviso minimo de 60 dias
+          indicacion contraria. Los aranceles pueden modificarse con un preaviso mínimo de 60 días
           conforme normativa BCRA.
         </p>
       </article>

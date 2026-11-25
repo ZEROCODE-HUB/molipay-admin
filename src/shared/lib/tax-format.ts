@@ -1,4 +1,4 @@
-import type { Rate,AddressRate } from "@/infrastructure/supabase/legacy/types";
+import type { Rate, AddressRate } from "@/infrastructure/supabase/legacy/types";
 
 export const LABEL_ADDRESS: Record<AddressRate, string> = {
   Entrante: "Entrante (Pay-In)",

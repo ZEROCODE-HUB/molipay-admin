@@ -1,16 +1,16 @@
-import { AppError,userMessage } from "@/shared/lib/errors";
+import { AppError, userMessage } from "@/shared/lib/errors";
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import { toCustomer } from "@/infrastructure/supabase/legacy/mappers";
 import type {
-Customer,
-CustomerRow,
-StatusCustomer,
-Page,
-Pagination,
-KindPerson,
+  Customer,
+  CustomerRow,
+  StatusCustomer,
+  Page,
+  Pagination,
+  KindPerson,
 } from "@/infrastructure/supabase/legacy/types";
-import { normalizeStatus,canTransicionar } from "@/features/customers/customer-status.rules";
+import { normalizeStatus, canTransicionar } from "@/features/customers/customer-status.rules";
 
 export type CustomerFilters = Pagination & {
   /** Búsqueda de texto libre: legajo, correo o nombre (ilike server-side). */

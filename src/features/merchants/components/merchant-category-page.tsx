@@ -1,11 +1,10 @@
 import { Pagination } from "@/shared/ui/pagination";
-import { LoadingBlock } from "@/shared/ui/loading-block";
 import { useMerchantCategoryPage } from "@/features/merchants/components/use-merchant-category-page";
 import { PermissionGuard } from "@/features/rbac/access-gate";
 import { PageHeader } from "@/shared/ui/page-header";
 import { BtnPrimary } from "@/shared/ui/button";
 import { Plus } from "lucide-react";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
 import { StatusMessage } from "@/shared/ui/status-message";
 import { DataTable } from "@/shared/ui/data-table";
 import { ActionsDropdown } from "@/shared/ui/actions-dropdown";
@@ -50,7 +49,7 @@ export function CategoryMerchantPage() {
     <PermissionGuard recurso="comercios">
       <PageHeader
         title="Códigos de categoría"
-        description="Administración de códigos de categoría para comercios."
+        description="Administración de códigos de categoría para comercios"
         action={
           <BtnPrimary type="button" onClick={() => setShowNew(true)} disabled={!canCreate}>
             <Plus size={14} /> Nueva categoría
@@ -58,7 +57,7 @@ export function CategoryMerchantPage() {
         }
       />
 
-      <div className="mb-4 flex flex-wrap items-end gap-3">
+      <div className="mb-3 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-card p-3">
         <div className="flex-1 min-w-[200px]">
           <Label htmlFor="buscar">Buscar</Label>
           <Input
@@ -68,7 +67,7 @@ export function CategoryMerchantPage() {
               setSearchInput(e.target.value);
               setPage(0);
             }}
-            placeholder="Código, nombre o descripción…"
+            placeholder="Código, nombre o descripción"
           />
         </div>
         <div>
@@ -88,20 +87,20 @@ export function CategoryMerchantPage() {
         </div>
       </div>
 
-      {isLoading ? (
-        <LoadingBlock label="Cargando categorías…" />
-      ) : isError ? (
+      {isError ? (
         <StatusMessage
           kind={err?.kind === "permission" ? "permission" : "error"}
           errorTitle="Ocurrió un error al cargar las categorías"
           message={err?.message ?? "Error desconocido"}
           onRetry={() => refetch()}
         />
-      ) : isEmpty ? (
+      ) : !isLoading && isEmpty ? (
         <StatusMessage kind="empty" message="No hay categorías que coincidan con la búsqueda." />
       ) : (
         <>
           <DataTable
+            loading={isLoading}
+            refreshing={isFetching && !isLoading}
             columns={columns}
             data={rows}
             keyExtractor={(r) => r.id}

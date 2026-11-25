@@ -57,7 +57,7 @@ export function ChargebackManagementSection({
 
   return (
     <Card className="space-y-3 p-4">
-      <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <h4 className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <Gavel size={12} /> Gestión de la disputa
       </h4>
 
@@ -87,7 +87,7 @@ export function ChargebackManagementSection({
       {!c.esSimulacion && (
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="flex items-center gap-1 text-xs font-semibold">
+            <label className="flex items-center gap-1 text-xs font-medium">
               <Ticket size={12} /> Ticket Payway
             </label>
             <input
@@ -99,13 +99,13 @@ export function ChargebackManagementSection({
             />
           </div>
           <div>
-            <label className="flex items-center gap-1 text-xs font-semibold">
+            <label className="flex items-center gap-1 text-xs font-medium">
               <FileText size={12} /> Notas de la documentación
             </label>
             <input
               value={doc}
               onChange={(e) => setDoc(e.target.value)}
-              placeholder="Comprobante, factura, entrega, KYC…"
+              placeholder="Comprobante, factura, entrega, KYC"
               className={`${fieldClass} h-9`}
               disabled={!editable}
             />
@@ -115,7 +115,7 @@ export function ChargebackManagementSection({
 
       {editable && (
         <div>
-          <label className="text-xs font-semibold">Nota de resolución (opcional)</label>
+          <label className="text-xs font-medium">Nota de resolución (opcional)</label>
           <textarea
             value={resolucion}
             onChange={(e) => setResolucion(e.target.value)}
@@ -181,7 +181,7 @@ export function ChargebackManagementSection({
             type="button"
             onClick={() => void transition("En_mediacion")}
             disabled={saving}
-            className="h-9 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+            className="h-9 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground disabled:opacity-50"
           >
             Iniciar mediación
           </button>
@@ -192,7 +192,7 @@ export function ChargebackManagementSection({
               type="button"
               onClick={() => void transition("Cerrado_retenido")}
               disabled={saving}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-red-200 px-3 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-red-200 px-3 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
             >
               <XCircle size={14} /> Perdido
             </button>
@@ -200,7 +200,7 @@ export function ChargebackManagementSection({
               type="button"
               onClick={() => void transition("Cerrado_acreditado")}
               disabled={saving}
-              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-emerald-600 px-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-emerald-600 px-3 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
             >
               <CheckCircle2 size={14} /> Ganado
             </button>

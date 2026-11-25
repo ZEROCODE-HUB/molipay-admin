@@ -1,5 +1,5 @@
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
 
 import type { BrandsSectionVm } from "./use-brands-section";
 
@@ -51,7 +51,7 @@ export function InstallmentFormDialog({
                 max={48}
               />
               <p className="text-[11px] text-muted-foreground mt-1">
-                Ej: 1 = pago único, 3 = 3 cuotas.
+                Ej: 1 = pago unico, 3 = 3 cuotas.
               </p>
             </div>
             <div>

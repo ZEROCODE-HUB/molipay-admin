@@ -1,31 +1,31 @@
 import {
-BCRA_FILE_LABEL,
-getRowsFiling,
-listCorrecciones,
-type BcraFiling,
+  BCRA_FILE_LABEL,
+  getRowsFiling,
+  listCorrecciones,
+  type BcraFiling,
 } from "@/features/regulatory-reports/bcra.supabase";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo,useState } from "react";
-import { AlertTriangle,Download,FileSpreadsheet,FileText,Loader2,Search } from "lucide-react";
-import { NAME_EN_PACKAGE,nameFileIndividual } from "@/features/regulatory-reports/bcra/files";
+import { useMemo, useState } from "react";
+import { AlertTriangle, Download, FileSpreadsheet, FileText, Loader2, Search } from "lucide-react";
+import { NAME_EN_PACKAGE, nameFileIndividual } from "@/features/regulatory-reports/bcra/files";
 import { formatDateTime } from "@/shared/lib/format";
 import { HeaderHint } from "@/shared/ui/header-hint";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
 import {
-MAX_ROWS_PREVIEW,
-QK,
-SECTIONS_A,
-labelPeriod,
+  MAX_ROWS_PREVIEW,
+  QK,
+  SECTIONS_A,
+  labelPeriod,
 } from "@/features/regulatory-reports/bcra-reports.rules";
 import {
-Amount,
-COLUMNS_PREVIEW,
-Chip,
-ControlCell,
-Modal,
-ModalHeader,
-Stat,
-StatusBadge,
+  Amount,
+  COLUMNS_PREVIEW,
+  Chip,
+  ControlCell,
+  Modal,
+  ModalHeader,
+  Stat,
+  StatusBadge,
 } from "./bcra-reports-parts";
 
 export function VistaPreviaModal({
@@ -95,7 +95,7 @@ export function VistaPreviaModal({
         {p.notas && <p className="text-xs text-muted-foreground">Notas: {p.notas}</p>}
 
         {p.avisos.length > 0 && (
-          <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800 space-y-1.5">
+          <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800 space-y-1.5">
             {p.avisos.map((a, i) => (
               <div key={i} className="flex gap-2">
                 <AlertTriangle size={13} className="shrink-0 mt-0.5" /> {a}
@@ -105,9 +105,9 @@ export function VistaPreviaModal({
         )}
 
         {c && (
-          <div className="rounded-xl border border-border p-4">
+          <div className="rounded-lg border border-border p-4">
             <div className="flex items-center justify-between gap-2 mb-3">
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+              <div className="text-[11px] font-medium text-muted-foreground">
                 Control de saldos (en pesos)
               </div>
               <ControlCell control={c} />
@@ -161,12 +161,12 @@ export function VistaPreviaModal({
           </div>
         </div>
 
-        <div className="rounded-xl border border-border overflow-hidden">
+        <div className="rounded-lg border border-border overflow-hidden">
           <div className="max-h-[46vh] overflow-auto">
             <table className="w-full text-xs">
               <thead className="sticky top-0 z-10 bg-muted">
-                <tr className="text-left text-[11px] text-muted-foreground">
-                  <th className="px-3 py-2 font-semibold w-12 text-right">
+                <tr className="text-[11px]">
+                  <th className="px-3 py-2 w-12 text-right">
                     <span className="inline-flex items-center gap-1">
                       #{" "}
                       <HeaderHint
@@ -178,7 +178,7 @@ export function VistaPreviaModal({
                   {columns.map((col, i) => (
                     <th
                       key={`${col.key}${i}`}
-                      className={`px-3 py-2 font-semibold whitespace-nowrap ${col.align === "right" ? "text-right" : ""}`}
+                      className={`px-3 py-2 font-medium whitespace-nowrap ${col.align === "right" ? "text-right" : ""}`}
                     >
                       <span className="inline-flex items-center gap-1">
                         {col.label} <HeaderHint title={col.label} text={col.hint} />
@@ -248,7 +248,7 @@ export function VistaPreviaModal({
 
         {p.correcciones > 0 && (
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">
+            <div className="text-[11px] font-medium text-muted-foreground mb-2">
               Correcciones manuales
             </div>
             <div className="space-y-1.5">

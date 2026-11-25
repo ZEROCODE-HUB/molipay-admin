@@ -36,7 +36,7 @@ export function ChargebackMediationSection({
         status === "Cerrado_retenido") && (
         <Card className="p-4">
           <div className="flex items-center justify-between mb-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground flex items-center gap-1.5">
+            <h4 className="font-display text-sm font-medium text-foreground flex items-center gap-1.5">
               <Paperclip size={12} /> Documentación adjunta ({files.length})
             </h4>
             {canGestionar && status === "En_mediación" && !c.enviadoPaywayAt && (
@@ -80,7 +80,7 @@ export function ChargebackMediationSection({
                     <FileText size={12} className="shrink-0 text-muted-foreground" />
                     <div className="min-w-0">
                       <p className="truncate font-medium">{a.name}</p>
-                      <p className="text-muted-foreground text-[10px]">
+                      <p className="text-muted-foreground text-[11px]">
                         {(a.size / 1024).toFixed(1)} KB ·{" "}
                         {new Date(a.uploaded_at).toLocaleString("es-AR")}
                       </p>
@@ -115,7 +115,7 @@ export function ChargebackMediationSection({
             <button
               type="button"
               onClick={onSendPayway}
-              className="mt-3 w-full h-9 rounded-md bg-primary text-primary-foreground text-sm font-semibold inline-flex items-center justify-center gap-1.5"
+              className="mt-3 w-full h-9 rounded-md bg-primary text-primary-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5"
             >
               <Send size={14} /> Enviar a PayWay
             </button>

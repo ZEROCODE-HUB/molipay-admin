@@ -1,7 +1,7 @@
 import {
-type RbacAuditEntry,
-type RbacAuditFilters,
-type RbacAuditTable,
+  type RbacAuditEntry,
+  type RbacAuditFilters,
+  type RbacAuditTable,
 } from "@/features/activity/activity.types";
 import { isAppError } from "@/shared/lib/errors";
 import { type Description } from "./rbac-audit-tab.types";

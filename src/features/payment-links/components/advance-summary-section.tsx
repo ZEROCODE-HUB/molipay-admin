@@ -7,15 +7,13 @@ import type { DetailVm } from "./use-advance-detail";
 export function AdvanceSummarySection({ a }: Pick<DetailVm, "a">) {
   return (
     <Card className="p-4">
-      <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">
-        Solicitud
-      </h4>
+      <h4 className="font-display text-sm font-medium text-foreground mb-3">Solicitud</h4>
       <div className="grid grid-cols-2 gap-3 text-sm">
         <div>
           <span className="text-muted-foreground flex items-center gap-1">
             <Building2 size={12} /> Comercio
           </span>
-          <div className="font-semibold truncate">{a.comercio}</div>
+          <div className="font-medium truncate">{a.comercio}</div>
           <div className="font-mono text-xs text-muted-foreground">{a.legajo}</div>
         </div>
         <div>
@@ -26,15 +24,13 @@ export function AdvanceSummarySection({ a }: Pick<DetailVm, "a">) {
         </div>
         <div>
           <span className="text-muted-foreground">Importe solicitado</span>
-          <div className="font-mono font-semibold text-base">
-            {formatMoney(a.importeSolicitado)}
-          </div>
+          <div className="font-mono font-medium text-base">{formatMoney(a.importeSolicitado)}</div>
         </div>
         <div>
           <span className="text-muted-foreground flex items-center gap-1">
             <Clock size={12} /> Plazo solicitado
           </span>
-          <div className="font-semibold">{a.plazoSolicitado}</div>
+          <div className="font-medium">{a.plazoSolicitado}</div>
           <div className="text-xs text-muted-foreground">Contractual: {a.plazoContractual}</div>
         </div>
         {a.motivo && (
@@ -46,7 +42,7 @@ export function AdvanceSummarySection({ a }: Pick<DetailVm, "a">) {
         {a.montoOfertado != null && (
           <div>
             <span className="text-muted-foreground">Oferta</span>
-            <div className="font-mono font-semibold">
+            <div className="font-mono font-medium">
               {formatMoney(a.montoOfertado)} al {a.tasaInteresPct ?? 0}%
             </div>
             <div className="text-xs text-muted-foreground">

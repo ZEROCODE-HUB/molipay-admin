@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Segmented } from "@/shared/ui/segmented";
 import { Loader2 } from "lucide-react";
 import { formatTaxAmount } from "@/features/taxes/receivable-taxes.data";
 import type { ReceivableTax } from "@/features/taxes/receivable-taxes.supabase";
@@ -58,9 +59,9 @@ export function TaxesByCollectTab() {
     },
     {
       key: "referencia",
-      label: "Lote / operación",
+      label: "Lote / operacion",
       filterable: true,
-      render: (r) => <span className="font-mono text-xs font-semibold">{r.referencia ?? "—"}</span>,
+      render: (r) => <span className="font-mono text-xs font-medium">{r.referencia ?? "—"}</span>,
     },
     {
       key: "bandera",
@@ -68,7 +69,7 @@ export function TaxesByCollectTab() {
       filterable: "enum",
       filterOptions: flags,
       render: (r) => (
-        <span className="inline-flex items-center rounded-full border px-2 py-0.5 text-xs bg-muted/50">
+        <span className="inline-flex items-center rounded-md border px-2 py-0.5 text-xs bg-muted/50">
           {r.bandera ?? "Transferencia"}
         </span>
       ),
@@ -118,37 +119,23 @@ export function TaxesByCollectTab() {
     },
   ];
 
-  const tabClass = (active: boolean) =>
-    `px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
-      active
-        ? "border-primary text-primary"
-        : "border-transparent text-muted-foreground hover:text-foreground"
-    }`;
   const shown = subTab === "por_cobrar" ? pending : collected;
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-2 border-b">
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setSubTab("por_cobrar")}
-            className={tabClass(subTab === "por_cobrar")}
-          >
-            A retener
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubTab("historial")}
-            className={tabClass(subTab === "historial")}
-          >
-            Retenidos
-          </button>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Segmented
+          value={subTab}
+          onChange={setSubTab}
+          options={[
+            { key: "por_cobrar", label: "A retener", count: pending.length },
+            { key: "historial", label: "Retenidos", count: collected.length },
+          ]}
+        />
         <select
           value={days}
           onChange={(e) => setDays(Number(e.target.value))}
-          className="mb-2 h-8 rounded-md border bg-background px-2 text-xs"
+          className="h-9 rounded-md border border-input bg-background px-2 text-sm"
         >
           {PERIODS.map((p) => (
             <option key={p.days} value={p.days}>
@@ -174,7 +161,7 @@ export function TaxesByCollectTab() {
                 <div className="text-xs text-muted-foreground">
                   A retener en lotes sin acreditar
                 </div>
-                <div className="font-mono text-lg font-semibold mt-1">
+                <div className="font-mono text-lg font-medium mt-1 tabular-nums">
                   {formatTaxAmount(sum(pending))}
                 </div>
                 <div className="text-[11px] text-muted-foreground">
@@ -184,7 +171,7 @@ export function TaxesByCollectTab() {
             ) : (
               <>
                 <div className="text-xs text-muted-foreground">Retenido</div>
-                <div className="font-mono text-lg font-semibold mt-1 text-emerald-700">
+                <div className="font-mono text-lg font-medium mt-1 text-emerald-700 tabular-nums">
                   {formatTaxAmount(sum(collected))}
                 </div>
                 <div className="text-[11px] text-muted-foreground">

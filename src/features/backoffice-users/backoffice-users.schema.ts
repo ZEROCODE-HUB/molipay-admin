@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { emailSchema,requiredText } from "@/shared/validation/primitives";
+import { emailSchema, requiredText } from "@/shared/validation/primitives";
 
 const fullName = z.string().trim().min(2, "Ingresá el nombre completo (al menos 2 caracteres).");
 

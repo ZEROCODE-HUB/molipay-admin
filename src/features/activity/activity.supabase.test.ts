@@ -1,5 +1,5 @@
-import { describe,expect,it } from "vitest";
-import { toRbacAuditEntry,toSecurityEvent } from "./activity.supabase";
+import { describe, expect, it } from "vitest";
+import { toRbacAuditEntry, toSecurityEvent } from "./activity.supabase";
 
 const row = {
   id: 1,

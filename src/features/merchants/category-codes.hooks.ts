@@ -1,9 +1,9 @@
-import { keepPreviousData,useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
-listCodesCategory,
-type CodeCategoryFilters,
+  listCodesCategory,
+  type CodeCategoryFilters,
 } from "@/features/merchants/category-codes.supabase";
-import type { CodeCategory,Page } from "@/infrastructure/supabase/legacy/types";
+import type { CodeCategory, Page } from "@/infrastructure/supabase/legacy/types";
 
 export function useCodesCategory(filters: CodeCategoryFilters) {
   const query = useQuery<Page<CodeCategory>>({

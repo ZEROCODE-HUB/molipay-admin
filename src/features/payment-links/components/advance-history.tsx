@@ -30,7 +30,7 @@ export function AdvanceHistory({ ejecucionId: executionId }: { ejecucionId?: str
       <Card className="p-0 overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-muted/50 text-xs text-muted-foreground">
-            <tr className="text-left">
+            <tr className="">
               <th className="px-3 py-2">N°</th>
               <th className="px-3 py-2">Fecha</th>
               <th className="px-3 py-2">Fecha de acreditación</th>

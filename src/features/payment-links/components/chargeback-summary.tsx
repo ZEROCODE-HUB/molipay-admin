@@ -19,11 +19,11 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 export function ChargebackSummary({ c }: Pick<ChargebacksDetailVm, "c">) {
   return (
     <Card className="space-y-2 p-4">
-      <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <h4 className="flex items-center gap-1.5 text-sm font-medium text-foreground">
         <CreditCard size={12} /> Disputa
       </h4>
       <Row label="Importe reclamado">
-        <span className="font-mono font-semibold text-red-600">-{formatMoney(c.importe)}</span>
+        <span className="font-mono font-medium">− {formatMoney(c.importe)}</span>
       </Row>
       {c.siteTransactionId ? (
         <Row label="Venta (ID Payway)">

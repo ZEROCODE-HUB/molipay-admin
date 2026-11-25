@@ -1,6 +1,6 @@
 import { type RbacAuditEntry } from "@/features/activity/activity.types";
-import { Minus,Plus } from "lucide-react";
-import { permissionName,roleName,str } from "./rbac-audit-tab.rules";
+import { Minus, Plus } from "lucide-react";
+import { permissionName, roleName, str } from "./rbac-audit-tab.rules";
 
 export function PermissionList({
   entry,
@@ -16,7 +16,7 @@ export function PermissionList({
   return (
     <div className="mt-4">
       <div
-        className={`mb-1.5 flex items-center gap-1.5 text-xs font-semibold ${
+        className={`mb-1.5 flex items-center gap-1.5 text-xs font-medium ${
           added ? "text-emerald-700 dark:text-emerald-400" : "text-red-700 dark:text-red-400"
         }`}
       >

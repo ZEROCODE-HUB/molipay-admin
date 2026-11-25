@@ -1,6 +1,6 @@
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
-import type { Page,Pagination } from "@/infrastructure/supabase/legacy/types";
+import type { Page, Pagination } from "@/infrastructure/supabase/legacy/types";
 import { downloadText } from "@/shared/lib/download";
 
 // Configuracion de reglas de monitoreo (tabla public.alert_rules).

@@ -1,5 +1,5 @@
 import { type ParsedPaywayFile } from "@/features/payment-links/importers/payway-chargebacks";
-import { AlertCircle, CheckCircle2, Info } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info, AlertTriangle } from "lucide-react";
 
 export function Preview({ parsed }: { parsed: ParsedPaywayFile }) {
   const preview = parsed.rows.slice(0, 10);
@@ -12,7 +12,8 @@ export function Preview({ parsed }: { parsed: ParsedPaywayFile }) {
           las que matcheen con un pago existente.
           {parsed.unresolvedHeaders.length > 0 && (
             <p className="mt-1 text-amber-700">
-              ⚠ Headers no reconocidos: {parsed.unresolvedHeaders.join(", ")}
+              <AlertTriangle size={14} className="mr-1 inline -mt-0.5" aria-hidden />
+              Headers no reconocidos: {parsed.unresolvedHeaders.join(", ")}
             </p>
           )}
         </div>

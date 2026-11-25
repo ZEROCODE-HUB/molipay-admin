@@ -1,10 +1,10 @@
-import { keepPreviousData,useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
-listMerchants,
-listCustomersForSelect,
-type MerchantFilters,
+  listMerchants,
+  listCustomersForSelect,
+  type MerchantFilters,
 } from "@/features/merchants/merchants.supabase";
-import type { CustomerSelect,Merchant,Page } from "@/infrastructure/supabase/legacy/types";
+import type { CustomerSelect, Merchant, Page } from "@/infrastructure/supabase/legacy/types";
 
 export function useMerchants(filters: MerchantFilters) {
   const query = useQuery<Page<Merchant>>({

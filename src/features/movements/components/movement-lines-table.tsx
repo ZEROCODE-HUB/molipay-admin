@@ -6,7 +6,7 @@ import { MovementLinesBody } from "@/features/movements/components/movement-line
 import { MovementDetail } from "@/features/movements/components/movement-detail";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { userMessage } from "@/shared/lib/errors";
-import { Label,Select } from "@/shared/ui/form-controls";
+import { Label, Select } from "@/shared/ui/form-controls";
 
 /**
  * Movimientos del ledger: una fila por concepto (ingreso, comisión, impuesto…).
@@ -50,12 +50,12 @@ export function MovementsLinesTable(props: {
         <div className="rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 text-sm mb-4 flex flex-wrap items-center gap-x-4 gap-y-1">
           {contextoLegajo && (
             <span>
-              Cliente <span className="font-mono font-semibold tabular-nums">{legajo}</span>
+              Cliente <span className="font-mono font-medium tabular-nums">{legajo}</span>
             </span>
           )}
           {txid && (
             <span className="inline-flex items-center gap-1">
-              <Search size={13} /> TXID <span className="font-mono font-semibold">{txid}</span>
+              <Search size={13} /> TXID <span className="font-mono font-medium">{txid}</span>
             </span>
           )}
           <button
@@ -64,7 +64,7 @@ export function MovementsLinesTable(props: {
               filtrarTxid("");
               onClearContext?.();
             }}
-            className="text-xs font-semibold text-primary underline underline-offset-2"
+            className="text-xs font-medium text-primary underline underline-offset-2"
           >
             Limpiar filtro
           </button>

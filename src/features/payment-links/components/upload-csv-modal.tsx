@@ -50,23 +50,21 @@ export function LoadCsvModal(props: Props) {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="min-w-0">
                 <div className="text-muted-foreground">Comercio</div>
-                <div className="font-semibold truncate">
+                <div className="font-medium truncate">
                   {batch.comercio?.nombreComercio ?? batch.comercio?.usuario ?? batch.comercioId}
                 </div>
               </div>
               <div>
                 <div className="text-muted-foreground">Bandera</div>
-                <div className="font-semibold">{batch.bandera}</div>
+                <div className="font-medium">{batch.bandera}</div>
               </div>
               <div>
                 <div className="text-muted-foreground">Bruto estimado</div>
-                <div className="font-mono font-semibold">
-                  {formatMoney(batch.importeBruto ?? 0)}
-                </div>
+                <div className="font-mono font-medium">{formatMoney(batch.importeBruto ?? 0)}</div>
               </div>
               <div>
                 <div className="text-muted-foreground">Fecha estimada</div>
-                <div className="font-mono font-semibold">{formatIsoDate(batch.fecha)}</div>
+                <div className="font-mono font-medium">{formatIsoDate(batch.fecha)}</div>
               </div>
             </div>
           </div>
@@ -95,19 +93,19 @@ export function LoadCsvModal(props: Props) {
               <summary className="text-[11px] text-muted-foreground cursor-pointer hover:text-foreground">
                 Ver formato esperado
               </summary>
-              <pre className="mt-1.5 p-2.5 rounded-md bg-muted/50 text-[10px] leading-relaxed overflow-x-auto whitespace-pre">
+              <pre className="mt-1.5 p-2.5 rounded-md bg-muted/50 text-[11px] leading-relaxed overflow-x-auto whitespace-pre">
                 {EJEMPLO_FILE}
               </pre>
               <p className="text-[11px] text-muted-foreground mt-1">
                 Delimitador punto y coma. Las columnas se buscan por nombre, así que el orden no
                 importa. Bruto + costo + impuestos tiene que dar el neto. Las líneas antes del
-                encabezado se ignoran, así que el título del periodo no molesta.
+                encabezado se ignoran, así que el título del período no molesta.
               </p>
             </details>
             <button
               type="button"
               onClick={downloadCsvChargebackDemo}
-              className="h-8 px-3 rounded-md border bg-card text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-muted shrink-0"
+              className="h-8 px-3 rounded-md border bg-card text-xs font-medium inline-flex items-center gap-1.5 hover:bg-muted shrink-0"
               title="Descarga un CSV con 5 contracargos simulados para probar el importador"
             >
               <Download size={12} /> CSV de prueba (contracargos)
@@ -134,7 +132,7 @@ export function LoadCsvModal(props: Props) {
             <button
               type="button"
               onClick={() => setVerColumns((v) => !v)}
-              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground hover:text-foreground"
+              className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
             >
               {verColumns ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
               Lectura del archivo
@@ -163,9 +161,9 @@ export function LoadCsvModal(props: Props) {
             {verColumns && (
               <table className="w-full text-[11px]">
                 <thead>
-                  <tr className="text-left text-muted-foreground">
-                    <th className="py-1 font-medium">Se usa como</th>
-                    <th className="py-1 font-medium text-right">Posición</th>
+                  <tr className="">
+                    <th className="py-1">Se usa como</th>
+                    <th className="py-1 text-right">Posición</th>
                   </tr>
                 </thead>
                 <tbody>

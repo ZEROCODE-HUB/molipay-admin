@@ -1,22 +1,22 @@
 import {
-Banknote,
-BarChart3,
-FileSpreadsheet,
-FileText,
-Landmark,
-Receipt,
-Users,
+  Banknote,
+  BarChart3,
+  FileSpreadsheet,
+  FileText,
+  Landmark,
+  Receipt,
+  Users,
 } from "lucide-react";
 import { downloadText } from "@/shared/lib/download";
 import {
-type Actividad,
-type AfipParams,
-type AfipRow,
-type Archivo,
-type BlpFile,
-type Movimiento,
-type ReportDef,
-type Tax,
+  type Actividad,
+  type AfipParams,
+  type AfipRow,
+  type Archivo,
+  type BlpFile,
+  type Movimiento,
+  type ReportDef,
+  type Tax,
 } from "./reports.types";
 
 export const reports: ReportDef[] = [

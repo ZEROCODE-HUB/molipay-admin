@@ -1,10 +1,10 @@
 import {
-type SecurityActorType,
-type SecurityEvent,
-type SecurityEventCategory,
-type SecurityEventFilters,
-type SecurityEventOutcome,
-type SecurityEventSeverity,
+  type SecurityActorType,
+  type SecurityEvent,
+  type SecurityEventCategory,
+  type SecurityEventFilters,
+  type SecurityEventOutcome,
+  type SecurityEventSeverity,
 } from "@/features/activity/activity.types";
 import { isAppError } from "@/shared/lib/errors";
 import { downloadXlsx } from "@/shared/lib/download";

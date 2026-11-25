@@ -1,5 +1,5 @@
-import { useRef,useState } from "react";
-import { UploadCloud,X } from "lucide-react";
+import { useRef, useState } from "react";
+import { UploadCloud, X } from "lucide-react";
 
 export function FileDropzone({
   onFile,

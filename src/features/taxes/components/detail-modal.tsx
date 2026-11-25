@@ -25,9 +25,7 @@ export function DetailModal({
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="sticky top-0 bg-card border-b border-border px-6 py-4 flex justify-between items-start z-10">
           <div>
-            <h3 className="font-display text-lg font-semibold">
-              Detalle del impuesto: {imp.nombre}
-            </h3>
+            <h3 className="font-display text-lg font-medium">Detalle del impuesto: {imp.nombre}</h3>
             <p className="text-sm text-muted-foreground mt-0.5">{imp.codigo}</p>
           </div>
           <button type="button" onClick={onClose} className="p-1.5 hover:bg-muted rounded-md">
@@ -95,7 +93,7 @@ export function DetailModal({
                 La alícuota se define por cliente.{" "}
                 <Link
                   to="/admin/comercios/impuestos/usuarios"
-                  className="font-semibold text-primary hover:underline"
+                  className="font-medium text-primary hover:underline"
                 >
                   Ver asignaciones
                 </Link>

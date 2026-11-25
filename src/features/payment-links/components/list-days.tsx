@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { QK_ACRED, creditsByDay, type DayCredit } from "@/features/payment-links/credits.supabase";
 import { DataTable, type Column } from "@/shared/ui/data-table";
 import { Amount, date, errMsg } from "@/features/payment-links/components/credits-common";
@@ -24,6 +24,7 @@ export function ListDays({
   onDia: (f: string) => void;
 }) {
   const q = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: [...QK_ACRED, "por-dia", from, to],
     queryFn: () => creditsByDay(from, to),
   });
@@ -101,11 +102,11 @@ export function ListDays({
     <div className="space-y-3">
       <Card className="p-4 flex flex-wrap items-end gap-3">
         <div>
-          <label className="text-xs font-semibold mb-1 block">Desde</label>
+          <label className="text-xs font-medium mb-1 block">Desde</label>
           <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
         </div>
         <div>
-          <label className="text-xs font-semibold mb-1 block">Hasta</label>
+          <label className="text-xs font-medium mb-1 block">Hasta</label>
           <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
         </div>
         <div className="flex-1" />

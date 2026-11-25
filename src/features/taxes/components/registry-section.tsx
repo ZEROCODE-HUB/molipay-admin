@@ -1,7 +1,7 @@
 import { type Tax } from "@/infrastructure/supabase/legacy/types";
 import { useMemo, useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import {
   QK_REGISTRIES,
   listRegistriesIibb,
@@ -13,6 +13,7 @@ import { Input, Label } from "@/shared/ui/form-controls";
 import { Field } from "@/shared/ui/labeled-field";
 import { dateCorta, num, selectCls } from "@/features/taxes/taxes.rules";
 import { RatesSection } from "./rates-section";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 // --- Padrón: sección del detalle (impuestos con fuente Padrón) ----------------
 
@@ -43,23 +44,23 @@ export function RegistrySection({
 
   const digits = search.replace(/\D/g, "");
   const consulta = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: ["taxpayer_registry_entries", registry?.id, search],
     queryFn: () => searchEnRegistry(registry!.id, search, 20),
     enabled: !!registry && search.trim().length >= 3,
   });
 
-  if (registries.isLoading)
-    return <p className="text-sm text-muted-foreground">Cargando padrones…</p>;
+  if (registries.isLoading) return <LoadingLines label="Cargando padrones…" />;
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h4 className="font-display text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <h4 className="font-display text-xs font-medium text-muted-foreground">
           Alícuota según padrón
         </h4>
         <Link
           to="/admin/comercios/impuestos/ingresos-brutos"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
         >
           Gestionar padrones <ExternalLink size={12} />
         </Link>
@@ -156,11 +157,11 @@ export function RegistrySection({
               <div className="mt-2 overflow-x-auto border border-border rounded-lg">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-border bg-muted/40 text-left text-xs uppercase tracking-wide text-muted-foreground">
-                      <th className="px-3 py-2 font-medium">CUIT</th>
-                      <th className="px-3 py-2 font-medium">Razón social</th>
-                      <th className="px-3 py-2 font-medium">Padrón</th>
-                      <th className="px-3 py-2 font-medium">Alícuota a aplicar (Pay-In)</th>
+                    <tr className="border-b border-border bg-muted/40">
+                      <th className="px-3 py-2">CUIT</th>
+                      <th className="px-3 py-2">Razón social</th>
+                      <th className="px-3 py-2">Padrón</th>
+                      <th className="px-3 py-2">Alícuota a aplicar (Pay-In)</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -182,7 +183,7 @@ export function RegistrySection({
                                 </span>
                               </span>
                             ) : (
-                              <span className="font-mono font-semibold tabular-nums">
+                              <span className="font-mono font-medium tabular-nums">
                                 {num(f.alicuotaRetencion)}%
                               </span>
                             )}

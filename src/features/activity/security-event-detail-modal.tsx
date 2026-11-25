@@ -1,13 +1,13 @@
 import { Badge } from "@/shared/ui/badge";
 import { ModalDialog } from "@/shared/ui/modal-dialog";
-import { DetailRow,JsonBlock } from "./activity-ui";
+import { DetailRow, JsonBlock } from "./activity-ui";
 import { formatDateTime } from "@/shared/lib/format";
 import {
-CATEGORY_LABELS,
-OUTCOME,
-SEVERITY,
-actorLabel,
-ACTOR_TYPE_LABELS,
+  CATEGORY_LABELS,
+  OUTCOME,
+  SEVERITY,
+  actorLabel,
+  ACTOR_TYPE_LABELS,
 } from "@/features/activity/security-events-tab.rules";
 import type { SecurityEventsTabVm } from "./use-security-events-tab";
 
@@ -67,7 +67,7 @@ export function SecurityEventDetailModal({
             </DetailRow>
           )}
           <div className="mt-4">
-            <div className="mb-1.5 text-xs font-semibold text-muted-foreground">
+            <div className="mb-1.5 text-xs font-medium text-muted-foreground">
               Datos adicionales
             </div>
             <JsonBlock value={detail.metadata} />

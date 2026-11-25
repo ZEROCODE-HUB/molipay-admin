@@ -8,6 +8,7 @@ import { QK_ACRED, listBatchesV2, type BatchV2 } from "@/features/payment-links/
 import { downloadCsv } from "@/features/payment-links/importers/chargeback-real-csv";
 import { generateSimulationChargebacks } from "@/features/payment-links/importers/chargeback-batches-csv";
 import { Amount, errMsg, date } from "@/features/payment-links/components/credits-common";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 /**
  * Descarga un reporte de contracargos simulado (formato Payway) con ventas
@@ -96,7 +97,7 @@ export function SimulateChargebacksModal({
                     setStatus(e);
                     setSel([]);
                   }}
-                  className={`h-8 px-3 rounded-full border text-xs font-semibold ${
+                  className={`h-8 px-3 rounded-full border text-xs font-medium ${
                     status === e
                       ? "bg-primary text-primary-foreground border-primary"
                       : "bg-card hover:bg-muted"
@@ -111,7 +112,7 @@ export function SimulateChargebacksModal({
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar comercio, legajo o código…"
+              placeholder="Buscar comercio, legajo o código"
               className="h-9 flex-1 min-w-[200px] rounded-md border bg-background px-3 text-sm"
             />
           </div>
@@ -119,7 +120,7 @@ export function SimulateChargebacksModal({
 
         <div className="max-h-72 overflow-y-auto rounded-lg border">
           {q.isLoading ? (
-            <p className="p-4 text-sm text-muted-foreground">Cargando lotes…</p>
+            <LoadingLines label="Cargando lotes…" />
           ) : q.isError ? (
             <p className="p-4 text-sm text-red-700">{errMsg(q.error)}</p>
           ) : batches.length === 0 ? (
@@ -129,7 +130,7 @@ export function SimulateChargebacksModal({
           ) : (
             <table className="w-full text-sm">
               <thead className="sticky top-0 bg-muted/60 text-xs text-muted-foreground">
-                <tr className="text-left">
+                <tr className="">
                   <th className="px-3 py-2 w-8">
                     <input
                       type="checkbox"
@@ -176,7 +177,7 @@ export function SimulateChargebacksModal({
 
         <div className="grid gap-3 sm:grid-cols-3">
           <label className="text-sm">
-            <span className="block text-xs font-semibold text-muted-foreground mb-1">
+            <span className="block text-xs font-medium text-muted-foreground mb-1">
               Ventas por lote
             </span>
             <input
@@ -191,7 +192,7 @@ export function SimulateChargebacksModal({
             />
           </label>
           <label className="text-sm">
-            <span className="block text-xs font-semibold text-muted-foreground mb-1">
+            <span className="block text-xs font-medium text-muted-foreground mb-1">
               Importe del contracargo
             </span>
             <select

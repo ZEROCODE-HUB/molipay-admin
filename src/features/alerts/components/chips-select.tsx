@@ -1,5 +1,5 @@
-import { useMemo,useState } from "react";
-import { Plus,X } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Plus, X } from "lucide-react";
 
 const norm = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().replace(/\s+/g, " ").toLowerCase();
@@ -91,7 +91,7 @@ export function ChipsSelect({
           <button
             type="button"
             onClick={() => add(q)}
-            className="inline-flex items-center gap-1 h-8 px-2.5 rounded-md border border-input text-xs hover:bg-accent"
+            className="inline-flex items-center gap-1 h-8 px-2.5 rounded-md border border-input text-xs hover:bg-muted"
           >
             <Plus size={12} /> Agregar
           </button>

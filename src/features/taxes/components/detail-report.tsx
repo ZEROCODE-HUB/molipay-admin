@@ -72,7 +72,7 @@ export function DetailReport({
       label: "Monto",
       render: (i) => (
         <span
-          className={`font-mono tabular-nums font-semibold ${i.monto < 0 ? "text-emerald-700" : ""}`}
+          className={`font-mono tabular-nums font-medium ${i.monto < 0 ? "text-emerald-700" : ""}`}
         >
           {money(i.monto)}
         </span>
@@ -85,8 +85,8 @@ export function DetailReport({
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="sticky top-0 z-10 bg-card border-b px-6 py-4 flex justify-between items-start">
           <div>
-            <h3 className="font-display text-lg font-semibold">
-              {r.impuestoCodigo} · {r.periodo} · {tierLabel(r.tramo)}
+            <h3 className="font-display text-lg font-medium">
+              {r.impuestoCodigo} · {r.periodo} · {tierLabel(r.tramo, r.desde, r.hasta)}
             </h3>
             <p className="text-sm text-muted-foreground">
               {r.archivo} · {versionTxt(r)} · generado {fmtCreacion(r.generadoAt)}

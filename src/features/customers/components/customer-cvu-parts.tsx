@@ -2,7 +2,7 @@ import { Badge } from "@/shared/ui/badge";
 import { type SubaccountKind } from "@/features/customers/subaccounts.supabase";
 import { Wallet } from "lucide-react";
 import { type Column } from "@/shared/ui/data-table";
-import { LEGAJO_TOOLTIP,LegajoCell } from "@/shared/ui/legajo-label";
+import { LEGAJO_TOOLTIP, LegajoCell } from "@/shared/ui/legajo-label";
 import { formatCuit } from "@/features/customers/customers.supabase";
 import { KIND_SUBACCOUNT_META } from "@/features/customers/customer-cvu.rules";
 

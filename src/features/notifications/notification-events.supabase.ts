@@ -2,13 +2,13 @@ import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import { toEventNotification } from "@/infrastructure/supabase/legacy/mappers";
 import type {
-EventNotification,
-EventNotificationInput,
-EventNotificationRow,
-StatusEntrega,
-Page,
-Pagination,
-KindEventNotification,
+  EventNotification,
+  EventNotificationInput,
+  EventNotificationRow,
+  StatusEntrega,
+  Page,
+  Pagination,
+  KindEventNotification,
 } from "@/infrastructure/supabase/legacy/types";
 import { escapeLike } from "@/infrastructure/supabase/query-helpers";
 

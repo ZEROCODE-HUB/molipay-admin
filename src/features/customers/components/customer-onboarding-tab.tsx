@@ -102,19 +102,25 @@ function StepBar({ current }: { current: number }) {
       {REVIEW_STEPS.map((label, i) => (
         <li key={label} className="flex min-w-0 flex-1 items-center gap-1.5">
           <span
-            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
-              i <= current ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
+            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-medium ${
+              i < current
+                ? "bg-emerald-600 text-white"
+                : i === current
+                  ? "bg-primary text-primary-foreground ring-4 ring-primary/15"
+                  : "bg-muted text-muted-foreground"
             }`}
             aria-current={i === current ? "step" : undefined}
           >
             {i < current ? <Check size={13} aria-hidden /> : i + 1}
           </span>
           <span
-            className={`truncate text-xs ${i === current ? "font-semibold" : "text-muted-foreground"}`}
+            className={`truncate text-xs ${i === current ? "font-medium" : "text-muted-foreground"}`}
           >
             {label}
           </span>
-          {i < REVIEW_STEPS.length - 1 && <span className="h-px flex-1 bg-border" />}
+          {i < REVIEW_STEPS.length - 1 && (
+            <span className={`h-px flex-1 ${i < current ? "bg-emerald-600/50" : "bg-border"}`} />
+          )}
         </li>
       ))}
     </ol>
@@ -141,7 +147,7 @@ function ReasonDialog({
       }}
     >
       <label className="block">
-        <span className="mb-1 block text-xs font-semibold">Motivo interno</span>
+        <span className="mb-1 block text-xs font-medium">Motivo interno</span>
         <textarea
           autoFocus
           required
@@ -182,7 +188,7 @@ function IdentityMatch({
     });
   return (
     <div className="rounded-md border border-amber-200 bg-amber-50 p-3 text-xs dark:bg-amber-950/20">
-      <p className="font-semibold">
+      <p className="font-medium">
         Este CUIL ya existe en MoliPay: confirmá si es la misma persona.
       </p>
       <p className="mb-2 text-muted-foreground">La empresa no sabe de esta coincidencia.</p>
@@ -332,12 +338,12 @@ export function CustomerOnboardingTab({
       {review && (
         <div className="space-y-5 text-sm">
           {/* Solicitud: en que paso esta y que hay que hacer */}
-          <section className="space-y-3 rounded-lg border p-4">
+          <section className="space-y-3 rounded-lg border border-border bg-card p-4">
             {step >= 0 && <StepBar current={step} />}
 
             {(!app || app.status === "draft") && !preactivated && (
               <p className="text-sm">
-                <span className="font-semibold">Falta la solicitud de la empresa.</span> No se puede
+                <span className="font-medium">Falta la solicitud de la empresa.</span> No se puede
                 aprobar hasta que termine el alta en el portal y la envíe.
               </p>
             )}
@@ -345,8 +351,8 @@ export function CustomerOnboardingTab({
             {app?.status === "submitted" && (
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p>
-                  <span className="font-semibold">La solicitud está lista para revisar.</span>{" "}
-                  Empezá la revisión para poder aprobarla.
+                  <span className="font-medium">La solicitud está lista para revisar.</span> Empezá
+                  la revisión para poder aprobarla.
                 </p>
                 <ActionButton
                   primary
@@ -365,7 +371,7 @@ export function CustomerOnboardingTab({
               <div className="space-y-3">
                 {blockers.length > 0 ? (
                   <div>
-                    <p className="font-semibold">Para aprobar, falta:</p>
+                    <p className="font-medium">Para aprobar, falta:</p>
                     <ul className="mt-1 list-disc space-y-0.5 pl-5 text-xs">
                       {blockers.map((b) => (
                         <li key={b}>{BLOCKER_LABEL[b] ?? b}</li>
@@ -373,7 +379,7 @@ export function CustomerOnboardingTab({
                     </ul>
                   </div>
                 ) : (
-                  <p className="font-semibold text-emerald-700 dark:text-emerald-400">
+                  <p className="font-medium text-emerald-700 dark:text-emerald-400">
                     Está todo revisado: ya podés aprobar la solicitud.
                   </p>
                 )}
@@ -431,14 +437,14 @@ export function CustomerOnboardingTab({
 
             {app?.status === "changes_requested" && (
               <p>
-                <span className="font-semibold">Se pidieron cambios.</span> Esperando que la empresa
+                <span className="font-medium">Se pidieron cambios.</span> Esperando que la empresa
                 corrija y vuelva a enviar.
               </p>
             )}
 
             {app?.status === "rejected" && (
               <p>
-                <span className="font-semibold">Solicitud rechazada.</span> Motivo interno:{" "}
+                <span className="font-medium">Solicitud rechazada.</span> Motivo interno:{" "}
                 {app.internal_reason ?? "—"}
               </p>
             )}
@@ -446,7 +452,7 @@ export function CustomerOnboardingTab({
             {app?.status === "approved" && !preactivated && (
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p>
-                  <span className="font-semibold">Solicitud aprobada.</span> El siguiente paso es
+                  <span className="font-medium">Solicitud aprobada.</span> El siguiente paso es
                   pasar la cuenta a preactivado.
                 </p>
                 <ActionButton
@@ -471,7 +477,7 @@ export function CustomerOnboardingTab({
 
             {preactivated && app?.status === "approved" && (
               <p>
-                <span className="font-semibold">Cuenta preactivada.</span> Sigue el flujo habitual:
+                <span className="font-medium">Cuenta preactivada.</span> Sigue el flujo habitual:
                 generar el CBU, cargar la comisión y activar.
               </p>
             )}
@@ -488,8 +494,8 @@ export function CustomerOnboardingTab({
 
           {/* Casos abiertos: van arriba porque pueden frenar la cuenta */}
           {review.cases.length > 0 && (
-            <section className="space-y-2 rounded-lg border border-red-200 p-4">
-              <h4 className="font-semibold">Casos de Compliance abiertos</h4>
+            <section className="space-y-2 rounded-lg border border-red-200 bg-red-50/40 p-4">
+              <h4 className="font-medium">Casos de Compliance abiertos</h4>
               {review.cases.map((c) => (
                 <div key={c.id} className="space-y-2 border-t pt-2 first:border-0 first:pt-0">
                   <Badge tone={c.priority === "critical" ? "danger" : "warn"}>
@@ -523,10 +529,10 @@ export function CustomerOnboardingTab({
 
           {/* Empresa */}
           {review.company && (
-            <section className="space-y-3 rounded-lg border p-4">
+            <section className="space-y-3 rounded-lg border border-border bg-card p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h4 className="font-semibold">{review.company.legal_name}</h4>
+                  <h4 className="font-medium">{review.company.legal_name}</h4>
                   <p className="text-xs text-muted-foreground">Datos generales (F.0186)</p>
                 </div>
                 <ActionButton
@@ -564,12 +570,15 @@ export function CustomerOnboardingTab({
 
           {/* Personas */}
           {review.people.map((p) => (
-            <section key={`${p.kind}-${p.id}`} className="space-y-3 rounded-lg border p-4">
+            <section
+              key={`${p.kind}-${p.id}`}
+              className="space-y-3 rounded-lg border border-border bg-card p-4"
+            >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex items-start gap-2.5">
                   <UserRound size={18} className="mt-0.5 text-muted-foreground" aria-hidden />
                   <div>
-                    <h4 className="font-semibold">{personName(p)}</h4>
+                    <h4 className="font-medium">{personName(p)}</h4>
                     <p className="text-xs text-muted-foreground">{personLabel(p)}</p>
                   </div>
                 </div>

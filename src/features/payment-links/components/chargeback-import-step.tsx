@@ -46,7 +46,7 @@ export function ChargebackImportStep({
     <div className="min-h-0 flex-1 flex flex-col">
       <div className="sticky top-0 bg-card border-b px-6 py-4 flex justify-between items-start">
         <div>
-          <h3 className="font-display text-lg font-semibold flex items-center gap-2">
+          <h3 className="font-display text-lg font-medium flex items-center gap-2">
             <Upload size={18} /> Importar reporte de PayWay
           </h3>
           <p className="text-sm text-muted-foreground">
@@ -89,7 +89,7 @@ export function ChargebackImportStep({
               type="button"
               onClick={onDownloadDemo}
               disabled={downloadingDemo}
-              className="w-full h-9 rounded-md border bg-card text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-muted disabled:opacity-50"
+              className="w-full h-9 rounded-md border bg-card text-xs font-medium inline-flex items-center justify-center gap-1.5 hover:bg-muted disabled:opacity-50"
               title="Genera un CSV con los últimos 5 TIDs reales de la DB para probar el importador end-to-end"
             >
               {downloadingDemo ? (

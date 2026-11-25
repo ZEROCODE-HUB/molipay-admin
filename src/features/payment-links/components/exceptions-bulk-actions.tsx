@@ -16,7 +16,7 @@ export function ExceptionsBulkActions({
         <div className="sticky bottom-3 mt-3 z-10">
           <Card className="p-3 flex flex-wrap items-center justify-between gap-2 shadow-lg">
             <div className="text-sm">
-              <span className="font-semibold">{selection.length}</span> seleccionada(s) ·{" "}
+              <span className="font-medium">{selection.length}</span> seleccionada(s) ·{" "}
               <Amount v={selection.reduce((a, r) => a + Number(r.total_neto), 0)} />
               {!mismoKind && (
                 <span className="ml-2 text-xs text-red-700">

@@ -51,7 +51,7 @@ export function BroadcastDialog({
       onClose={onClose}
       size="lg"
       title="Nuevo mensaje de difusión"
-      description="El mensaje queda registrado como pendiente: el envío todavía no está conectado."
+      description="El mensaje queda registrado como pendiente: el envío todavía no está conectado"
       onSubmit={submit}
       submitLabel="Registrar mensaje"
       isSubmitting={isSubmitting}
@@ -97,7 +97,7 @@ export function BroadcastDialog({
             maxLength={4000}
             onChange={(e) => set("message", e.target.value)}
             rows={4}
-            placeholder="Escribí el mensaje de difusión..."
+            placeholder="Escribí el mensaje de difusión"
             className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring/40"
           />
         </div>

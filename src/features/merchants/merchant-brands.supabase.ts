@@ -1,9 +1,9 @@
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import type {
-MerchantBrand,
-MerchantBrandStatus,
-MerchantBrandRow,
+  MerchantBrand,
+  MerchantBrandStatus,
+  MerchantBrandRow,
 } from "@/infrastructure/supabase/legacy/types";
 
 const COLUMNS =

@@ -15,16 +15,16 @@ export function ReconciliationIds({
   return (
     <div className="grid lg:grid-cols-[1.35fr_0.65fr] gap-4">
       <Card className="p-4">
-        <h4 className="font-display text-[11px] font-semibold uppercase tracking-widest text-muted-foreground mb-3">
+        <h4 className="font-display text-[11px] font-medium text-muted-foreground mb-3">
           IDs resumidos
         </h4>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <div className="text-[11px] font-semibold text-muted-foreground mb-1.5">
+            <div className="text-[11px] font-medium text-muted-foreground mb-1.5">
               Depósitos (CREDITO)
             </div>
             {summary.idsDepositosNoEncontrados.length === 0 ? (
-              <span className="inline-flex rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+              <span className="inline-flex rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                 Sin IDs
               </span>
             ) : (
@@ -46,11 +46,11 @@ export function ReconciliationIds({
             )}
           </div>
           <div>
-            <div className="text-[11px] font-semibold text-muted-foreground mb-1.5">
+            <div className="text-[11px] font-medium text-muted-foreground mb-1.5">
               Retiros (DEBITO)
             </div>
             {summary.idsRetirosNoEncontrados.length === 0 ? (
-              <span className="inline-flex rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+              <span className="inline-flex rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                 Sin IDs
               </span>
             ) : (
@@ -76,7 +76,7 @@ export function ReconciliationIds({
 
       <Card className="p-4 flex flex-col justify-between">
         <div>
-          <h4 className="font-display text-[11px] font-semibold uppercase tracking-widest text-muted-foreground mb-2">
+          <h4 className="font-display text-[11px] font-medium text-muted-foreground mb-2">
             Análisis
           </h4>
           <p className="font-mono text-xs font-medium tabular-nums">{dateAnalysis}</p>

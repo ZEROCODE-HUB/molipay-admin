@@ -1,6 +1,6 @@
-import { keepPreviousData,useQuery } from "@tanstack/react-query";
-import { listMovements,type MovementFilters } from "@/features/movements/movements.supabase";
-import type { Movement,Page } from "@/infrastructure/supabase/legacy/types";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { listMovements, type MovementFilters } from "@/features/movements/movements.supabase";
+import type { Movement, Page } from "@/infrastructure/supabase/legacy/types";
 import { useRealtimeInvalidation } from "@/infrastructure/supabase/use-realtime-invalidation";
 
 export function useMovements(filters: MovementFilters) {

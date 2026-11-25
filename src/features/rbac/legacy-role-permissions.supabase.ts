@@ -1,12 +1,12 @@
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import type {
-StatusMovement,
-StatusMovementRow,
-StatusByKind,
-StatusByKindRow,
-Page,
-Pagination,
+  StatusMovement,
+  StatusMovementRow,
+  StatusByKind,
+  StatusByKindRow,
+  Page,
+  Pagination,
 } from "@/infrastructure/supabase/legacy/types";
 
 // --- estados de movimiento ------------------------------------------------

@@ -1,16 +1,16 @@
-import { useMemo,useState } from "react";
+import { useMemo, useState } from "react";
 import { Badge } from "@/shared/ui/badge";
-import type { SecurityEvent,SecurityEventFilters } from "./activity.types";
-import { useSecurityEventTypes,useSecurityEvents } from "./activity.hooks";
+import type { SecurityEvent, SecurityEventFilters } from "./activity.types";
+import { useSecurityEventTypes, useSecurityEvents } from "./activity.hooks";
 import { type ActivityColumn } from "./activity-ui";
 import { formatDateTime } from "@/shared/lib/format";
 import {
-EMPTY_FILTERS,
-OUTCOME,
-SEVERITY,
-actorLabel,
-ACTOR_TYPE_LABELS,
-targetLabel,
+  EMPTY_FILTERS,
+  OUTCOME,
+  SEVERITY,
+  actorLabel,
+  ACTOR_TYPE_LABELS,
+  targetLabel,
 } from "@/features/activity/security-events-tab.rules";
 
 /** Estado y acciones de SecurityEventsTab: el componente solo dibuja. */

@@ -1,5 +1,4 @@
 import { StatusMessage } from "@/shared/ui/status-message";
-import { LoadingBlock } from "@/shared/ui/loading-block";
 import { usePaymentLinksPage } from "@/features/payment-links/components/use-payment-links-page";
 import { PermissionGuard } from "@/features/rbac/access-gate";
 import { PageHeader } from "@/shared/ui/page-header";
@@ -40,14 +39,12 @@ export function PaymentLinksPage() {
     <PermissionGuard recurso="comercios">
       <PageHeader
         title="Links de Pago"
-        description="Links gestionados por MoliPay. PayWay crea en Pendiente; Admin gestiona ciclo completo (ver detalle para método/tarjeta/cuotas)."
+        description="Links gestionados por MoliPay, con su método, tarjeta y cuotas en el detalle"
       />
-      {isLoading ? (
-        <LoadingBlock label="Cargando enlaces…" />
-      ) : isError ? (
+      {isError ? (
         <StatusMessage kind="error" message={err?.message ?? "Error"} onRetry={() => refetch()} />
-      ) : rows.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border bg-card px-6 py-12 text-sm text-muted-foreground">
+      ) : !isLoading && rows.length === 0 ? (
+        <div className="flex flex-col items-center gap-3 rounded-lg border bg-card px-6 py-12 text-sm text-muted-foreground">
           <Inbox size={28} />
           <p>No hay enlaces de pago.</p>
           <p className="text-xs">
@@ -57,6 +54,8 @@ export function PaymentLinksPage() {
       ) : (
         <>
           <DataTable
+            loading={isLoading}
+            refreshing={isFetching && !isLoading}
             columns={columns}
             data={rows}
             keyExtractor={(r) => r.id}

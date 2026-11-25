@@ -1,7 +1,7 @@
-import { keepPreviousData,queryOptions } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { STALE } from "@/app/query-client";
 import { privateScope } from "@/shared/lib/query-scope";
-import { getIntegrationDetail,listEndpoints,listIntegrations } from "./external-apis.supabase";
+import { getIntegrationDetail, listEndpoints, listIntegrations } from "./external-apis.supabase";
 import type { ApiEndpointFilters } from "./external-apis.types";
 
 export const externalApiKeys = {

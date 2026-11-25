@@ -1,7 +1,7 @@
 import { AppError } from "@/shared/lib/errors";
 import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
-import type { Page,Pagination } from "@/infrastructure/supabase/legacy/types";
+import type { Page, Pagination } from "@/infrastructure/supabase/legacy/types";
 import { alertAttachmentsStorage } from "@/app/dependencies";
 
 // Alertas y bloqueos (vistas v_alerts / v_account_blocks). Las escrituras van

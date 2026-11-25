@@ -39,7 +39,7 @@ export function Amount({
   const n = Number(v ?? 0);
   return (
     <span
-      className={`font-mono tabular-nums whitespace-nowrap ${n < 0 ? "text-red-600" : ""} ${strong ? "font-semibold" : ""} ${className}`}
+      className={`font-mono tabular-nums whitespace-nowrap ${n < 0 ? "text-red-600" : ""} ${strong ? "font-medium" : ""} ${className}`}
     >
       {fmt(n)}
     </span>
@@ -125,11 +125,11 @@ export function Kpi({
           : "";
   const inner = (
     <>
-      <div className="text-[11px] uppercase tracking-wide text-muted-foreground flex items-center gap-1">
+      <div className="text-[11px] text-muted-foreground flex items-center gap-1">
         {label}
         {hint && <HeaderHint title={label} text={hint} />}
       </div>
-      <div className="font-mono text-lg font-semibold mt-1 tabular-nums">{value}</div>
+      <div className="font-mono text-lg font-medium mt-1 tabular-nums">{value}</div>
       {sub && <div className="text-[11px] text-muted-foreground mt-0.5">{sub}</div>}
     </>
   );
@@ -263,7 +263,7 @@ function RowExtracto({
   return (
     <tr
       className={
-        sub ? "border-t bg-muted/30 font-semibold" : "border-t border-dashed first:border-t-0"
+        sub ? "border-t bg-muted/30 font-medium" : "border-t border-dashed first:border-t-0"
       }
     >
       <td className={`py-2 pl-4 pr-2 align-top ${sub ? "" : "pl-6"}`}>
@@ -296,7 +296,7 @@ function SectionExtracto({ letra, titulo: title }: { letra: string; titulo: stri
     <tr className="border-t-2 border-border">
       <td
         colSpan={4}
-        className="bg-muted/50 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
+        className="bg-muted/50 px-4 py-1.5 text-[11px] font-medium text-muted-foreground"
       >
         {letra}. {title}
       </td>
@@ -339,25 +339,19 @@ export function ExtractoSettlement({ d }: { d: DataSettlement }) {
       {/* Resumen */}
       <div className="grid grid-cols-3 divide-x rounded-lg border">
         <div className="px-4 py-3">
-          <div className="text-[11px] uppercase tracking-wider text-muted-foreground">
-            Importe bruto
-          </div>
+          <div className="text-[11px] text-muted-foreground">Importe bruto</div>
           <div className="mt-1 font-mono text-lg tabular-nums">{fmt(d.bruto)}</div>
         </div>
         <div className="px-4 py-3">
-          <div className="text-[11px] uppercase tracking-wider text-muted-foreground">
-            Total deducciones
-          </div>
+          <div className="text-[11px] text-muted-foreground">Total deducciones</div>
           <div className="mt-1 font-mono text-lg tabular-nums">
             {amountTxt(-Math.max(deducciones, 0))}
           </div>
         </div>
         <div className="bg-muted/40 px-4 py-3">
-          <div className="text-[11px] uppercase tracking-wider text-muted-foreground">
-            {labelNet}
-          </div>
+          <div className="text-[11px] text-muted-foreground">{labelNet}</div>
           <div
-            className={`mt-1 font-mono text-lg font-semibold tabular-nums ${d.neto < 0 ? "text-red-700" : ""}`}
+            className={`mt-1 font-mono text-lg font-medium tabular-nums ${d.neto < 0 ? "text-red-700" : ""}`}
           >
             {fmt(d.neto)}
           </div>
@@ -375,11 +369,11 @@ export function ExtractoSettlement({ d }: { d: DataSettlement }) {
       <div className="overflow-x-auto rounded-lg border">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-[11px] uppercase tracking-wider text-muted-foreground">
-              <th className="py-2 pl-4 pr-2 text-left font-medium">Concepto</th>
-              <th className="py-2 px-2 text-right font-medium">Base de cálculo</th>
-              <th className="py-2 px-2 text-right font-medium">Alícuota</th>
-              <th className="py-2 pl-2 pr-4 text-right font-medium">Importe (ARS)</th>
+            <tr className="text-[11px]">
+              <th className="py-2 pl-4 pr-2 text-left">Concepto</th>
+              <th className="py-2 px-2 text-right">Base de cálculo</th>
+              <th className="py-2 px-2 text-right">Alícuota</th>
+              <th className="py-2 pl-2 pr-4 text-right">Importe (ARS)</th>
             </tr>
           </thead>
           <tbody>
@@ -499,11 +493,11 @@ export function ExtractoSettlement({ d }: { d: DataSettlement }) {
             )}
 
             <tr className="border-t-2 border-foreground/40">
-              <td className="py-3 pl-4 pr-2 font-semibold" colSpan={3}>
+              <td className="py-3 pl-4 pr-2 font-medium" colSpan={3}>
                 {labelNet}
               </td>
               <td
-                className={`py-3 pl-2 pr-4 text-right font-mono text-base font-bold tabular-nums ${d.neto < 0 ? "text-red-700" : ""}`}
+                className={`py-3 pl-2 pr-4 text-right font-mono text-base font-medium tabular-nums ${d.neto < 0 ? "text-red-700" : ""}`}
               >
                 {fmt(d.neto)}
               </td>
@@ -521,7 +515,7 @@ export function ExtractoSettlement({ d }: { d: DataSettlement }) {
           </li>
         ) : (
           <li>
-            Fuente: archivo de liquidación de Payway{d.archivo ? ` (${d.archivo})` : ""}.{" "}
+            Fuente: archivo de liquidacion de Payway{d.archivo ? ` (${d.archivo})` : ""}.{" "}
             {d.conciliado != null &&
               (d.conciliado
                 ? "Conciliado con la cuenta recaudadora."

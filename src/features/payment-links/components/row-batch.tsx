@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Amount, errMsg } from "@/features/payment-links/components/credits-common";
 import { formatDateTime } from "@/shared/lib/format";
 import { STATUSES_DAY } from "@/features/payment-links/credit-calendar.rules";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 export function RowBatch({
   l,
@@ -31,7 +32,7 @@ export function RowBatch({
         <td className="px-4 py-1.5">{l.bandera}</td>
         <td className="px-4 py-1.5 font-mono text-xs">
           {l.codigo}
-          {l.legacy && <span className="ml-1 text-[10px] text-muted-foreground">(histórico)</span>}
+          {l.legacy && <span className="ml-1 text-[11px] text-muted-foreground">(histórico)</span>}
         </td>
         <td className="px-4 py-1.5 text-right font-mono">{l.cantidad_operaciones}</td>
         <td className="px-4 py-1.5 text-right">
@@ -41,12 +42,12 @@ export function RowBatch({
           <Amount v={l.neto} strong />
         </td>
         <td className="px-4 py-1.5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium">
             <span className={`h-2 w-2 rounded-full ${e.color}`} />
             <span className={e.texto}>{e.singular}</span>
           </span>
           {l.estado === "Pendiente" && l.motivo && (
-            <div className="text-[10px] text-muted-foreground">{l.motivo}</div>
+            <div className="text-[11px] text-muted-foreground">{l.motivo}</div>
           )}
         </td>
         <td className="px-4 py-1.5 whitespace-nowrap text-right">
@@ -70,7 +71,7 @@ export function RowBatch({
         <tr className="bg-muted/20">
           <td colSpan={7} className="px-4 py-2">
             {sales.isLoading ? (
-              <p className="text-xs text-muted-foreground">Cargando operaciones…</p>
+              <LoadingLines label="Cargando operaciones…" />
             ) : sales.isError ? (
               <p className="text-xs text-red-700">{errMsg(sales.error)}</p>
             ) : (sales.data ?? []).length === 0 ? (
@@ -80,7 +81,7 @@ export function RowBatch({
             ) : (
               <table className="w-full text-xs">
                 <thead className="text-muted-foreground">
-                  <tr className="text-left">
+                  <tr className="">
                     <th className="py-1 pr-3">Fecha de venta</th>
                     <th className="py-1 pr-3">Operación</th>
                     <th className="py-1 pr-3">Cuotas</th>

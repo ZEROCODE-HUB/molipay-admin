@@ -1,5 +1,5 @@
 import { listAdvanceMerchants } from "@/features/payment-links/advances.supabase";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { type Advance, type StatusAdvance } from "@/infrastructure/supabase/legacy/types";
@@ -35,6 +35,7 @@ export function useAdvancesPage() {
   const advanceFromUrl = search?.adelanto;
 
   const { data, isLoading, isError, error, refetch } = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: ["adelantos", page, pageSize, statusFilter],
     queryFn: () =>
       listAdvances({
@@ -96,8 +97,8 @@ export function useAdvancesPage() {
       operacion: a.operacion
         ? `${a.operacion.bandera ?? "Tarjeta"} · ${a.operacion.referencia} · ${formatMoney(a.operacion.monto)}`
         : "Anterior (sin operación)",
-      plazoSolicitado: `${a.plazoAdelantadoDias} días`,
-      plazoContractual: `${a.plazoOriginalDias} días`,
+      plazoSolicitado: `${a.plazoAdelantadoDias} dias`,
+      plazoContractual: `${a.plazoOriginalDias} dias`,
       comision: a.tasaInteresPct != null ? `${a.tasaInteresPct}%` : "Pendiente",
       tasaEfectiva: a.netoARecibir != null ? `Neto ${formatMoney(a.netoARecibir)}` : undefined,
       estado: a.estado,
@@ -196,7 +197,7 @@ export function useAdvancesPage() {
       key: "id",
       label: "Solicitud",
       filterable: true,
-      render: (r) => <span className="font-mono text-xs font-semibold">{r.id}</span>,
+      render: (r) => <span className="font-mono text-xs font-medium">{r.id}</span>,
     },
     {
       key: "comercio",
@@ -204,7 +205,7 @@ export function useAdvancesPage() {
       filterable: true,
       render: (r) => (
         <div>
-          <div className="font-semibold text-sm truncate max-w-[200px]">{r.comercio}</div>
+          <div className="font-medium text-sm truncate max-w-[200px]">{r.comercio}</div>
           <div className="font-mono text-xs text-muted-foreground">{r.legajo}</div>
         </div>
       ),
@@ -213,14 +214,14 @@ export function useAdvancesPage() {
       key: "importeSolicitado",
       label: "Importe",
       render: (r) => (
-        <span className="font-mono tabular-nums font-semibold">
+        <span className="font-mono tabular-nums font-medium">
           {formatMoney(r.importeSolicitado)}
         </span>
       ),
     },
     {
       key: "operacion",
-      label: "Operación",
+      label: "Operacion",
       minWidth: 180,
       render: (r) => <span className="text-xs">{r.operacion}</span>,
     },
@@ -229,7 +230,7 @@ export function useAdvancesPage() {
       label: "Plazo",
       render: (r) => (
         <div>
-          <div className="font-semibold text-sm">{r.plazoSolicitado}</div>
+          <div className="font-medium text-sm">{r.plazoSolicitado}</div>
           <div className="text-xs text-muted-foreground">{r.plazoContractual}</div>
         </div>
       ),
@@ -239,7 +240,7 @@ export function useAdvancesPage() {
       label: "Tasa / neto",
       render: (r) => (
         <div>
-          <div className="font-semibold text-sm">{r.comision}</div>
+          <div className="font-medium text-sm">{r.comision}</div>
           <div className="text-xs text-muted-foreground">{r.tasaEfectiva ?? "—"}</div>
         </div>
       ),

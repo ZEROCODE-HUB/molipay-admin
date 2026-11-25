@@ -1,10 +1,11 @@
 import { Card } from "@/shared/ui/card";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
-import { Plus,Trash2 } from "lucide-react";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
+import { Plus, Trash2 } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
 import { formatPct } from "@/features/merchants/merchants.rules";
 
 import type { BrandsSectionVm } from "./use-brands-section";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 export function BrandInstallmentsCard({
   installmentsBrand,
@@ -34,7 +35,7 @@ export function BrandInstallmentsCard({
         <Card className="p-5 mt-4">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h4 className="font-display text-sm font-semibold">
+              <h4 className="font-display text-sm font-medium">
                 Cuotas de {installmentsBrand.bandera} (TEM por cuota)
               </h4>
               <p className="text-xs text-muted-foreground">
@@ -64,7 +65,7 @@ export function BrandInstallmentsCard({
             </div>
           </div>
           {installmentsLoading ? (
-            <p className="text-sm text-muted-foreground">Cargando cuotas…</p>
+            <LoadingLines label="Cargando cuotas…" />
           ) : installments.length === 0 ? (
             <p className="text-sm text-muted-foreground border border-dashed rounded-lg py-6 text-center">
               Sin cuotas configuradas. Agregá la primera.
@@ -72,17 +73,17 @@ export function BrandInstallmentsCard({
           ) : (
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b bg-muted/50 text-left">
-                  <th className="px-3 py-2 font-display font-semibold">Cuotas</th>
-                  <th className="px-3 py-2 font-display font-semibold text-right">TEM (%)</th>
-                  <th className="px-3 py-2 font-display font-semibold">Estado</th>
-                  <th className="px-3 py-2 font-display font-semibold text-right">Acciones</th>
+                <tr className="border-b bg-muted/50">
+                  <th className="px-3 py-2">Cuotas</th>
+                  <th className="px-3 py-2 text-right">TEM (%)</th>
+                  <th className="px-3 py-2">Estado</th>
+                  <th className="px-3 py-2 text-right">Acciones</th>
                 </tr>
               </thead>
               <tbody>
                 {installments.map((c) => (
                   <tr key={c.id} className="border-b last:border-0">
-                    <td className="px-3 py-2 font-mono font-semibold">{c.cuotas}x</td>
+                    <td className="px-3 py-2 font-mono font-medium">{c.cuotas}x</td>
                     <td className="px-3 py-2 text-right font-mono">{formatPct(c.tasaMensual)}</td>
                     <td className="px-3 py-2">
                       <Badge tone={c.estado === "Activo" ? "success" : "neutral"}>{c.estado}</Badge>

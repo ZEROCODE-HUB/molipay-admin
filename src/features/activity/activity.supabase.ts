@@ -3,19 +3,19 @@ import { toAppError } from "@/infrastructure/supabase/errors";
 import { callRpc } from "@/infrastructure/supabase/rpc";
 import { parseEnum } from "@/shared/lib/enum";
 import {
-RBAC_AUDIT_OPERATIONS,
-SECURITY_ACTOR_TYPES,
-SECURITY_EVENT_CATEGORIES,
-SECURITY_EVENT_OUTCOMES,
-SECURITY_EVENT_SEVERITIES,
-type Page,
-type RbacAuditCursor,
-type RbacAuditEntry,
-type RbacAuditFilters,
-type SecurityEvent,
-type SecurityEventCursor,
-type SecurityEventFilters,
-type SecurityEventType,
+  RBAC_AUDIT_OPERATIONS,
+  SECURITY_ACTOR_TYPES,
+  SECURITY_EVENT_CATEGORIES,
+  SECURITY_EVENT_OUTCOMES,
+  SECURITY_EVENT_SEVERITIES,
+  type Page,
+  type RbacAuditCursor,
+  type RbacAuditEntry,
+  type RbacAuditFilters,
+  type SecurityEvent,
+  type SecurityEventCursor,
+  type SecurityEventFilters,
+  type SecurityEventType,
 } from "./activity.types";
 
 /*

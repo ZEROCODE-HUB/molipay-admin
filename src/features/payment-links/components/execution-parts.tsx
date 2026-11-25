@@ -14,7 +14,7 @@ export function Steps({ paso: step }: { paso: Step }) {
         return (
           <li key={n} className="flex items-center gap-2">
             <span
-              className={`flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-semibold ${
+              className={`flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-medium ${
                 k === step
                   ? "bg-primary text-primary-foreground border-primary"
                   : k < step
@@ -24,7 +24,7 @@ export function Steps({ paso: step }: { paso: Step }) {
             >
               {k}
             </span>
-            <span className={k === step ? "font-semibold" : "text-muted-foreground"}>{n}</span>
+            <span className={k === step ? "font-medium" : "text-muted-foreground"}>{n}</span>
             {k < 4 && <span className="text-muted-foreground">›</span>}
           </li>
         );

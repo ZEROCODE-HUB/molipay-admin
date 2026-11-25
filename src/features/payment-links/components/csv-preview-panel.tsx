@@ -23,25 +23,23 @@ export function CsvPreviewPanel({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             <div className="rounded-lg border p-2">
               <div className="text-muted-foreground">Con importe</div>
-              <div className="font-mono font-semibold">{t.con_importe}</div>
+              <div className="font-mono font-medium">{t.con_importe}</div>
             </div>
             <div className="rounded-lg border p-2">
               <div className="text-muted-foreground">Excepciones</div>
-              <div
-                className={`font-mono font-semibold ${t.excepciones > 0 ? "text-amber-700" : ""}`}
-              >
+              <div className={`font-mono font-medium ${t.excepciones > 0 ? "text-amber-700" : ""}`}>
                 {t.excepciones}
               </div>
             </div>
             <div className="rounded-lg border p-2">
               <div className="text-muted-foreground">Errores</div>
-              <div className={`font-mono font-semibold ${t.errores > 0 ? "text-red-600" : ""}`}>
+              <div className={`font-mono font-medium ${t.errores > 0 ? "text-red-600" : ""}`}>
                 {t.errores}
               </div>
             </div>
             <div className="rounded-lg border p-2">
               <div className="text-muted-foreground">Neto del archivo</div>
-              <div className="font-mono font-semibold">{formatMoney(t.neto ?? 0)}</div>
+              <div className="font-mono font-medium">{formatMoney(t.neto ?? 0)}</div>
             </div>
           </div>
 
@@ -72,15 +70,15 @@ export function CsvPreviewPanel({
           <div className="overflow-x-auto max-h-80 overflow-y-auto border rounded-lg">
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-muted/60 border-b">
-                <tr className="text-left text-muted-foreground">
-                  <th className="px-2.5 py-2 font-medium">Fila</th>
-                  <th className="px-2.5 py-2 font-medium">Fecha</th>
-                  <th className="px-2.5 py-2 font-medium">Marca</th>
-                  <th className="px-2.5 py-2 font-medium">Establecimiento</th>
-                  <th className="px-2.5 py-2 font-medium">Comercio</th>
-                  <th className="px-2.5 py-2 font-medium text-right">Bruto CSV</th>
-                  <th className="px-2.5 py-2 font-medium text-right">Neto CSV</th>
-                  <th className="px-2.5 py-2 font-medium">Resultado</th>
+                <tr className="">
+                  <th className="px-2.5 py-2">Fila</th>
+                  <th className="px-2.5 py-2">Fecha</th>
+                  <th className="px-2.5 py-2">Marca</th>
+                  <th className="px-2.5 py-2">Establecimiento</th>
+                  <th className="px-2.5 py-2">Comercio</th>
+                  <th className="px-2.5 py-2 text-right">Bruto CSV</th>
+                  <th className="px-2.5 py-2 text-right">Neto CSV</th>
+                  <th className="px-2.5 py-2">Resultado</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
@@ -106,10 +104,10 @@ export function CsvPreviewPanel({
                     <td className="px-2.5 py-1.5">
                       <Badge tone={RESULT[r.resultado].tone}>{RESULT[r.resultado].texto}</Badge>
                       {r.motivo && (
-                        <div className="text-[10px] text-muted-foreground mt-0.5">{r.motivo}</div>
+                        <div className="text-[11px] text-muted-foreground mt-0.5">{r.motivo}</div>
                       )}
                       {r.advertencias.includes("posible_duplicado") && (
-                        <div className="text-[10px] text-amber-700">Posible duplicado</div>
+                        <div className="text-[11px] text-amber-700">Posible duplicado</div>
                       )}
                     </td>
                   </tr>

@@ -33,7 +33,7 @@ const DEFS: Def[] = [
     titulo: "Cierre de lote",
     tipo: "pct",
     sufijo: "%",
-    ayuda: "Comisión por cierre de lote, IVA incluido. Se cobra al acreditar.",
+    ayuda: "Comision por cierre de lote, IVA incluido. Se cobra al acreditar.",
   },
   {
     clave: "iva_sobre_tasa_molipay_pct",
@@ -79,8 +79,8 @@ const DEFS: Def[] = [
     clave: "adelanto_antiguedad_min_dias",
     titulo: "Antigüedad mínima para adelantos",
     tipo: "entero",
-    sufijo: "días",
-    ayuda: "Días desde el alta del comercio para poder pedir un adelanto.",
+    sufijo: "dias",
+    ayuda: "Dias desde el alta del comercio para poder pedir un adelanto.",
   },
   {
     clave: "bloquear_retiros_con_deuda",
@@ -111,7 +111,7 @@ export function ParametersPage() {
     <PermissionGuard recurso="comercios">
       <PageHeader
         title="Parámetros de acreditación"
-        description="Valores que usa el cálculo de cada lote. Un cambio afecta a los lotes que todavía no se acreditaron; los acreditados conservan el valor con el que se calcularon."
+        description="Valores del cálculo de cada lote; un cambio afecta solo a los lotes sin acreditar"
       />
       {q.isError ? (
         <Card className="text-sm text-red-700">{errMsg(q.error)}</Card>
@@ -123,7 +123,7 @@ export function ParametersPage() {
         </div>
       )}
       <Card className="mt-6">
-        <h3 className="text-sm font-semibold mb-2">Historial de cambios</h3>
+        <h3 className="text-sm font-medium mb-2">Historial de cambios</h3>
         {(hist.data ?? []).length === 0 ? (
           <p className="text-sm text-muted-foreground">
             {hist.isError ? errMsg(hist.error) : "Sin cambios registrados."}
@@ -131,7 +131,7 @@ export function ParametersPage() {
         ) : (
           <table className="w-full text-sm">
             <thead className="text-xs text-muted-foreground">
-              <tr className="text-left">
+              <tr className="">
                 <th className="py-1.5 pr-3">Fecha</th>
                 <th className="py-1.5 pr-3">Parámetro</th>
                 <th className="py-1.5 pr-3">Antes</th>
@@ -222,7 +222,7 @@ function ParameterCard({ def, p, puede: can }: { def: Def; p?: ParameterCredit; 
   return (
     <Card className="space-y-2">
       <div>
-        <div className="text-sm font-semibold">{def.titulo}</div>
+        <div className="text-sm font-medium">{def.titulo}</div>
         <p className="text-xs text-muted-foreground">{def.ayuda}</p>
       </div>
       {!p ? (

@@ -1,14 +1,14 @@
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { useCustomersForSelect } from "@/features/merchants/merchants.hooks";
 import { useQuery } from "@tanstack/react-query";
 import { listSubaccounts } from "@/features/customers/subaccounts.supabase";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
 import { Search } from "lucide-react";
 import {
-type KindOperation,
-type ModalidadFee,
-type StatusFee,
+  type KindOperation,
+  type ModalidadFee,
+  type StatusFee,
 } from "@/infrastructure/supabase/legacy/types";
 import { type FeeDraft } from "@/features/customers/customer-fees.types";
 import { KINDS_FEE_USERS } from "@/features/customers/customer-fees.rules";
@@ -57,7 +57,7 @@ export function FeeFormFields({
             }}
             onFocus={() => setOpen(true)}
             onBlur={() => setTimeout(() => setOpen(false), 150)}
-            placeholder="Buscar por email, legajo o nombre..."
+            placeholder="Buscar por email, legajo o nombre"
             className="pl-9"
             autoComplete="off"
           />
@@ -81,7 +81,7 @@ export function FeeFormFields({
                   } as FeeDraft);
                   setOpen(false);
                 }}
-                className="w-full text-left px-3 py-2 text-sm hover:bg-accent flex flex-col"
+                className="w-full text-left px-3 py-2 text-sm hover:bg-muted flex flex-col"
               >
                 <span className="font-medium">{c.correo}</span>
                 <span className="text-xs text-muted-foreground font-mono">
@@ -105,7 +105,9 @@ export function FeeFormFields({
           disabled={!draft.legajo}
         >
           <option value="">
-            {draft.legajo ? "Toda la cuenta (respaldo del cliente)" : "Elegí primero un cliente…"}
+            {draft.legajo
+              ? "General: todos sus CVU sin comisión propia"
+              : "Elegí primero un cliente…"}
           </option>
           {(subaccounts ?? []).map((s) => (
             <option key={s.id} value={s.id}>
@@ -230,7 +232,7 @@ export function FeeFormFields({
           className="w-full h-24 px-3 py-2 rounded-md border border-input bg-card text-sm outline-none focus:ring-2 focus:ring-ring/40 focus:border-ring resize-none"
           value={draft.descripcion}
           onChange={(e) => onChange({ ...draft, descripcion: e.target.value })}
-          placeholder="Detalle de la comisión..."
+          placeholder="Detalle de la comisión"
         />
       </div>
     </>

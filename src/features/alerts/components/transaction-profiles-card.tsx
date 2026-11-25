@@ -35,7 +35,7 @@ export function ProfilesTransaccionalesCard() {
     <div className="bg-card border rounded-lg p-6 mt-6">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <h3 className="font-display text-sm font-semibold text-foreground">
+          <h3 className="font-display text-sm font-medium text-foreground">
             Perfil transaccional esperado por cliente
           </h3>
           <p className="text-xs text-muted-foreground mt-0.5">

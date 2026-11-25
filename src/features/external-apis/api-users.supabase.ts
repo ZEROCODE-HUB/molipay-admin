@@ -2,12 +2,12 @@ import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import { toApiUser } from "@/infrastructure/supabase/legacy/mappers";
 import type {
-ApiUser,
-ApiUserInput,
-ApiUserRow,
-StatusApiUser,
-Page,
-Pagination,
+  ApiUser,
+  ApiUserInput,
+  ApiUserRow,
+  StatusApiUser,
+  Page,
+  Pagination,
 } from "@/infrastructure/supabase/legacy/types";
 import { escapeLike } from "@/infrastructure/supabase/query-helpers";
 

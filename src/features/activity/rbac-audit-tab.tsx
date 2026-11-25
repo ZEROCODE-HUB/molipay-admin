@@ -1,22 +1,22 @@
 import { useRbacAuditTab } from "@/features/activity/use-rbac-audit-tab";
-import { ActivityTable,DetailRow,FilterField,JsonBlock } from "@/features/activity/activity-ui";
+import { ActivityTable, DetailRow, FilterField, JsonBlock } from "@/features/activity/activity-ui";
 import { SELECT_CLASS } from "@/features/activity/activity-styles";
 import { type RbacAuditTable } from "@/features/activity/activity.types";
 import { Input } from "@/shared/ui/form-controls";
 import { BtnOutline } from "@/shared/ui/button";
-import { RefreshCw,X } from "lucide-react";
+import { RefreshCw, X } from "lucide-react";
 import { ModalDialog } from "@/shared/ui/modal-dialog";
 import { formatDateTime } from "@/shared/lib/format";
 import {
-EMPTY_FILTERS,
-TABLE_OPTIONS,
-actorLabel,
-errorMessage,
-list,
-roleName,
-str,
+  EMPTY_FILTERS,
+  TABLE_OPTIONS,
+  actorLabel,
+  errorMessage,
+  list,
+  roleName,
+  str,
 } from "./rbac-audit-tab.rules";
-import { FieldChanges,PermissionList } from "./rbac-audit-tab-parts";
+import { FieldChanges, PermissionList } from "./rbac-audit-tab-parts";
 
 export function RbacAuditTab() {
   const vm = useRbacAuditTab();
@@ -133,7 +133,7 @@ export function RbacAuditTab() {
             <FieldChanges entry={detail} fields={detailFields} />
           ) : (
             <div className="mt-4">
-              <div className="mb-1.5 text-xs font-semibold text-muted-foreground">Datos</div>
+              <div className="mb-1.5 text-xs font-medium text-muted-foreground">Datos</div>
               <JsonBlock value={detail.after ?? detail.before} />
             </div>
           )}

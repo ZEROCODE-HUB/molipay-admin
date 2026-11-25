@@ -80,7 +80,7 @@ export function FilingStatusControls({
               {r.acusePath && (
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+                  className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
                   onClick={() => void openReceipt()}
                 >
                   Ver acuse <ExternalLink size={12} />

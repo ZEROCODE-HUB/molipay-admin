@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { Badge } from "@/shared/ui/badge";
 import { type Column } from "@/shared/ui/data-table";
 import { Amount, date } from "@/features/payment-links/components/credits-common";
@@ -24,6 +24,7 @@ export function useExceptionsPage() {
   const [dialog, setDialog] = useState<{ accion: Action; ids: string[] } | null>(null);
 
   const q = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: [...QK_ACRED, "excepciones", status],
     queryFn: () => listExcepciones({ estado: status }),
   });
@@ -95,7 +96,7 @@ export function useExceptionsPage() {
             {KIND_EXCEPCION_LABEL[r.tipo] ?? r.tipo}
           </Badge>
           {r.motivo_excepcion && (
-            <div className="text-[10px] text-muted-foreground mt-0.5">{r.motivo_excepcion}</div>
+            <div className="text-[11px] text-muted-foreground mt-0.5">{r.motivo_excepcion}</div>
           )}
         </div>
       ),
@@ -108,7 +109,7 @@ export function useExceptionsPage() {
     {
       key: "antiguedad",
       label: "Antigüedad",
-      hint: "Días hábiles desde la fecha de pago.",
+      hint: "Dias hábiles desde la fecha de pago.",
       render: (r) => <span className="font-mono text-xs">{daysHabiles(r.fecha)} d</span>,
     },
     {

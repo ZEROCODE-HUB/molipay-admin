@@ -48,9 +48,7 @@ export function AdvanceManagementSection({
     <>
       {!readOnly && (
         <Card className="p-4 space-y-3">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Gestión (Admin)
-          </h4>
+          <h4 className="font-display text-sm font-medium text-foreground">Gestión (Admin)</h4>
 
           {a.estado === "Aprobado" && (
             <p className="text-sm text-muted-foreground">
@@ -94,13 +92,13 @@ export function AdvanceManagementSection({
                 <div className="text-[11px] text-muted-foreground mt-1 flex items-center gap-3">
                   <span>
                     Descuento:{" "}
-                    <span className="font-mono font-semibold text-red-600">
+                    <span className="font-mono font-medium text-red-600">
                       - {formatMoney(interesEstimated)}
                     </span>
                   </span>
                   <span>
                     Neto que recibe el comercio:{" "}
-                    <span className="font-mono font-semibold text-emerald-700">
+                    <span className="font-mono font-medium text-emerald-700">
                       {formatMoney(netEstimated)}
                     </span>
                   </span>

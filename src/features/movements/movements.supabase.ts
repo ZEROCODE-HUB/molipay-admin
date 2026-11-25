@@ -2,10 +2,10 @@ import { toAppError } from "@/infrastructure/supabase/errors";
 import { requireSupabase } from "@/infrastructure/supabase/client";
 import { toMovement } from "@/infrastructure/supabase/legacy/mappers";
 import type {
-Movement,
-MovementRow,
-Page,
-Pagination,
+  Movement,
+  MovementRow,
+  Page,
+  Pagination,
 } from "@/infrastructure/supabase/legacy/types";
 
 export type MovementFilters = Pagination & {

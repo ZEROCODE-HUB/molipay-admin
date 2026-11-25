@@ -20,11 +20,11 @@ export function SettlementsPage() {
     <PermissionGuard recurso="comercios">
       <PageHeader
         title="Carga de liquidaciones"
-        description="Importá el archivo diario de Payway. Cada renglón con importe crea un lote de acreditación Pendiente; lo que no se puede asignar va a Excepciones."
+        description="Archivo diario de Payway: cada renglón crea un lote Pendiente; lo que no se asigna va a Excepciones"
         action={
           <Link
             to="/admin/comercios/link-pago/excepciones"
-            className="text-sm font-semibold text-primary hover:underline"
+            className="text-sm font-medium text-primary hover:underline"
           >
             Ver excepciones
           </Link>
@@ -37,7 +37,7 @@ export function SettlementsPage() {
         <Card className="space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-semibold mb-1.5 block">Adquirente de origen</label>
+              <label className="text-xs font-medium mb-1.5 block">Adquirente de origen</label>
               <Select defaultValue="payway">
                 <option value="payway">Payway / Decidir</option>
                 <option value="qr" disabled>
@@ -50,7 +50,7 @@ export function SettlementsPage() {
               </p>
             </div>
             <div>
-              <label className="text-xs font-semibold mb-1.5 block">
+              <label className="text-xs font-medium mb-1.5 block">
                 Archivo (CSV separado por punto y coma)
               </label>
               <FileDropzone onFile={setFile} accept=".csv,.txt,text/csv,text/plain" />
@@ -69,7 +69,7 @@ export function SettlementsPage() {
 
       {step === 4 && result && (
         <Card className="space-y-4">
-          <div className="flex items-center gap-2 text-emerald-700 font-semibold">
+          <div className="flex items-center gap-2 text-emerald-700 font-medium">
             <CheckCircle2 size={18} />
             {result.estado === "importada" ? "Importada" : "Importada con excepciones"}
           </div>
@@ -90,21 +90,21 @@ export function SettlementsPage() {
           <div className="flex flex-wrap gap-2">
             <Link
               to="/admin/comercios/link-pago/acreditaciones"
-              className="inline-flex items-center h-10 px-4 rounded-lg bg-primary text-primary-foreground text-sm font-semibold"
+              className="inline-flex items-center h-10 px-4 rounded-lg bg-primary text-primary-foreground text-sm font-medium"
             >
               Conciliar y acreditar
             </Link>
             <Link
               to="/admin/comercios/link-pago/lotes"
               search={{ importacion: result.importacion_id }}
-              className="inline-flex items-center h-10 px-4 rounded-lg border text-sm font-semibold"
+              className="inline-flex items-center h-10 px-4 rounded-lg border text-sm font-medium"
             >
               Ver lotes de esta importación
             </Link>
             {result.excepciones > 0 && (
               <Link
                 to="/admin/comercios/link-pago/excepciones"
-                className="inline-flex items-center h-10 px-4 rounded-lg border text-sm font-semibold"
+                className="inline-flex items-center h-10 px-4 rounded-lg border text-sm font-medium"
               >
                 Resolver excepciones
               </Link>

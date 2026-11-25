@@ -1,30 +1,29 @@
 import { Pagination } from "@/shared/ui/pagination";
-import { LoadingBlock } from "@/shared/ui/loading-block";
 import { useState } from "react";
-import { Edit3,Plus,Power,PowerOff,Trash2 } from "lucide-react";
+import { Edit3, Plus, Power, PowerOff, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { PermissionGuard } from "@/features/rbac/access-gate";
 import { useCan } from "@/features/rbac/rbac.hooks";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
-import { isAppError,userMessage } from "@/shared/lib/errors";
-import { ActionsDropdown,type ActionItem } from "@/shared/ui/actions-dropdown";
+import { isAppError, userMessage } from "@/shared/lib/errors";
+import { ActionsDropdown, type ActionItem } from "@/shared/ui/actions-dropdown";
 import { Badge } from "@/shared/ui/badge";
 import { BtnPrimary } from "@/shared/ui/button";
 import { useConfirm } from "@/shared/ui/confirm-provider";
-import { DataTable,type Column } from "@/shared/ui/data-table";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
+import { DataTable, type Column } from "@/shared/ui/data-table";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
 import { PageHeader } from "@/shared/ui/page-header";
 import { StatusMessage } from "@/shared/ui/status-message";
-import { useApiEndpoints,useExternalApiActions } from "../external-apis.hooks";
+import { useApiEndpoints, useExternalApiActions } from "../external-apis.hooks";
 import { ENDPOINT_STATUS_LABEL } from "../external-apis.rules";
 import {
-ENDPOINT_GROUPS,
-ENDPOINT_STATUSES,
-HTTP_METHODS,
-type ApiEndpoint,
-type EndpointGroup,
-type EndpointStatus,
-type HttpMethod,
+  ENDPOINT_GROUPS,
+  ENDPOINT_STATUSES,
+  HTTP_METHODS,
+  type ApiEndpoint,
+  type EndpointGroup,
+  type EndpointStatus,
+  type HttpMethod,
 } from "../external-apis.types";
 import { EndpointDialog } from "./endpoint-dialog";
 
@@ -38,7 +37,7 @@ const columns: Column<ApiEndpoint>[] = [
     key: "name",
     label: "Nombre del endpoint",
     sortable: true,
-    render: (r) => <span className="font-semibold">{r.name}</span>,
+    render: (r) => <span className="font-medium">{r.name}</span>,
   },
   {
     key: "path",
@@ -54,7 +53,7 @@ const columns: Column<ApiEndpoint>[] = [
   },
   {
     key: "description",
-    label: "Descripción",
+    label: "Descripcion",
     sortable: true,
     render: (r) => r.description ?? <span className="text-muted-foreground">—</span>,
   },
@@ -125,7 +124,7 @@ export function EndpointsPage() {
   const remove = async (row: ApiEndpoint) => {
     const ok = await confirm({
       title: "Eliminar endpoint",
-      message: `¿Estás seguro de eliminar el endpoint "${row.name}"? Esta acción no se puede deshacer.`,
+      message: `¿Estás seguro de eliminar el endpoint "${row.name}"? Esta accion no se puede deshacer.`,
       confirmLabel: "Eliminar",
       variant: "danger",
     });
@@ -167,7 +166,7 @@ export function EndpointsPage() {
     <PermissionGuard recurso="apis_externas">
       <PageHeader
         title="Endpoints"
-        description="Endpoints disponibles de las APIs externas de la plataforma."
+        description="Endpoints disponibles de las APIs externas de la plataforma"
         action={
           <BtnPrimary type="button" onClick={() => setEditing(null)} disabled={!canCreate}>
             <Plus size={14} /> Nuevo endpoint
@@ -175,14 +174,14 @@ export function EndpointsPage() {
         }
       />
 
-      <div className="mb-4 flex flex-wrap items-end gap-3">
+      <div className="mb-3 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-card p-3">
         <div className="min-w-[200px] flex-1">
           <Label htmlFor="buscar">Buscar</Label>
           <Input
             id="buscar"
             value={searchInput}
             onChange={(e) => filter(setSearchInput)(e.target.value)}
-            placeholder="Nombre, path o descripción…"
+            placeholder="Nombre, path o descripción"
           />
         </div>
         <div>
@@ -232,9 +231,7 @@ export function EndpointsPage() {
         </div>
       </div>
 
-      {query.isPending ? (
-        <LoadingBlock label="Cargando endpoints…" />
-      ) : query.isError ? (
+      {query.isError ? (
         <StatusMessage
           kind={
             isAppError(query.error) && query.error.kind === "permission" ? "permission" : "error"
@@ -243,11 +240,13 @@ export function EndpointsPage() {
           message={userMessage(query.error)}
           onRetry={() => void query.refetch()}
         />
-      ) : rows.length === 0 ? (
+      ) : !query.isPending && rows.length === 0 ? (
         <StatusMessage kind="empty" message="No hay endpoints que coincidan con la búsqueda." />
       ) : (
         <>
           <DataTable
+            loading={query.isPending}
+            refreshing={query.isFetching && !query.isPending}
             columns={columns}
             data={rows}
             keyExtractor={(r) => r.id}

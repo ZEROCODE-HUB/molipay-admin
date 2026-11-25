@@ -1,23 +1,24 @@
-import { useQuery,useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {
-createSubaccount,
-deleteSubaccount,
-listSubaccounts,
-type Subaccount,
-type SubaccountKind,
-type SubaccountStatus,
-type SubaccountUpdate,
-updateSubaccount,
+  createSubaccount,
+  deleteSubaccount,
+  listSubaccounts,
+  type Subaccount,
+  type SubaccountKind,
+  type SubaccountStatus,
+  type SubaccountUpdate,
+  updateSubaccount,
 } from "@/features/customers/subaccounts.supabase";
 import { toast } from "sonner";
 import { userMessage } from "@/shared/lib/errors";
-import { Ban,FileUp,Plus } from "lucide-react";
+import { Ban, FileUp, Plus } from "lucide-react";
 import { SubaccountDetailModal } from "@/features/customers/components/subaccounts-tab";
 import { TableSubaccounts } from "@/features/customers/components/table-subaccounts";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { CustomerSection } from "./customer-section";
-import { KpiCard } from "./customer-detail-parts";
+import { FormDialog } from "@/shared/ui/form-dialog";
+import { ErrorNotice } from "@/shared/ui/error-notice";
 import { BulkSubaccountsUpload } from "./bulk-subaccounts-upload";
 
 export function SubaccountsTab({
@@ -122,126 +123,74 @@ export function SubaccountsTab({
     }
   };
 
+  const activas = subaccounts.filter((s) => s.estado === "Activa").length;
+  const validadas = subaccounts.filter((s) => s.validada).length;
+  const inputCls =
+    "h-10 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus:border-ring focus:ring-2 focus:ring-ring/20";
+  const field = (label: string, control: React.ReactNode) => (
+    <label className="block">
+      <span className="mb-1.5 block text-xs font-medium text-foreground/80">{label}</span>
+      {control}
+    </label>
+  );
+
   return (
-    <CustomerSection
-      titulo="Subcuentas y CVUs"
-      loading={query.isLoading}
-      error={query.isError ? query.error : null}
-      onRetry={() => query.refetch()}
-      vacio={!query.isLoading && (query.data?.length ?? 0) === 0}
-    >
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-        <KpiCard label="CVUs informadas" value={String(totalSubaccounts)} />
-        <KpiCard label="Máximo de subcuentas" value="—" />
-        <KpiCard label="Redirección automática" value="Inactiva" tone="muted" />
-        <KpiCard label="Presión operativa" value="Sin tope" tone="muted" />
-      </div>
-
-      <div className="flex flex-wrap justify-end gap-2 mb-3">
-        <button
-          type="button"
-          onClick={onEximirCuit}
-          className="inline-flex items-center gap-1.5 h-9 rounded-md border border-input px-3 text-sm font-medium text-foreground hover:bg-accent"
-        >
-          <Ban size={16} /> Eximir CUIT principal
-        </button>
-        <button
-          type="button"
-          onClick={() => setMasivaOpen(true)}
-          className="inline-flex items-center gap-1.5 h-9 rounded-md border border-input px-3 text-sm font-medium text-foreground hover:bg-accent"
-        >
-          <FileUp size={16} /> Carga masiva de subcuentas
-        </button>
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-1.5 h-9 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground"
-        >
-          <Plus size={16} /> Cargar subcuenta
-        </button>
-      </div>
-
-      <BulkSubaccountsUpload
-        open={masivaOpen}
-        legajo={legajo}
-        onClose={() => setMasivaOpen(false)}
-        onDone={() => {
-          setMasivaOpen(false);
-          queryClient.invalidateQueries({ queryKey: ["subcuentas", legajo] });
-        }}
-      />
-      {open && (
-        <div className="mb-4 rounded-xl border border-border bg-muted/30 p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
-          <input
-            className="rounded-md border border-input px-3 py-2 text-sm"
-            placeholder="Nombre *"
-            value={form.nombre}
-            onChange={(e) => setForm({ ...form, nombre: e.target.value })}
-          />
-          <input
-            className="rounded-md border border-input px-3 py-2 text-sm"
-            placeholder="Apellido"
-            value={form.apellido}
-            onChange={(e) => setForm({ ...form, apellido: e.target.value })}
-          />
-          <input
-            className="rounded-md border border-input px-3 py-2 text-sm"
-            placeholder="Email *"
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-          />
-          <input
-            className="rounded-md border border-input px-3 py-2 text-sm"
-            placeholder="CVU"
-            value={form.cbu}
-            onChange={(e) => setForm({ ...form, cbu: e.target.value })}
-          />
-          <select
-            className="rounded-md border border-input px-3 py-2 text-sm"
-            value={form.tipo}
-            onChange={(e) => setForm({ ...form, tipo: e.target.value as SubaccountKind })}
-          >
-            <option value="Operativa">Operativa</option>
-            <option value="Recaudacion">Recaudación</option>
-            <option value="Garantias">Garantías</option>
-            <option value="Sueldos">Sueldos</option>
-          </select>
-          <select
-            className="rounded-md border border-input px-3 py-2 text-sm"
-            value={form.estado}
-            onChange={(e) => setForm({ ...form, estado: e.target.value as SubaccountStatus })}
-          >
-            <option value="Activa">Activa</option>
-            <option value="Pausada">Pausada</option>
-          </select>
-          {err && <p className="text-sm text-red-600 md:col-span-2">{err}</p>}
-          <div className="md:col-span-2 flex justify-end gap-2">
+    <>
+      <CustomerSection
+        titulo="Subcuentas y CVUs"
+        loading={query.isLoading}
+        error={query.isError ? query.error : null}
+        onRetry={() => query.refetch()}
+        vacio={!query.isLoading && (query.data?.length ?? 0) === 0}
+        vacioMensaje="Este cliente todavía no tiene subcuentas"
+        actions={
+          <>
             <button
               type="button"
-              onClick={() => setOpen(false)}
-              className="h-9 rounded-md border border-input px-3 text-sm"
+              onClick={onEximirCuit}
+              className="inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              Cancelar
+              <Ban size={14} /> Eximir CUIT principal
             </button>
             <button
               type="button"
-              onClick={save}
-              disabled={saving}
-              className="h-9 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground disabled:opacity-50"
+              onClick={() => setMasivaOpen(true)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-input bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
             >
-              {saving ? "Guardando…" : "Guardar"}
+              <FileUp size={14} /> Carga masiva
             </button>
-          </div>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-moli-red-dark"
+            >
+              <Plus size={14} /> Cargar subcuenta
+            </button>
+          </>
+        }
+      >
+        <div className="mb-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
+          <span>
+            CVUs{" "}
+            <span className="font-medium tabular-nums text-foreground">{totalSubaccounts}</span>
+          </span>
+          <span>
+            Activas <span className="font-medium tabular-nums text-foreground">{activas}</span>
+          </span>
+          <span>
+            Validadas <span className="font-medium tabular-nums text-foreground">{validadas}</span>
+          </span>
         </div>
-      )}
-      <TableSubaccounts
-        rows={query.data ?? []}
-        onVerDetalles={onVerDetails}
-        onValidar={onValidate}
-        onSuspender={onSuspend}
-        onReactivar={onReactivate}
-        onEliminar={onRemove}
-      />
+
+        <TableSubaccounts
+          rows={query.data ?? []}
+          onVerDetalles={onVerDetails}
+          onValidar={onValidate}
+          onSuspender={onSuspend}
+          onReactivar={onReactivate}
+          onEliminar={onRemove}
+        />
+      </CustomerSection>
 
       {subDetail && (
         <SubaccountDetailModal
@@ -263,6 +212,98 @@ export function SubaccountsTab({
         onConfirm={confirmRemove}
         onClose={() => setSubARemove(null)}
       />
-    </CustomerSection>
+
+      <BulkSubaccountsUpload
+        open={masivaOpen}
+        legajo={legajo}
+        onClose={() => setMasivaOpen(false)}
+        onDone={() => {
+          setMasivaOpen(false);
+          queryClient.invalidateQueries({ queryKey: ["subcuentas", legajo] });
+        }}
+      />
+
+      {open && (
+        <FormDialog
+          open
+          onClose={() => {
+            setOpen(false);
+            setErr(null);
+          }}
+          title="Cargar subcuenta"
+          description={`Nueva subcuenta del legajo ${legajo}`}
+          onSubmit={() => void save()}
+          submitLabel={saving ? "Guardando…" : "Guardar"}
+          isSubmitting={saving}
+        >
+          {err && (
+            <ErrorNotice className="mb-3">
+              <span>{err}</span>
+            </ErrorNotice>
+          )}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {field(
+              "Nombre *",
+              <input
+                className={inputCls}
+                value={form.nombre}
+                onChange={(e) => setForm({ ...form, nombre: e.target.value })}
+              />,
+            )}
+            {field(
+              "Apellido",
+              <input
+                className={inputCls}
+                value={form.apellido}
+                onChange={(e) => setForm({ ...form, apellido: e.target.value })}
+              />,
+            )}
+            {field(
+              "Email *",
+              <input
+                type="email"
+                className={inputCls}
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+              />,
+            )}
+            {field(
+              "CVU",
+              <input
+                className={`${inputCls} font-mono`}
+                inputMode="numeric"
+                placeholder="22 dígitos"
+                value={form.cbu}
+                onChange={(e) => setForm({ ...form, cbu: e.target.value })}
+              />,
+            )}
+            {field(
+              "Tipo",
+              <select
+                className={inputCls}
+                value={form.tipo}
+                onChange={(e) => setForm({ ...form, tipo: e.target.value as SubaccountKind })}
+              >
+                <option value="Operativa">Operativa</option>
+                <option value="Recaudacion">Recaudación</option>
+                <option value="Garantias">Garantías</option>
+                <option value="Sueldos">Sueldos</option>
+              </select>,
+            )}
+            {field(
+              "Estado",
+              <select
+                className={inputCls}
+                value={form.estado}
+                onChange={(e) => setForm({ ...form, estado: e.target.value as SubaccountStatus })}
+              >
+                <option value="Activa">Activa</option>
+                <option value="Pausada">Pausada</option>
+              </select>,
+            )}
+          </div>
+        </FormDialog>
+      )}
+    </>
   );
 }

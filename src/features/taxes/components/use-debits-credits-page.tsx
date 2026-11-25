@@ -163,7 +163,7 @@ export function useDebitsCreditsPage() {
     },
     {
       key: "direccion",
-      label: "Dirección",
+      label: "Direccion",
       render: (e) => <Badge tone="neutral">{e.direccion}</Badge>,
     },
     {

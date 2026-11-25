@@ -6,16 +6,16 @@ import {
   type StatusContra,
 } from "@/features/payment-links/chargebacks.supabase";
 import { useCan } from "@/features/rbac/rbac.hooks";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { useRealtimeInvalidation } from "@/infrastructure/supabase/use-realtime-invalidation";
 import { ActionsDropdown, type ActionItem } from "@/shared/ui/actions-dropdown";
-import { AlertTriangle, Download, Eye, Plus, UploadCloud } from "lucide-react";
+import { AlertTriangle, ArrowRight, Download, Eye, Plus, UploadCloud } from "lucide-react";
+import { Segmented } from "@/shared/ui/segmented";
 import { DataTable, type Column } from "@/shared/ui/data-table";
 import { formatMoney } from "@/shared/lib/format";
 import { Badge } from "@/shared/ui/badge";
 import { PermissionGuard } from "@/features/rbac/access-gate";
 import { PageHeader } from "@/shared/ui/page-header";
-import { Card } from "@/shared/ui/card";
 import { ImportarChargebacksModal } from "@/features/payment-links/components/import-chargebacks-modal";
 import { SimulateChargebacksModal } from "@/features/payment-links/components/simulate-chargebacks-modal";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
@@ -54,6 +54,7 @@ export function ChargebacksPage() {
   }, [statusFilter]);
 
   const { data: rows = [], isLoading } = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: ["contracargos", filterStatus ? statusUiToDb(filterStatus) : undefined],
     queryFn: () => listChargebacks(filterStatus ? { estado: filterStatus } : undefined),
   });
@@ -83,7 +84,7 @@ export function ChargebacksPage() {
       filterable: true,
       render: (r) => (
         <div className="min-w-0">
-          <div className="max-w-[200px] truncate text-sm font-semibold" title={r.comercioNombre}>
+          <div className="max-w-[200px] truncate text-sm font-medium" title={r.comercioNombre}>
             {r.comercioNombre}
           </div>
           <div className="font-mono text-xs text-muted-foreground">{r.comercioLegajo}</div>
@@ -116,8 +117,8 @@ export function ChargebacksPage() {
       key: "importe",
       label: "Importe",
       render: (r) => (
-        <span className="font-mono font-semibold tabular-nums text-red-600">
-          -{formatMoney(r.importe)}
+        <span className="font-mono font-medium tabular-nums text-foreground">
+          − {formatMoney(r.importe)}
         </span>
       ),
     },
@@ -177,69 +178,69 @@ export function ChargebacksPage() {
     <PermissionGuard recurso="comercios">
       <PageHeader
         title="Contracargos"
-        description="Gestión de contracargos de links de pago. Simular impacto → confirmar para aplicar."
+        description="Reclamos y devoluciones de ventas con link de pago: el monto se retiene en el lote de la venta"
+        action={
+          canGestionar && (
+            <div className="flex items-center gap-2">
+              <ActionsDropdown
+                label="Simular"
+                actions={[
+                  {
+                    label: "Simular un contracargo",
+                    icon: Plus,
+                    onClick: () => setShowCreate(true),
+                  },
+                  {
+                    label: "Generar reporte de prueba (CSV)",
+                    icon: Download,
+                    onClick: () => setShowSimulate(true),
+                  },
+                ]}
+              />
+              <button
+                type="button"
+                onClick={() => setShowImportar(true)}
+                title="Importar el reporte de Contracargos y Devoluciones de Payway"
+                className="inline-flex h-10 items-center gap-1.5 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-moli-red-dark"
+              >
+                <UploadCloud size={14} /> Importar reporte
+              </button>
+            </div>
+          )
+        }
       />
-      <div className="rounded-lg border bg-muted/30 px-3 py-2 text-xs text-muted-foreground mb-4">
-        <strong>Flujo:</strong> el reporte de contracargos de Payway (Importar) dice qué venta se
-        reclama y el monto se retiene en el lote de esa venta → En mediación (documentación) →
-        Ganado (se devuelve al comercio) o Perdido. También se puede devolver al comprador por la
-        API de Payway. Las simulaciones no mueven plata.
-      </div>
 
-      <div className="flex items-center justify-between mb-4 gap-3">
-        <div className="flex gap-2 flex-wrap">
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value as StatusContra | "")}
-            className="h-8 px-2 rounded-md border bg-background text-xs"
-          >
-            <option value="">Todos los estados</option>
-            {STATUS_OPTIONS_UI.map((s) => (
-              <option key={s} value={s}>
-                {STATUS_LABEL[s]}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="flex items-center gap-2">
-          {canGestionar && (
-            <button
-              onClick={() => setShowImportar(true)}
-              className="flex items-center gap-1.5 h-8 px-3 rounded-md border bg-card text-xs font-semibold hover:bg-muted"
-              title="Importar el reporte de Contracargos y Devoluciones de Payway"
-            >
-              <UploadCloud size={14} /> Importar reporte
-            </button>
-          )}
-          {canGestionar && (
-            <button
-              onClick={() => setShowSimulate(true)}
-              className="flex items-center gap-1.5 h-8 px-3 rounded-md border bg-card text-xs font-semibold hover:bg-muted"
-              title="CSV de prueba con ventas reales de lotes Programados o Pendientes"
-            >
-              <Download size={14} /> Simular contracargos
-            </button>
-          )}
-          {canGestionar && (
-            <button
-              onClick={() => setShowCreate(true)}
-              className="flex items-center gap-1.5 h-8 px-3 rounded-md bg-primary text-primary-foreground text-xs font-semibold"
-            >
-              <Plus size={14} /> Simular contracargo
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* KPI cards */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
-        {STATUS_OPTIONS_UI.map((s) => (
-          <Card key={s} className="p-3">
-            <div className="text-xs text-muted-foreground">{STATUS_LABEL[s]}</div>
-            <div className="font-mono text-xl font-semibold mt-1">{kpis[s] ?? 0}</div>
-          </Card>
+      <ol className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-border bg-card px-4 py-2.5 text-xs text-muted-foreground">
+        {[
+          "Reporte de Payway",
+          "Se retiene en el lote de la venta",
+          "En mediación",
+          "Ganado: vuelve al comercio · Perdido: se descuenta",
+        ].map((step, i, all) => (
+          <li key={step} className="flex items-center gap-2">
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-muted font-mono text-[11px] text-foreground">
+              {i + 1}
+            </span>
+            {step}
+            {i < all.length - 1 && <ArrowRight size={12} className="text-muted-foreground/60" />}
+          </li>
         ))}
-      </div>
+        <li className="ml-auto text-muted-foreground/80">Las simulaciones no mueven plata</li>
+      </ol>
+
+      <Segmented
+        className="mb-3"
+        value={statusFilter || "todos"}
+        onChange={(k) => setStatusFilter(k === "todos" ? "" : (k as StatusContra))}
+        options={[
+          { key: "todos", label: "Todos", count: statusFilter ? undefined : rows.length },
+          ...STATUS_OPTIONS_UI.map((s) => ({
+            key: s as string,
+            label: STATUS_LABEL[s],
+            count: statusFilter ? undefined : (kpis[s] ?? 0),
+          })),
+        ]}
+      />
 
       <DataTable
         columns={columns}

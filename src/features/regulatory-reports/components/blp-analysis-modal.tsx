@@ -1,6 +1,6 @@
 import { Modal } from "@/shared/ui/modal";
 import { useState } from "react";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
 import { toast } from "sonner";
 import { type BlpFile } from "@/features/regulatory-reports/reports.types";
 
@@ -16,7 +16,7 @@ export function BlpAnalysisModal({
     <Modal open onClose={onClose} size="custom" className="max-w-md">
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="p-6 space-y-4">
-          <h3 className="font-display font-semibold text-lg">Analizar conciliación</h3>
+          <h3 className="font-display font-medium text-lg">Analizar conciliación</h3>
           <div className="text-sm text-muted-foreground space-y-1">
             <div>
               <span className="text-foreground font-medium">Archivo:</span>{" "}

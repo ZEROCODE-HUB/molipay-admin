@@ -34,13 +34,13 @@ export function BlockSettingsPage() {
         description="Umbrales que activan bloqueo automático de cuenta hasta revisión de compliance"
       />
 
-      <div className="bg-moli-red-light border border-moli-red/20 rounded-lg p-4 mb-6 flex gap-3 max-w-2xl">
-        <ShieldAlert size={18} className="text-moli-red shrink-0 mt-0.5" />
-        <div className="text-sm text-moli-red-dark">
-          <strong>Importante:</strong> Un <strong>bloqueo</strong> suspende la cuenta
-          automáticamente al cumplirse el umbral. La cuenta queda bloqueada hasta que compliance la
-          revise y la reactive manualmente.
-        </div>
+      <div className="mb-6 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50/50 px-4 py-3 text-sm text-foreground">
+        <ShieldAlert size={16} className="mt-0.5 shrink-0 text-red-600" />
+        <p>
+          A diferencia de una alerta, un{" "}
+          <span className="font-medium">bloqueo suspende la cuenta</span> al cumplirse el umbral,
+          hasta que compliance la revise y la reactive.
+        </p>
       </div>
 
       <SmvmCard />

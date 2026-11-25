@@ -1,17 +1,18 @@
 import { userMessage } from "@/shared/lib/errors";
-import { useEffect,useRef,useState,type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { useQuery,useQueryClient } from "@tanstack/react-query";
-import { AlertOctagon,AlertTriangle,Bell,CheckCheck,ChevronRight,Info } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { AlertOctagon, AlertTriangle, Bell, CheckCheck, ChevronRight, Info } from "lucide-react";
 import {
-QK_ALERTS_CENTRO,
-KIND_ALERT_LABEL,
-getCentroAlerts,
-haceCuanto,
-markAlertsLeidas,
-type AlertCentro,
-type SeverityAlert,
+  QK_ALERTS_CENTRO,
+  KIND_ALERT_LABEL,
+  getCentroAlerts,
+  haceCuanto,
+  markAlertsLeidas,
+  type AlertCentro,
+  type SeverityAlert,
 } from "@/features/alerts/alert-center.supabase";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 export const ESTILO_SEVERITY: Record<
   SeverityAlert,
@@ -85,7 +86,7 @@ export function AlertsHeader() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className={`relative h-9 w-9 inline-flex items-center justify-center rounded-full border border-black-100 bg-white text-black-600 hover:bg-plata-200 transition-colors ${
+        className={`relative h-9 w-9 inline-flex items-center justify-center rounded-full border border-border bg-card text-muted-foreground hover:bg-plata-200 transition-colors ${
           open ? "ring-2 ring-primary/30" : ""
         }`}
         aria-label={noLeidas > 0 ? `Alertas: ${noLeidas} sin leer` : "Alertas"}
@@ -94,7 +95,7 @@ export function AlertsHeader() {
         <Bell size={18} />
         {noLeidas > 0 && (
           <span
-            className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full ${tone} text-white text-[10px] font-bold leading-[18px] text-center`}
+            className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full ${tone} text-white text-[11px] font-medium leading-[18px] text-center`}
           >
             {noLeidas > 99 ? "99+" : noLeidas}
           </span>
@@ -102,10 +103,10 @@ export function AlertsHeader() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-11 z-[80] w-[min(400px,calc(100vw-2rem))] rounded-xl border bg-card shadow-xl overflow-hidden">
+        <div className="absolute right-0 top-11 z-[80] w-[min(400px,calc(100vw-2rem))] rounded-lg border bg-card shadow-xl overflow-hidden">
           <div className="flex items-center justify-between gap-2 border-b px-4 py-3">
             <div>
-              <div className="text-sm font-semibold">Alertas</div>
+              <div className="text-sm font-medium">Alertas</div>
               <div className="flex gap-3 text-[11px] text-muted-foreground mt-0.5">
                 <span className="inline-flex items-center gap-1">
                   <span className="h-2 w-2 rounded-full bg-red-500" /> {res?.critica ?? 0} críticas
@@ -132,7 +133,7 @@ export function AlertsHeader() {
 
           <div className="max-h-[60vh] overflow-y-auto divide-y">
             {q.isLoading ? (
-              <p className="px-4 py-6 text-sm text-muted-foreground">Cargando…</p>
+              <LoadingLines label="Cargando…" />
             ) : q.isError ? (
               <p className="px-4 py-6 text-sm text-red-700">
                 No se pudieron leer las alertas. {userMessage(q.error)}
@@ -153,7 +154,7 @@ export function AlertsHeader() {
               setOpen(false);
               void navigate({ to: "/admin/centro-alertas" });
             }}
-            className="w-full flex items-center justify-center gap-1 border-t px-4 py-2.5 text-sm font-semibold text-primary hover:bg-muted/40"
+            className="w-full flex items-center justify-center gap-1 border-t px-4 py-2.5 text-sm font-medium text-primary hover:bg-muted/40"
           >
             Ver centro de alertas{res && res.total > alerts.length ? ` (${res.total})` : ""}{" "}
             <ChevronRight size={15} />
@@ -184,7 +185,7 @@ export function RowAlert({
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
-          <div className="text-sm font-semibold leading-tight">
+          <div className="text-sm font-medium leading-tight">
             {!a.leida && (
               <span
                 className={`inline-block h-2 w-2 rounded-full ${e.punto} mr-1.5 align-middle`}
@@ -192,18 +193,18 @@ export function RowAlert({
             )}
             {a.titulo}
           </div>
-          <span className="shrink-0 text-[10px] text-muted-foreground">{haceCuanto(a.fecha)}</span>
+          <span className="shrink-0 text-[11px] text-muted-foreground">{haceCuanto(a.fecha)}</span>
         </div>
         <div className="text-xs text-muted-foreground mt-0.5 break-words">{a.detalle}</div>
         <div className="mt-1.5 flex items-center gap-3">
           <button
             type="button"
             onClick={onIr}
-            className="text-xs font-semibold text-primary hover:underline"
+            className="text-xs font-medium text-primary hover:underline"
           >
             {a.accion} →
           </button>
-          <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
+          <span className="text-[11px] text-muted-foreground">
             {KIND_ALERT_LABEL[a.tipo] ?? a.tipo}
           </span>
           {extra}

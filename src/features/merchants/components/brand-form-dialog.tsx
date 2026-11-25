@@ -1,5 +1,5 @@
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
 
 import type { BrandsSectionVm } from "./use-brands-section";
 
@@ -92,7 +92,7 @@ export function BrandFormDialog({
                 <Input
                   value={formBrandCustom}
                   onChange={(e) => setFormBrandCustom(e.target.value)}
-                  placeholder="Ej: Naranja, Tarjeta Propia…"
+                  placeholder="Ej: Naranja, Tarjeta Propia"
                   className="mt-2"
                 />
               )}
@@ -102,7 +102,7 @@ export function BrandFormDialog({
               <Input
                 value={formMethodKey}
                 onChange={(e) => setFormMethodKey(e.target.value)}
-                placeholder="Ej: visa-cred, mc-deb, amex…"
+                placeholder="Ej: visa-cred, mc-deb, amex"
               />
               <p className="text-xs text-muted-foreground mt-1">
                 Clave única del método de pago (visa-cred, mc-deb, amex, naranja, transferencia, qr)
@@ -138,7 +138,7 @@ export function BrandFormDialog({
             </div>
             <div className="rounded-md bg-muted px-3 py-2 flex justify-between text-sm">
               <span className="text-muted-foreground">% Neto (autocalculado)</span>
-              <span className="font-mono font-semibold">{net.toFixed(2)}%</span>
+              <span className="font-mono font-medium">{net.toFixed(2)}%</span>
             </div>
             <div>
               <Label>Estado</Label>

@@ -1,4 +1,4 @@
-import { AlertTriangle,CheckCircle2,XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
 
 export type Health = "ok" | "warning" | "error";
 

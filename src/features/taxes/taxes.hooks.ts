@@ -14,6 +14,7 @@ import { listReceivableTaxes } from "@/features/taxes/receivable-taxes.supabase"
 /** Impuestos de lotes y transferencias desde `desde` (YYYY-MM-DD). */
 export function useReceivableTaxes(desde: string) {
   return useQuery({
+    placeholderData: keepPreviousData,
     queryKey: ["impuestos_por_cobrar", desde],
     queryFn: () => listReceivableTaxes(desde),
     staleTime: 30_000,

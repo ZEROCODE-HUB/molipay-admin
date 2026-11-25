@@ -40,7 +40,7 @@ export function TransactionProfileDialog({
             )}
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-semibold mb-1.5 block">
+                <label className="text-xs font-medium mb-1.5 block">
                   Volumen mensual esperado ($)
                 </label>
                 <input
@@ -53,7 +53,7 @@ export function TransactionProfileDialog({
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold mb-1.5 block">
+                <label className="text-xs font-medium mb-1.5 block">
                   Operaciones por mes (opcional)
                 </label>
                 <input
@@ -67,11 +67,11 @@ export function TransactionProfileDialog({
               </div>
             </div>
             <div>
-              <label className="text-xs font-semibold mb-1.5 block">Fundamento (opcional)</label>
+              <label className="text-xs font-medium mb-1.5 block">Fundamento (opcional)</label>
               <textarea
                 value={draft.notas}
                 onChange={(e) => setDraft((d) => ({ ...d, notas: e.target.value }))}
-                placeholder="Ej.: declaración jurada de ingresos, balance, facturación estimada…"
+                placeholder="Ej.: declaración jurada de ingresos, balance, facturación estimada"
                 className="w-full h-20 rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring/40 resize-none"
               />
             </div>

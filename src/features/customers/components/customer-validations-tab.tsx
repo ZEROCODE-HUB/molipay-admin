@@ -1,6 +1,6 @@
-import { Download,RefreshCw } from "lucide-react";
+import { Download, RefreshCw } from "lucide-react";
 import { DataTable } from "@/shared/ui/data-table";
-import { downloadCSV,validationsColumns } from "@/features/customers/customer-detail.rules";
+import { downloadCSV, validationsColumns } from "@/features/customers/customer-detail.rules";
 import { CustomerSection } from "./customer-section";
 
 import type { CustomerDetailPageVm } from "./use-customer-detail-page";
@@ -32,7 +32,7 @@ export function CustomerValidationsTab({
               className="inline-flex items-center gap-1.5 h-9 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground disabled:opacity-50"
             >
               <RefreshCw size={16} className={forzando ? "animate-spin" : ""} /> Forzar nueva
-              validación
+              validacion
             </button>
             <button
               type="button"
@@ -42,7 +42,7 @@ export function CustomerValidationsTab({
                   ...(validationsQuery.data ?? []).map((v) => [v.proveedor, v.estado, v.fecha]),
                 ])
               }
-              className="inline-flex items-center gap-1.5 h-9 rounded-md border border-input px-3 text-sm font-medium text-foreground hover:bg-accent"
+              className="inline-flex items-center gap-1.5 h-9 rounded-md border border-input px-3 text-sm font-medium text-foreground hover:bg-muted"
             >
               <Download size={16} /> Descargar CSV
             </button>

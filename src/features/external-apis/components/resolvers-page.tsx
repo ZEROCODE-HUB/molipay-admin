@@ -3,8 +3,8 @@ import { PermissionGuard } from "@/features/rbac/access-gate";
 import { PageHeader } from "@/shared/ui/page-header";
 import { BtnPrimary } from "@/shared/ui/button";
 import { Plus } from "lucide-react";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
-import { STATUSES_RESOLVER,type ResolverStatus } from "@/infrastructure/supabase/legacy/types";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
+import { STATUSES_RESOLVER, type ResolverStatus } from "@/infrastructure/supabase/legacy/types";
 import { ResolversList } from "@/features/external-apis/components/resolvers-list";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { ResolverFormModal } from "./resolver-form-modal";
@@ -34,7 +34,7 @@ export function ResolversPage() {
     <PermissionGuard recurso="resolvers">
       <PageHeader
         title="Resolvers"
-        description="Gestión de resolvers PCT (pagos con transferencia)."
+        description="Gestión de resolvers PCT (pagos con transferencia)"
         action={
           <BtnPrimary type="button" onClick={() => setShowNew(true)} disabled={!canCreate}>
             <Plus size={14} /> Nuevo resolver
@@ -42,7 +42,7 @@ export function ResolversPage() {
         }
       />
 
-      <div className="mb-4 flex flex-wrap items-end gap-3">
+      <div className="mb-3 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-card p-3">
         <div className="flex-1 min-w-[200px]">
           <Label htmlFor="buscar">Buscar</Label>
           <Input
@@ -52,7 +52,7 @@ export function ResolversPage() {
               setSearchInput(e.target.value);
               setPage(0);
             }}
-            placeholder="Nombre, CUIT o URL…"
+            placeholder="Nombre, CUIT o URL"
           />
         </div>
         <div>

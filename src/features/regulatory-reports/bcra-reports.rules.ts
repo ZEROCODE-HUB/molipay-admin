@@ -1,8 +1,8 @@
 import { MONTHS } from "@/shared/lib/months";
 import {
-type BcraFile,
-type BcraItem,
-type BcraRule,
+  type BcraFile,
+  type BcraItem,
+  type BcraRule,
 } from "@/features/regulatory-reports/bcra.supabase";
 import { userMessage } from "@/shared/lib/errors";
 import { type StatusPeriod } from "./bcra-reports.types";

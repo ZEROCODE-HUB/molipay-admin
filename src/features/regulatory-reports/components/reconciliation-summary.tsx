@@ -13,7 +13,7 @@ export function ReconciliationSummary({
 }) {
   return (
     <Card className="p-4">
-      <h4 className="font-display text-[11px] font-semibold uppercase tracking-widest text-muted-foreground mb-3">
+      <h4 className="font-display text-[11px] font-medium text-muted-foreground mb-3">
         No encontrados — detalle paginado (10 por página) · cruce ID_DEBIN → id_txn (+ fallback
         monto+fecha)
       </h4>
@@ -21,7 +21,7 @@ export function ReconciliationSummary({
         const noFounds = summary.items.filter((it) => it.estado === "no_encontrado");
         if (noFounds.length === 0)
           return (
-            <span className="inline-flex rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+            <span className="inline-flex rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground">
               Sin IDs — todo conciliado
             </span>
           );
@@ -80,7 +80,7 @@ export function ReconciliationSummary({
       })()}
       {summary.idsDiferenciaMonto.length > 0 && (
         <div className="mt-3">
-          <div className="text-[11px] font-semibold text-muted-foreground mb-1.5">
+          <div className="text-[11px] font-medium text-muted-foreground mb-1.5">
             Diferencias de monto ({summary.idsDiferenciaMonto.length})
           </div>
           <div className="flex flex-wrap gap-1">

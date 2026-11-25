@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { Modal } from "@/shared/ui/modal";
 import type { ReactNode } from "react";
 import { Badge } from "@/shared/ui/badge";
@@ -78,16 +79,16 @@ export function DetailModal({
     <Modal open onClose={onClose} size="custom" className="max-w-lg">
       <div className="min-h-0 flex-1 overflow-y-auto border mx-4 p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="font-display font-semibold">{title}</h3>
+          <h3 className="font-display font-medium">{title}</h3>
           <button onClick={onClose} className="p-1 hover:opacity-70 text-muted-foreground">
-            ✕
+            <X size={16} aria-hidden />
           </button>
         </div>
         <dl className="space-y-3 text-sm">
           {rows.map((r) => (
             <div key={r.label} className="flex justify-between gap-4">
               <dt className="text-muted-foreground shrink-0">{r.label}</dt>
-              <dd className="font-semibold text-right">{r.value}</dd>
+              <dd className="font-medium text-right">{r.value}</dd>
             </div>
           ))}
         </dl>
@@ -117,12 +118,12 @@ export function MovementDetail({ m, onClose }: { m: Movimiento; onClose: () => v
         { label: "CVU", value: <span className="font-mono text-xs">{m.cvu}</span> },
         {
           label: "Monto",
-          value: <span className="font-mono font-semibold tabular-nums">{m.monto}</span>,
+          value: <span className="font-mono font-medium tabular-nums">{m.monto}</span>,
         },
         ...(m.desglose
           ? [
               {
-                label: `Comisión (${m.desglose.porcentajeImpuesto}% imp. no incluido)`,
+                label: `Comision (${m.desglose.porcentajeImpuesto}% imp. no incluido)`,
                 value: (
                   <span className="font-mono tabular-nums">{formatMoney(m.desglose.comision)}</span>
                 ),
@@ -136,7 +137,7 @@ export function MovementDetail({ m, onClose }: { m: Movimiento; onClose: () => v
               {
                 label: "Monto cobrado al cliente",
                 value: (
-                  <span className="font-mono font-semibold tabular-nums">
+                  <span className="font-mono font-medium tabular-nums">
                     {formatMoney(m.desglose.total)}
                   </span>
                 ),

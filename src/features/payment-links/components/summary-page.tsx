@@ -1,9 +1,10 @@
 import { listOpenMerchantDebts } from "@/features/payment-links/advances.supabase";
 import { userMessage } from "@/shared/lib/errors";
 import { useState, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Card } from "@/shared/ui/card";
+import { StatItem, StatStrip } from "@/shared/ui/stat-strip";
 import { Badge } from "@/shared/ui/badge";
 import { DataTable, type Column } from "@/shared/ui/data-table";
 import { Wallet, Landmark, Percent, ArrowUpRight, Calendar } from "lucide-react";
@@ -64,6 +65,7 @@ export function SummaryPage() {
 
   // KPIs del periodo: los calcula la base (resumen_acreditaciones).
   const summaryQ = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: [...QK_ACRED, "resumen-general", from, to],
     queryFn: () => summaryCredits(from, to),
   });
@@ -96,8 +98,10 @@ export function SummaryPage() {
   // Una linea por comercio: lotes del archivo de Payway del periodo, adelanto
   // vigente y deuda por contracargos.
   const batchesQ = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: [...QK_ACRED, "resumen-general-lotes", from, to],
-    queryFn: () => listBatchesV2({ desde: from, hasta: to, origen: "archivo", fechaEfectiva: true }, 0, 2000),
+    queryFn: () =>
+      listBatchesV2({ desde: from, hasta: to, origen: "archivo", fechaEfectiva: true }, 0, 2000),
   });
   const advancesQ = useQuery({
     queryKey: [...QK_ACRED, "resumen-general-adelantos"],
@@ -192,7 +196,7 @@ export function SummaryPage() {
       filterable: true,
       render: (r) => (
         <div>
-          <div className="font-semibold text-sm">{r.comercio}</div>
+          <div className="font-medium text-sm">{r.comercio}</div>
           <div className="font-mono text-xs text-muted-foreground">{r.legajo}</div>
         </div>
       ),
@@ -205,17 +209,17 @@ export function SummaryPage() {
         <div>
           <span className="font-mono text-amber-700">{formatMoney(r.pendiente)}</span>
           {r.iibb > 0 && (
-            <div className="text-[10px] text-muted-foreground">IIBB {formatMoney(r.iibb)}</div>
+            <div className="text-[11px] text-muted-foreground">IIBB {formatMoney(r.iibb)}</div>
           )}
           {r.dyc > 0 && (
-            <div className="text-[10px] text-muted-foreground">DyC {formatMoney(r.dyc)}</div>
+            <div className="text-[11px] text-muted-foreground">DyC {formatMoney(r.dyc)}</div>
           )}
         </div>
       ),
     },
     {
       key: "comisionMoli",
-      label: "Comisión Moli",
+      label: "Comision Moli",
       hint: "Tasa MoliPay + cierre de lote 0,45%.",
       render: (r) => (
         <span className="font-mono text-emerald-700">{formatMoney(r.comisionMoli)}</span>
@@ -223,7 +227,7 @@ export function SummaryPage() {
     },
     {
       key: "comisionPayway",
-      label: "Comisión PayWay",
+      label: "Comision PayWay",
       hint: "Costo de servicio que descontó Payway en el archivo.",
       render: (r) => <span className="font-mono">{formatMoney(r.comisionPayway)}</span>,
     },
@@ -231,9 +235,7 @@ export function SummaryPage() {
       key: "pendienteNeto",
       label: "Pendiente neto",
       hint: "Neto a acreditar de los lotes que todavía no se acreditaron.",
-      render: (r) => (
-        <span className="font-mono font-semibold">{formatMoney(r.pendienteNeto)}</span>
-      ),
+      render: (r) => <span className="font-mono font-medium">{formatMoney(r.pendienteNeto)}</span>,
     },
     {
       key: "adelanto",
@@ -254,7 +256,7 @@ export function SummaryPage() {
               {r.adelanto.estado}
             </Badge>
             {r.compensado > 0 && (
-              <div className="text-[10px] text-muted-foreground mt-0.5">
+              <div className="text-[11px] text-muted-foreground mt-0.5">
                 {formatMoney(r.compensado)} compensado en lotes
               </div>
             )}
@@ -267,10 +269,10 @@ export function SummaryPage() {
     },
     {
       key: "acreditacion",
-      label: "Acreditación",
-      hint: "Neto ya acreditado al comercio en el período.",
+      label: "Acreditacion",
+      hint: "Neto ya acreditado al comercio en el periodo.",
       render: (r) => (
-        <span className="font-mono font-semibold text-emerald-700">
+        <span className="font-mono font-medium text-emerald-700">
           {formatMoney(r.acreditacion)}
         </span>
       ),
@@ -278,7 +280,7 @@ export function SummaryPage() {
     {
       key: "contracargo",
       label: "Contracargo retenido",
-      hint: "Retenido en los lotes del período por contracargos, y deuda abierta (contracargos o lotes negativos).",
+      hint: "Retenido en los lotes del periodo por contracargos, y deuda abierta (contracargos o lotes negativos).",
       render: (r) =>
         r.retenido || r.contracargo || r.recupero ? (
           <div className="font-mono text-xs">
@@ -321,34 +323,55 @@ export function SummaryPage() {
         </select>
         <Badge tone="neutral">{period}</Badge>
         {r && (
-          <Badge
-            tone={r.semaforo === "rojo" ? "danger" : r.semaforo === "amarillo" ? "warn" : "success"}
-          >
+          <span className="inline-flex h-9 items-center gap-2 rounded-md border bg-card px-3 text-xs text-muted-foreground">
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                r.semaforo === "rojo"
+                  ? "bg-red-500"
+                  : r.semaforo === "amarillo"
+                    ? "bg-amber-500"
+                    : "bg-emerald-500"
+              }`}
+            />
             {r.semaforo === "rojo"
-              ? "Rojo: no cierra"
+              ? "No cierra"
               : r.semaforo === "amarillo"
-                ? "Amarillo: hay pendientes"
-                : "Verde: todo cierra"}
-          </Badge>
+                ? "Hay pendientes"
+                : "Todo cierra"}
+          </span>
         )}
         {summaryQ.isError && (
           <span className="text-xs text-red-700">{userMessage(summaryQ.error)}</span>
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
-        <Card className="p-4">
-          <div className="text-xs text-muted-foreground flex items-center gap-1">
-            <Wallet size={12} /> Total pendiente de acreditar
-          </div>
-          <div className="font-mono text-xl font-semibold mt-1">{formatMoney(kpi.pendiente)}</div>
-          <div className="text-xs text-muted-foreground mt-1">Máximo adelantable</div>
-        </Card>
+      <StatStrip>
+        <StatItem
+          label="Total pendiente de acreditar"
+          value={formatMoney(kpi.pendiente)}
+          sub="Máximo adelantable"
+        />
+        <StatItem label="Total bruto" value={formatMoney(kpi.bruto)} sub="Suma de operaciones" />
+        <StatItem
+          label="Neto MoliPay"
+          value={formatMoney(kpi.netoMoliPay)}
+          sub="Tasa MoliPay + cierre de lote del período"
+        />
+        <StatItem
+          label="Neto Payway"
+          value={formatMoney(kpi.netoPayWay)}
+          sub="Costo de servicio de la pasarela"
+        />
+      </StatStrip>
+
+      <div className="mb-4 grid gap-4 lg:grid-cols-[2fr_1fr]">
         <Card className="p-4">
           <div className="text-xs text-muted-foreground flex items-center gap-1">
             <Landmark size={12} /> Fondos de Payway en la recaudadora de MoliPay
           </div>
-          <div className="font-mono text-xl font-semibold mt-1">{formatMoney(kpi.recaudadora)}</div>
+          <div className="font-mono text-xl font-medium mt-1 tabular-nums">
+            {formatMoney(kpi.recaudadora)}
+          </div>
           <div className="text-xs text-muted-foreground mt-1">
             Saldo actual · no depende del período
           </div>
@@ -383,33 +406,10 @@ export function SummaryPage() {
           </dl>
         </Card>
         <Card className="p-4">
-          <div className="text-xs text-muted-foreground">Total bruto</div>
-          <div className="font-mono text-xl font-semibold mt-1">{formatMoney(kpi.bruto)}</div>
-          <div className="text-xs text-muted-foreground mt-1">Suma operaciones</div>
-        </Card>
-        <Card className="p-4 border-primary/20">
-          <div className="text-xs text-muted-foreground flex items-center gap-1">
-            <Percent size={12} /> Neto MoliPay
-          </div>
-          <div className="font-mono text-xl font-semibold mt-1 text-emerald-700">
-            {formatMoney(kpi.netoMoliPay)}
-          </div>
-          <div className="text-[11px] text-muted-foreground mt-1">
-            Tasa MoliPay + cierre de lote — cuánto genera en el período
-          </div>
-        </Card>
-        <Card className="p-4">
-          <div className="text-xs text-muted-foreground flex items-center gap-1">
-            <ArrowUpRight size={12} /> Neto PayWay
-          </div>
-          <div className="font-mono text-xl font-semibold mt-1">{formatMoney(kpi.netoPayWay)}</div>
-          <div className="text-[11px] text-muted-foreground mt-1">
-            Costo de servicio de la pasarela
-          </div>
-        </Card>
-        <Card className="p-4">
           <div className="text-xs text-muted-foreground">Impuestos</div>
-          <div className="font-mono text-xl font-semibold mt-1">{formatMoney(kpi.impuestos)}</div>
+          <div className="font-mono text-xl font-medium mt-1 tabular-nums">
+            {formatMoney(kpi.impuestos)}
+          </div>
           <div className="text-xs text-muted-foreground mt-1">
             IVA, impuestos asignados e impuestos de Payway
           </div>
@@ -417,7 +417,7 @@ export function SummaryPage() {
       </div>
 
       <Card className="p-4 mb-4">
-        <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2">
+        <h4 className="font-display text-sm font-medium text-foreground mb-2">
           Resultado económico del período
         </h4>
         <div className="space-y-2 text-sm">
@@ -427,11 +427,11 @@ export function SummaryPage() {
           </div>
           <div className="flex justify-between text-xs">
             <span className="text-muted-foreground">Impuestos</span>
-            <span className="font-mono text-red-600">- {formatMoney(kpi.impuestos)}</span>
+            <span className="font-mono text-muted-foreground">− {formatMoney(kpi.impuestos)}</span>
           </div>
           <div className="flex justify-between text-xs">
             <span className="text-muted-foreground">Neto PayWay</span>
-            <span className="font-mono text-red-600">- {formatMoney(kpi.netoPayWay)}</span>
+            <span className="font-mono text-muted-foreground">− {formatMoney(kpi.netoPayWay)}</span>
           </div>
           {(totals.iibb > 0 || totals.dyc > 0) && (
             <div className="flex justify-between text-[11px] pl-3">
@@ -448,27 +448,33 @@ export function SummaryPage() {
           {totals.retenido > 0 && (
             <div className="flex justify-between text-xs">
               <span className="text-muted-foreground">Retenido por contracargos</span>
-              <span className="font-mono text-red-600">- {formatMoney(totals.retenido)}</span>
+              <span className="font-mono text-muted-foreground">
+                − {formatMoney(totals.retenido)}
+              </span>
             </div>
           )}
           {totals.compensado > 0 && (
             <div className="flex justify-between text-xs">
               <span className="text-muted-foreground">Adelantos compensados</span>
-              <span className="font-mono text-red-600">- {formatMoney(totals.compensado)}</span>
+              <span className="font-mono text-muted-foreground">
+                − {formatMoney(totals.compensado)}
+              </span>
             </div>
           )}
           {totals.recupero > 0 && (
             <div className="flex justify-between text-xs">
               <span className="text-muted-foreground">Recupero de deuda</span>
-              <span className="font-mono text-red-600">- {formatMoney(totals.recupero)}</span>
+              <span className="font-mono text-muted-foreground">
+                − {formatMoney(totals.recupero)}
+              </span>
             </div>
           )}
-          <div className="flex justify-between text-xs font-semibold">
+          <div className="flex justify-between text-xs font-medium">
             <span>Neto para comercios (acreditado + por acreditar)</span>
             <span className="font-mono">{formatMoney(totals.neto)}</span>
           </div>
           <div className="border-t my-2" />
-          <div className="flex justify-between font-semibold">
+          <div className="flex justify-between font-medium">
             <span>En cuenta + por entrar de Payway</span>
             <span className="font-mono">{formatMoney(kpi.recaudadora + kpi.porEntrar)}</span>
           </div>
@@ -476,7 +482,7 @@ export function SummaryPage() {
       </Card>
 
       <Card className="p-4">
-        <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">
+        <h4 className="font-display text-sm font-medium text-foreground mb-3">
           Impuestos y pagos asociados por comercio
         </h4>
         <DataTable
@@ -488,7 +494,7 @@ export function SummaryPage() {
         />
         <p className="text-[11px] text-muted-foreground mt-2">
           Una línea por comercio con impuestos, comisiones Moli/PayWay, pendiente neto, adelanto y
-          estado, acreditación y contracargo retenido.
+          estado, acreditacion y contracargo retenido.
         </p>
       </Card>
     </PermissionGuard>

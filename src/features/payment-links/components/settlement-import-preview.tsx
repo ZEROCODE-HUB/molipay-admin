@@ -55,7 +55,7 @@ export function SettlementImportPreview({
           <Card className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-sm">
-                <span className="font-semibold">{file?.name}</span>
+                <span className="font-medium">{file?.name}</span>
                 <span className="text-muted-foreground">
                   {" "}
                   · Desde {date(range.desde ?? t.desde)} hasta {date(range.hasta ?? t.hasta)}
@@ -79,7 +79,7 @@ export function SettlementImportPreview({
             </div>
             {preview.por_fecha_marca.length > 0 && (
               <div>
-                <div className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">
+                <div className="text-[11px] text-muted-foreground mb-1">
                   Neto por fecha y bandera (debe coincidir con lo que entró a la recaudadora)
                 </div>
                 <div className="flex flex-wrap gap-2">

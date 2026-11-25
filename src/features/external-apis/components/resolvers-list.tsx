@@ -1,5 +1,4 @@
 import { Pagination } from "@/shared/ui/pagination";
-import { LoadingBlock } from "@/shared/ui/loading-block";
 import { DataTable } from "@/shared/ui/data-table";
 import { ActionsDropdown } from "@/shared/ui/actions-dropdown";
 import { StatusMessage } from "@/shared/ui/status-message";
@@ -38,20 +37,20 @@ export function ResolversList({
 >) {
   return (
     <>
-      {isLoading ? (
-        <LoadingBlock label="Cargando resolvers…" />
-      ) : isError ? (
+      {isError ? (
         <StatusMessage
           kind={err?.kind === "permission" ? "permission" : "error"}
           errorTitle="Ocurrió un error al cargar los resolvers"
           message={err?.message ?? "Error desconocido"}
           onRetry={() => refetch()}
         />
-      ) : isEmpty ? (
+      ) : !isLoading && isEmpty ? (
         <StatusMessage kind="empty" message="No hay resolvers que coincidan con la búsqueda." />
       ) : (
         <>
           <DataTable
+            loading={isLoading}
+            refreshing={isFetching && !isLoading}
             columns={columns}
             data={rows}
             keyExtractor={(r) => r.id}

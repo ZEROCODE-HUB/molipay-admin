@@ -1,11 +1,11 @@
 import {
-type ActivityAmount,
-type AlertRule,
-type MinorsPolicy,
-type ScheduleDay,
+  type ActivityAmount,
+  type AlertRule,
+  type MinorsPolicy,
+  type ScheduleDay,
 } from "@/features/alerts/alert-rules.supabase";
 import { normalizeValue } from "@/features/alerts/components/chips-select";
-import { type Draft,type GroupView,type RuleToSave } from "./alert-settings.types";
+import { type Draft, type GroupView, type RuleToSave } from "./alert-settings.types";
 
 export const dayNames = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 

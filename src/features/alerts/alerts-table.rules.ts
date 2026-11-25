@@ -1,6 +1,6 @@
 import {
-ALERT_STATUS_LABEL,
-type AlertStatus,
+  ALERT_STATUS_LABEL,
+  type AlertStatus,
 } from "@/features/regulatory-reports/compliance.supabase";
 
 /** Clave de cache compartida: quien cree alertas (simulador, barrido) la invalida. */

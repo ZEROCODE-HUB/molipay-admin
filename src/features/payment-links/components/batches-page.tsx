@@ -53,7 +53,7 @@ export function BatchesPage() {
           onClick={() => setTab("lotes")}
           className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
             tab === "lotes"
-              ? "border-primary text-primary"
+              ? "border-primary text-foreground"
               : "border-transparent text-muted-foreground hover:text-foreground"
           }`}
         >
@@ -63,7 +63,7 @@ export function BatchesPage() {
           onClick={() => setTab("resumen")}
           className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
             tab === "resumen"
-              ? "border-primary text-primary"
+              ? "border-primary text-foreground"
               : "border-transparent text-muted-foreground hover:text-foreground"
           }`}
         >

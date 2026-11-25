@@ -3,7 +3,7 @@ import { BATCH_COLUMNS, SUMMARY_COLUMNS } from "./batches-columns";
 import { batchesToCsvLines } from "@/features/payment-links/batches-csv";
 import { summarizeBatchesByMerchant } from "@/features/payment-links/batches-summary.rules";
 import { downloadBlob } from "@/shared/lib/download";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { type BatchCredit, type StatusBatch } from "@/infrastructure/supabase/legacy/types";
@@ -85,6 +85,7 @@ export function useBatchesPage() {
   };
 
   const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: ["lotes", filters],
     queryFn: () => listBatches(filters),
   });
@@ -96,6 +97,7 @@ export function useBatchesPage() {
   // KPIs. Se invalidan junto con ["lotes", ...] al hacer cualquier
   // mutación, así que las cards se refrescan solas.
   const summaryQuery = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: ["lotes-resumen", dateFrom, dateTo],
     queryFn: () =>
       summaryBatches({ fechaDesde: dateFrom || undefined, fechaHasta: dateTo || undefined }),

@@ -1,25 +1,25 @@
 import { useState } from "react";
-import { Save,ShieldAlert } from "lucide-react";
+import { Save, ShieldAlert } from "lucide-react";
 import { userMessage } from "@/shared/lib/errors";
 import { Badge } from "@/shared/ui/badge";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { useExternalApiActions } from "../external-apis.hooks";
 import {
-ENVIRONMENT_LABEL,
-HTTP_METHOD_CLASS,
-INTEGRATION_STATUS_LABEL,
-changedPermissions,
-groupByPath,
-integrationStatusTone,
-isPermissionLocked,
-matrixFromServer,
-parseIpList,
-storedPermission,
-type PermissionMatrix,
+  ENVIRONMENT_LABEL,
+  HTTP_METHOD_CLASS,
+  INTEGRATION_STATUS_LABEL,
+  changedPermissions,
+  groupByPath,
+  integrationStatusTone,
+  isPermissionLocked,
+  matrixFromServer,
+  parseIpList,
+  storedPermission,
+  type PermissionMatrix,
 } from "../external-apis.rules";
-import type { ApiEnvironment,EndpointPermission,IntegrationDetail } from "../external-apis.types";
+import type { ApiEnvironment, EndpointPermission, IntegrationDetail } from "../external-apis.types";
 
 const ENVIRONMENTS: ApiEnvironment[] = ["sandbox", "production"];
 
@@ -40,8 +40,8 @@ function PermissionsMatrix({
 }) {
   return (
     <table className="w-full text-sm">
-      <thead className="bg-muted/50 text-xs uppercase tracking-wider text-muted-foreground">
-        <tr className="text-left">
+      <thead className="bg-muted/50 text-xs text-muted-foreground">
+        <tr className="">
           <th className="px-4 py-2.5">Endpoint</th>
           <th className="px-4 py-2.5">Métodos habilitados en {ENVIRONMENT_LABEL[environment]}</th>
         </tr>
@@ -49,11 +49,11 @@ function PermissionsMatrix({
       <tbody className="divide-y">
         {groupByPath(permissions).map(([path, methods]) => (
           <tr key={path} className="align-top">
-            <td className="px-4 py-3">
+            <td className="px-4 py-2.5">
               <div className="font-mono text-xs">{path}</div>
               <div className="text-[11px] text-muted-foreground">{methods[0]?.category}</div>
             </td>
-            <td className="px-4 py-3">
+            <td className="px-4 py-2.5">
               <div className="flex flex-wrap gap-2">
                 {methods.map((p) => {
                   const locked = isPermissionLocked(p, environment);
@@ -75,13 +75,13 @@ function PermissionsMatrix({
                         onChange={(e) => onToggle(p.endpointId, e.target.checked)}
                       />
                       <span
-                        className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${HTTP_METHOD_CLASS[p.method] ?? "bg-muted"}`}
+                        className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${HTTP_METHOD_CLASS[p.method] ?? "bg-muted"}`}
                       >
                         {p.method}
                       </span>
                       <span>{p.name}</span>
                       {!p.enabledByDefaultInProduction && environment === "production" && (
-                        <span className="text-[10px] font-semibold text-red-700">mueve fondos</span>
+                        <span className="text-[11px] font-medium text-red-700">mueve fondos</span>
                       )}
                     </label>
                   );
@@ -170,7 +170,7 @@ export function PermissionsEditor({
               key={env}
               type="button"
               onClick={() => setEnvironment(env)}
-              className={`h-10 rounded-md border px-4 text-sm font-semibold ${
+              className={`h-10 rounded-md border px-4 text-sm font-medium ${
                 environment === env
                   ? "border-primary bg-primary text-primary-foreground"
                   : "bg-card hover:bg-muted"
@@ -210,7 +210,7 @@ export function PermissionsEditor({
 
         <div className="space-y-4">
           <Card className="space-y-3 p-5">
-            <h4 className="font-display text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <h4 className="font-display text-xs font-medium text-muted-foreground">
               Límite de peticiones
             </h4>
             <div>
@@ -243,7 +243,7 @@ export function PermissionsEditor({
             </div>
           </Card>
           <Card className="space-y-2 p-5">
-            <h4 className="font-display text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <h4 className="font-display text-xs font-medium text-muted-foreground">
               IPs autorizadas
             </h4>
             <textarea

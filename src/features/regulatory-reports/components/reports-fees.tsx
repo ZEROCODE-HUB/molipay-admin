@@ -1,4 +1,4 @@
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { Badge } from "@/shared/ui/badge";
 import { downloadXlsx } from "@/shared/lib/download";
 import { Download } from "lucide-react";
@@ -71,7 +71,7 @@ export function ReportsFees() {
   const columns: Column<Fee>[] = [
     {
       key: "periodo",
-      label: "Período",
+      label: "Periodo",
       filterable: "date",
       sortable: true,
       render: (r) => (
@@ -101,7 +101,7 @@ export function ReportsFees() {
     },
     {
       key: "comision",
-      label: "Comisión",
+      label: "Comision",
       sortable: true,
       render: (r) => <span className="font-mono tabular-nums">{r.comision}</span>,
     },
@@ -122,7 +122,7 @@ export function ReportsFees() {
               },
             ])
           }
-          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
         >
           <Download size={14} /> XLS
         </button>

@@ -24,9 +24,7 @@ export function BrandsSection(props: { comercioId: string }) {
   return (
     <Card className="p-5">
       <div className="flex items-center justify-between mb-4">
-        <h4 className="font-display text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Banderas
-        </h4>
+        <h4 className="font-display text-xs font-medium text-muted-foreground">Banderas</h4>
         <BtnPrimary type="button" onClick={openCreate} className="h-8 px-3 text-xs">
           <Plus size={14} /> Agregar bandera
         </BtnPrimary>

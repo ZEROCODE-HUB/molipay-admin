@@ -17,11 +17,11 @@ export function ExceptionsPage() {
     <PermissionGuard recurso="comercios">
       <PageHeader
         title="Excepciones de importación"
-        description="Renglones del archivo de Payway que no se pudieron asignar a un comercio o que no cuadran con las ventas. No se acredita nada a ciegas."
+        description="Renglones del archivo de Payway sin comercio asignado o que no cuadran con las ventas"
         action={
           <Link
             to="/admin/comercios/link-pago/liquidaciones"
-            className="text-sm font-semibold text-primary hover:underline"
+            className="text-sm font-medium text-primary hover:underline"
           >
             Cargar liquidaciones
           </Link>
@@ -30,20 +30,16 @@ export function ExceptionsPage() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
         <Card className="p-4">
-          <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
-            Excepciones abiertas
-          </div>
-          <div className="text-lg font-semibold mt-1">{abiertas.length}</div>
+          <div className="text-[11px] text-muted-foreground">Excepciones abiertas</div>
+          <div className="text-lg font-medium mt-1 tabular-nums">{abiertas.length}</div>
           <div className="text-[11px] text-muted-foreground">
             <Amount v={abiertas.reduce((a, r) => a + Number(r.total_neto), 0)} /> sin asignar
           </div>
         </Card>
         {summaryByKind.map(([t, g]) => (
           <Card key={t} className="p-4">
-            <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
-              {KIND_EXCEPCION_LABEL[t] ?? t}
-            </div>
-            <div className="text-lg font-semibold mt-1">{g.n}</div>
+            <div className="text-[11px] text-muted-foreground">{KIND_EXCEPCION_LABEL[t] ?? t}</div>
+            <div className="text-lg font-medium mt-1 tabular-nums">{g.n}</div>
             <div className="text-[11px] text-muted-foreground">
               <Amount v={g.neto} />
             </div>

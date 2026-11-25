@@ -24,7 +24,7 @@ function ConfiguracionLayout() {
     <div className="space-y-4">
       <PageHeader
         title="Gestor de Integraciones"
-        description="Seguimiento del estado de las integraciones que alimentan a la plataforma."
+        description="Seguimiento del estado de las integraciones que alimentan a la plataforma"
         action={<DeveloperModeToggle />}
       />
       <TabLayout tabs={tabs}>

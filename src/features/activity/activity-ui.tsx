@@ -6,7 +6,7 @@ import { BtnOutline } from "@/shared/ui/button";
 
 export function FilterField({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label className="flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
+    <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
       {label}
       {children}
     </label>
@@ -53,7 +53,7 @@ export function ActivityTable<T>({
               {columns.map((c) => (
                 <th
                   key={c.key}
-                  className={`sticky top-0 z-10 bg-muted px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground shadow-[inset_0_-1px_0_rgba(0,0,0,0.08)] ${c.className ?? ""}`}
+                  className={`sticky top-0 z-10 bg-muted px-3 py-2.5 text-left text-xs font-medium text-muted-foreground shadow-[inset_0_-1px_0_rgba(0,0,0,0.08)] ${c.className ?? ""}`}
                 >
                   {c.label}
                 </th>

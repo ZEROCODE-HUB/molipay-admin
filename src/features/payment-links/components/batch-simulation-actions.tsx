@@ -76,7 +76,7 @@ export function BatchSimulationActions({
       {batch.estado === "Programado" && (
         <button
           onClick={() => void downloadSettlement()}
-          className="h-9 px-4 rounded-md text-sm font-semibold bg-card border text-foreground hover:bg-muted"
+          className="h-9 px-4 rounded-md text-sm font-medium bg-card border text-foreground hover:bg-muted"
           title="Genera un archivo de Payway coherente con este lote, para probar el flujo Programado → Pendiente sin esperar al archivo real"
         >
           <FileUp size={14} className="inline mr-1.5" /> Descargar CSV de prueba
@@ -85,7 +85,7 @@ export function BatchSimulationActions({
       {open && movs.length > 0 && (
         <button
           onClick={() => void downloadChargeback()}
-          className="h-9 px-4 rounded-md text-sm font-semibold bg-card border border-red-200 text-red-700 hover:bg-red-50"
+          className="h-9 px-4 rounded-md text-sm font-medium bg-card border border-red-200 text-red-700 hover:bg-red-50"
           title="Reporte de Contracargos de Payway con una venta real de este lote, elegida al azar. Se sube en Contracargos → Importar."
         >
           <AlertTriangle size={14} className="inline mr-1.5" /> Descargar contracargo de prueba
@@ -94,7 +94,7 @@ export function BatchSimulationActions({
       {batch.estado === "Programado" && (
         <button
           onClick={() => onSubirCsv(batch)}
-          className="h-9 px-4 rounded-md text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90"
+          className="h-9 px-4 rounded-md text-sm font-medium bg-primary text-primary-foreground hover:opacity-90"
         >
           <FileUp size={14} className="inline mr-1.5" /> Subir CSV
         </button>

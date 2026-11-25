@@ -47,7 +47,7 @@ export function ChargebackSaleSection({ c }: { c: Contra }) {
 
   return (
     <Card className="space-y-3 p-4">
-      <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <h4 className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <Search size={12} /> Venta del contracargo
       </h4>
       <p className="text-xs text-muted-foreground">
@@ -86,7 +86,7 @@ export function ChargebackSaleSection({ c }: { c: Contra }) {
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-semibold">{formatMoney(s.monto)}</span>
+                  <span className="font-mono font-medium">{formatMoney(s.monto)}</span>
                   {s.exacto && <Badge tone="success">Mismo importe</Badge>}
                 </div>
                 <div className="truncate text-xs text-muted-foreground">

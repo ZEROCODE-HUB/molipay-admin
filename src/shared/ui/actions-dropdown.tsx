@@ -1,6 +1,6 @@
-import { useState,useRef,useEffect,type MouseEvent as ReactMouseEvent } from "react";
+import { useState, useRef, useEffect, type MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
-import { MoreHorizontal,type LucideIcon } from "lucide-react";
+import { ChevronDown, MoreHorizontal, type LucideIcon } from "lucide-react";
 
 export type ActionItem = {
   label: string;
@@ -12,9 +12,11 @@ export type ActionItem = {
 
 type ActionsDropdownProps = {
   actions: ActionItem[];
+  /** Texto del boton (p. ej. "Más acciones"); sin texto, el boton es solo el icono. */
+  label?: string;
 };
 
-export function ActionsDropdown({ actions }: ActionsDropdownProps) {
+export function ActionsDropdown({ actions, label }: ActionsDropdownProps) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -55,14 +57,25 @@ export function ActionsDropdown({ actions }: ActionsDropdownProps) {
 
   return (
     <div ref={triggerRef} className="relative inline-block">
-      <button
-        type="button"
-        onClick={toggle}
-        className="p-1.5 rounded-md hover:bg-muted transition-colors"
-        aria-label="Acciones"
-      >
-        <MoreHorizontal size={16} />
-      </button>
+      {label ? (
+        <button
+          type="button"
+          onClick={toggle}
+          aria-expanded={open}
+          className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+        >
+          {label} <ChevronDown size={14} />
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={toggle}
+          className="p-1.5 rounded-md hover:bg-muted transition-colors"
+          aria-label="Acciones"
+        >
+          <MoreHorizontal size={16} />
+        </button>
+      )}
       {open &&
         coords &&
         createPortal(

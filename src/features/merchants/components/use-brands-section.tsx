@@ -1,4 +1,4 @@
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import { userMessage } from "@/shared/lib/errors";
 
 /** Estado y acciones de BrandsSection: el componente solo dibuja. */

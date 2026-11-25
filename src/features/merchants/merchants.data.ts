@@ -1,6 +1,6 @@
 import {
-methodsPaymentInitials,
-type MethodPayment,
+  methodsPaymentInitials,
+  type MethodPayment,
 } from "@/features/merchants/payment-methods.data";
 import type { KindPerson } from "@/features/customers/customers.data";
 

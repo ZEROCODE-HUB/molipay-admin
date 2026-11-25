@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Modal,ModalBody,ModalHeader,useModalTitleId,type ModalSize } from "@/shared/ui/modal";
+import { Modal, ModalBody, ModalHeader, useModalTitleId, type ModalSize } from "@/shared/ui/modal";
 
 /** Modal simple de contenido (detalle, informacion) con titulo y cierre. */
 export function ModalDialog({

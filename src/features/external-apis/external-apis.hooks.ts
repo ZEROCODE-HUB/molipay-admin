@@ -1,14 +1,14 @@
 import { useMemo } from "react";
-import { useQuery,useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth/auth.hooks";
 import { useCan } from "@/features/rbac/rbac.hooks";
-import { externalApiKeys,externalApiQueries } from "./external-apis.queries";
+import { externalApiKeys, externalApiQueries } from "./external-apis.queries";
 import * as api from "./external-apis.supabase";
 import type {
-ApiEndpointFilters,
-ApiEndpointInput,
-ApiEnvironment,
-EndpointStatus,
+  ApiEndpointFilters,
+  ApiEndpointInput,
+  ApiEnvironment,
+  EndpointStatus,
 } from "./external-apis.types";
 
 function useSessionUserId(): string {

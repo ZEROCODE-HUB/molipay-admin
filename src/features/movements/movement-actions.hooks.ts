@@ -1,4 +1,4 @@
-import { useMutation,useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { changeStatusMovement } from "@/infrastructure/supabase/legacy/edge";
 
 /** Mutación para cambiar el estado de un movimiento vía Edge Function atómica. */

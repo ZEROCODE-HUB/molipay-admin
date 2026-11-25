@@ -143,7 +143,7 @@ export function TaxFormModal({
       {cargaRates && (
         <div className="space-y-3 border-t border-border pt-4">
           <div className="flex items-center justify-between">
-            <h4 className="font-display text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <h4 className="font-display text-xs font-medium text-muted-foreground">
               Alícuotas ({form.alicuotas.length})
             </h4>
             <BtnOutline

@@ -5,12 +5,13 @@ import { QK_REGISTRIES, listRegistriesIibb } from "@/features/taxes/iibb-registr
 import { NEEDS_ACTION, monthEnCurso, segmentState } from "@/features/taxes/tax-reports.rules";
 import { useCan } from "@/features/rbac/rbac.hooks";
 import { PermissionGuard } from "@/features/rbac/access-gate";
-import { FileArchive } from "lucide-react";
+import { FileArchive, SlidersHorizontal } from "lucide-react";
 import { PageHeader } from "@/shared/ui/page-header";
-import { BtnPrimary } from "@/shared/ui/button";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
+import { SegmentConfigDialog } from "./segment-config-dialog";
 import { GenerateReportDialog } from "./generate-report-dialog";
 import { IibbSegmentPanel } from "./iibb-segment-panel";
-import { IibbReportsTable } from "./iibb-reports-table";
+import { IIBB_REPORTS_ACTIONS_ID, IibbReportsTable } from "./iibb-reports-table";
 import { FilingExportsLog } from "./filing-exports-log";
 import { LoadRegistryDialog } from "./load-registry-dialog";
 import { RegistriesManagement } from "./registries-management";
@@ -30,7 +31,8 @@ export function IibbPage() {
   const [tab, setTab] = useState<TabKey>("presentaciones");
   const [load, setLoad] = useState(false);
   const [pick, setPick] = useState(false);
-  const [open, setOpen] = useState<{ periodo: string; tramo: 1 | 2 | 3 } | null>(null);
+  const [tiersOpen, setTiersOpen] = useState(false);
+  const [open, setOpen] = useState<{ periodo: string; tramo: number } | null>(null);
 
   // Lo que pide atencion, a la vista en cada pestania.
   const registries = useQuery({ queryKey: QK_REGISTRIES, queryFn: listRegistriesIibb });
@@ -53,8 +55,9 @@ export function IibbPage() {
   return (
     <PermissionGuard recurso="impuestos">
       <PageHeader
+        large
         title="Ingresos Brutos"
-        description="Padrón SIRCUPA y reporte decenal de retenciones."
+        description="Padrón SIRCUPA y reporte de retenciones por tramo"
       />
 
       <section className="bg-card border rounded-lg">
@@ -66,13 +69,13 @@ export function IibbPage() {
               onClick={() => setTab(t.key)}
               className={`whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 -mb-px transition-colors ${
                 tab === t.key
-                  ? "border-primary text-primary"
+                  ? "border-primary text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
               {t.label}
               {alert[t.key] && (
-                <span className="ml-2 rounded-full bg-red-100 px-1.5 py-0.5 text-[10px] font-semibold text-red-700">
+                <span className="ml-2 rounded-full bg-red-100 px-1.5 py-0.5 text-[11px] font-medium text-red-700">
                   {alert[t.key]}
                 </span>
               )}
@@ -87,15 +90,20 @@ export function IibbPage() {
             <>
               <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h3 className="font-display font-semibold text-base">Presentaciones</h3>
+                  <h3 className="font-display font-medium text-base">Presentaciones</h3>
                   <p className="text-sm text-muted-foreground">
-                    Reporte decenal por período y tramo: se descarga el .zip y se presenta en
-                    SIRCUPA
+                    Reporte por período y tramo: se descarga el .zip y se presenta en SIRCUPA
                   </p>
                 </div>
-                <BtnPrimary onClick={() => setPick(true)}>
-                  <FileArchive size={14} /> Generar reporte
-                </BtnPrimary>
+                <div className="flex items-center gap-2">
+                  <BtnOutline onClick={() => setTiersOpen(true)}>
+                    <SlidersHorizontal size={14} /> Tramos
+                  </BtnOutline>
+                  <div id={IIBB_REPORTS_ACTIONS_ID} className="contents" />
+                  <BtnPrimary onClick={() => setPick(true)}>
+                    <FileArchive size={14} /> Generar reporte
+                  </BtnPrimary>
+                </div>
               </div>
               <IibbReportsTable onOpen={(periodo, tramo) => setOpen({ periodo, tramo })} />
             </>
@@ -103,7 +111,7 @@ export function IibbPage() {
           {tab === "auditoria" && (
             <>
               <div className="mb-4">
-                <h3 className="font-display font-semibold text-base">Auditoría</h3>
+                <h3 className="font-display font-medium text-base">Auditoría</h3>
                 <p className="text-sm text-muted-foreground">
                   Cada exportación queda registrada con usuario, fecha y versión. No se puede
                   editar.
@@ -125,6 +133,8 @@ export function IibbPage() {
           }}
         />
       )}
+      {tiersOpen && <SegmentConfigDialog canEdit={canEdit} onClose={() => setTiersOpen(false)} />}
+
       {open && (
         <IibbSegmentPanel
           key={`${open.periodo}:${open.tramo}`}

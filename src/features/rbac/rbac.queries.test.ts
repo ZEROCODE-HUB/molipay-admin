@@ -1,6 +1,6 @@
-import { describe,expect,it,vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { QueryClient } from "@tanstack/react-query";
-import { createRbacQueries,rbacKeys } from "./rbac.queries";
+import { createRbacQueries, rbacKeys } from "./rbac.queries";
 import type { RbacRepository } from "./rbac.repository";
 import type { Role } from "./rbac.types";
 

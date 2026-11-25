@@ -1,18 +1,18 @@
 import {
-BCRA_FILE_LABEL,
-markFiled,
-type BcraControl,
-type BcraFile,
-type BcraFiling,
+  BCRA_FILE_LABEL,
+  markFiled,
+  type BcraControl,
+  type BcraFile,
+  type BcraFiling,
 } from "@/features/regulatory-reports/bcra.supabase";
 import { Badge } from "@/shared/ui/badge";
-import { AlertTriangle,CheckCircle2,X } from "lucide-react";
+import { AlertTriangle, CheckCircle2, X } from "lucide-react";
 import { formatMoney } from "@/shared/lib/format";
-import { type ReactNode,useEffect,useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { type ColPreview } from "@/features/regulatory-reports/bcra-reports.types";
-import { errMsg,labelPeriod } from "@/features/regulatory-reports/bcra-reports.rules";
+import { errMsg, labelPeriod } from "@/features/regulatory-reports/bcra-reports.rules";
 
 export function StatusBadge({ p }: { p: BcraFiling }) {
   return (
@@ -29,13 +29,13 @@ export function ControlCell({ control }: { control?: BcraControl }) {
   if (!control) return <span className="text-xs text-muted-foreground">Generá el Apartado A</span>;
   if (control.cuadra)
     return (
-      <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
+      <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
         <CheckCircle2 size={13} /> Cuadra
       </span>
     );
   return (
     <span
-      className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700"
+      className="inline-flex items-center gap-1 text-xs font-medium text-amber-700"
       title="Saldo final − (inicial + créditos − débitos). Puede venir de ajustes, adelantos o reversos."
     >
       <AlertTriangle size={13} /> Dif. {formatMoney(control.diferencia)}
@@ -98,12 +98,12 @@ export function ModalHeader({
   return (
     <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-4">
       <div className="flex items-start gap-3 min-w-0">
-        <div className="h-10 w-10 shrink-0 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+        <div className="h-10 w-10 shrink-0 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
           {icon}
         </div>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-semibold">{title}</h3>
+            <h3 className="text-base font-medium">{title}</h3>
             {extra}
           </div>
           <p className="text-xs text-muted-foreground font-mono truncate">{subtitle}</p>
@@ -126,8 +126,8 @@ export const COLUMNS_PREVIEW: Record<BcraFile, ColPreview[]> = {
   A: [
     {
       key: "codigo",
-      label: "Código (partida+día)",
-      hint: "Código de 7 dígitos: el número de bloque (1 a 6) seguido del día del mes.\nEj.: 1000005 = bloque 1, día 5. Los meses con menos de 31 días completan hasta el día 31 con ceros.",
+      label: "Codigo (partida+día)",
+      hint: "Codigo de 7 dígitos: el numero de bloque (1 a 6) seguido del día del mes.\nEj.: 1000005 = bloque 1, día 5. Los meses con menos de 31 dias completan hasta el día 31 con ceros.",
     },
     {
       key: "monto",
@@ -150,13 +150,13 @@ export const COLUMNS_PREVIEW: Record<BcraFile, ColPreview[]> = {
   B: [
     {
       key: "codigo",
-      label: "Código",
+      label: "Codigo",
       hint: "Partida (concepto) que se informa.\n5001000: transferencias de CVU a CBU (enviadas a bancos). 5002000: de CBU a CVU (recibidas desde bancos). 5003000: de CVU a CVU acreditadas. 5004000: de CVU a CVU debitadas. 2020220: pagos con transferencia / QR. 60xxxxx: cantidad de clientes y cuentas.",
     },
     {
       key: "medio",
       label: "(sin uso)",
-      hint: "Medio de pago (Tabla 1 del BCRA).\n6 = transferencia inmediata push · 7 = pull · 8 = pago con transferencia (QR) · 1 / 2 = tarjeta de crédito / débito. Vacío en las partidas que solo cuentan clientes o cuentas.",
+      hint: "Medio de pago (Tabla 1 del BCRA).\n6 = transferencia inmediata push · 7 = pull · 8 = pago con transferencia (QR) · 1 / 2 = tarjeta de credito / debito. Vacío en las partidas que solo cuentan clientes o cuentas.",
     },
     {
       key: "esquema",
@@ -173,7 +173,7 @@ export const COLUMNS_PREVIEW: Record<BcraFile, ColPreview[]> = {
       key: "monto",
       label: "Monto (en miles)",
       align: "right",
-      hint: "Importe total del mes en miles de pesos, sin decimales (0,5 o más redondea para arriba). Ej.: 1.635.371 = $ 1.635.371.000.\nIngresos: netos de comisión e impuesto. Egresos: total que salió de la cuenta. Vacío en las partidas que solo cuentan.",
+      hint: "Importe total del mes en miles de pesos, sin decimales (0,5 o más redondea para arriba). Ej.: 1.635.371 = $ 1.635.371.000.\nIngresos: netos de comision e impuesto. Egresos: total que salió de la cuenta. Vacío en las partidas que solo cuentan.",
     },
   ],
   P: [
@@ -188,14 +188,14 @@ export const COLUMNS_PREVIEW: Record<BcraFile, ColPreview[]> = {
     {
       key: "razonSocial",
       label: "Nombre",
-      hint: "Razón social de la empresa. En el archivo se completa con espacios hasta 80 caracteres.",
+      hint: "Razon social de la empresa. En el archivo se completa con espacios hasta 80 caracteres.",
       render: (r) => <span className="font-sans">{String(r.razonSocial ?? "").trimEnd()}</span>,
     },
     { key: "flag", label: "(cero)", hint: "Campo de control fijo. Siempre 0." },
     {
       key: "codigoPostal",
       label: "Cód. Postal",
-      hint: 'Código postal del domicilio legal (ej. C1425BXG), completado a 8 caracteres.\nSi dice "sin dato", hay que cargarlo en la ficha del cliente antes de presentar.',
+      hint: 'Codigo postal del domicilio legal (ej. C1425BXG), completado a 8 caracteres.\nSi dice "sin dato", hay que cargarlo en la ficha del cliente antes de presentar.',
       render: (r) =>
         String(r.codigoPostal ?? "").trim() ? (
           String(r.codigoPostal).trim()
@@ -206,7 +206,7 @@ export const COLUMNS_PREVIEW: Record<BcraFile, ColPreview[]> = {
     {
       key: "tipoPersonaSocietaria",
       label: "Alta(10)/Baja(20)",
-      hint: "Código del tipo de sociedad, tomado del tipo de sociedad de la ficha del cliente.\nHoy: 10 = S.A., 20 = S.R.L., 11 = S.A.S. Si la ficha no lo tiene, se usa 20.",
+      hint: "Codigo del tipo de sociedad, tomado del tipo de sociedad de la ficha del cliente.\nHoy: 10 = S.A., 20 = S.R.L., 11 = S.A.S. Si la ficha no lo tiene, se usa 20.",
     },
   ],
   I: [
@@ -244,9 +244,9 @@ export const COLUMNS_PREVIEW: Record<BcraFile, ColPreview[]> = {
 
 export function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-xl border border-border px-3 py-2.5">
-      <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</div>
-      <div className="mt-0.5 text-sm font-semibold tabular-nums">{value}</div>
+    <div className="rounded-lg border border-border px-3 py-2.5">
+      <div className="text-[11px] text-muted-foreground">{label}</div>
+      <div className="mt-0.5 text-sm font-medium tabular-nums">{value}</div>
       {hint && <div className="text-[11px] text-muted-foreground truncate">{hint}</div>}
     </div>
   );
@@ -255,11 +255,9 @@ export function Stat({ label, value, hint }: { label: string; value: string; hin
 export function Amount({ label, v, tone }: { label: string; v: number; tone?: "ok" | "warn" }) {
   return (
     <div className="rounded-lg bg-muted/40 px-2.5 py-1.5">
-      <div className="text-[10px] uppercase tracking-wide text-muted-foreground font-sans">
-        {label}
-      </div>
+      <div className="text-[11px] text-muted-foreground font-sans">{label}</div>
       <div
-        className={`font-semibold ${tone === "ok" ? "text-emerald-700" : tone === "warn" ? "text-amber-700" : ""}`}
+        className={`font-medium ${tone === "ok" ? "text-emerald-700" : tone === "warn" ? "text-amber-700" : ""}`}
       >
         {formatMoney(v)}
       </div>
@@ -280,7 +278,7 @@ export function Chip({
     <button
       type="button"
       onClick={onClick}
-      className={`h-7 px-2.5 rounded-full border text-[11px] font-semibold ${
+      className={`h-7 px-2.5 rounded-full border text-[11px] font-medium ${
         on
           ? "border-primary bg-primary/10 text-primary"
           : "border-border text-muted-foreground hover:text-foreground"
@@ -329,12 +327,12 @@ export function MarkFiledDialog({
       submitLabel={sending ? "Guardando…" : "Marcar presentado"}
       isSubmitting={sending}
     >
-      <label className="text-xs font-semibold mb-1.5 block">Notas (opcional)</label>
+      <label className="text-xs font-medium mb-1.5 block">Notas (opcional)</label>
       <textarea
         className="w-full min-h-[70px] rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring/40"
         value={notes}
         onChange={(e) => setNotes(e.target.value)}
-        placeholder="Ej.: número de presentación SISCEN, fecha de envío."
+        placeholder="Ej.: número de presentación SISCEN, fecha de envío"
       />
     </FormDialog>
   );

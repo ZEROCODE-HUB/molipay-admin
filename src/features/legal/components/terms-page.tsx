@@ -17,7 +17,7 @@ export function TermsPage() {
         </div>
       </header>
       <article className="max-w-3xl mx-auto px-6 py-16 prose prose-sm">
-        <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight">
+        <h1 className="font-display text-3xl md:text-4xl font-medium tracking-tight">
           Terminos y Condiciones
         </h1>
         <p className="text-sm text-muted-foreground mt-2">
@@ -26,7 +26,7 @@ export function TermsPage() {
 
         <section className="mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground">
           <div>
-            <h2 className="font-display text-lg font-semibold text-foreground mb-2">1. Objeto</h2>
+            <h2 className="font-display text-lg font-medium text-foreground mb-2">1. Objeto</h2>
             <p>
               Moli SA (en adelante "Moli") es un Proveedor de Servicios de Pago con Cuentas de Pago
               (PSPCP) inscripto ante el Banco Central de la Republica Argentina. Estos términos
@@ -34,8 +34,8 @@ export function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-foreground mb-2">
-              2. Registro y verificacion
+            <h2 className="font-display text-lg font-medium text-foreground mb-2">
+              2. Registro y verificación
             </h2>
             <p>
               El titular debera completar el proceso de conocimiento del cliente (KYC/KYB) y aportar
@@ -43,7 +43,7 @@ export function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-foreground mb-2">
+            <h2 className="font-display text-lg font-medium text-foreground mb-2">
               3. Uso de la cuenta de pago
             </h2>
             <p>
@@ -53,9 +53,7 @@ export function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-foreground mb-2">
-              4. Comisiones
-            </h2>
+            <h2 className="font-display text-lg font-medium text-foreground mb-2">4. Comisiones</h2>
             <p>
               Las comisiones aplicables se detallan en la{" "}
               <Link to="/legales/comisiones" className="text-primary underline">
@@ -65,9 +63,7 @@ export function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-foreground mb-2">
-              5. Rescision
-            </h2>
+            <h2 className="font-display text-lg font-medium text-foreground mb-2">5. Rescision</h2>
             <p>
               El usuario podra dar de baja la cuenta en cualquier momento a traves del{" "}
               <Link to="/legales/arrepentimiento" className="text-primary underline">
@@ -77,7 +73,7 @@ export function TermsPage() {
             </p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-foreground mb-2">
+            <h2 className="font-display text-lg font-medium text-foreground mb-2">
               6. Jurisdiccion
             </h2>
             <p>

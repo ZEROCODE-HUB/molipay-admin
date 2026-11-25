@@ -78,7 +78,7 @@ export function VerifyOverduesDialog({
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="sticky top-0 bg-card border-b px-6 py-4 flex justify-between items-start">
           <div>
-            <h3 className="font-display text-lg font-semibold">Verificar vencidas</h3>
+            <h3 className="font-display text-lg font-medium">Verificar vencidas</h3>
             <p className="text-sm text-muted-foreground">
               Exenciones activas con la vigencia vencida. El cálculo ya no las aplica; al confirmar
               quedan inactivas.
@@ -107,7 +107,7 @@ export function VerifyOverduesDialog({
           ) : (
             <>
               <p className="text-sm mb-3">
-                <span className="font-semibold">{total}</span> exención(es) vencida(s)
+                <span className="font-medium">{total}</span> exención(es) vencida(s)
                 {total > (preview.data?.items.length ?? 0)
                   ? ` (se muestran las primeras ${preview.data?.items.length})`
                   : ""}

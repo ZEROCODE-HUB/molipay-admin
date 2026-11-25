@@ -1,20 +1,21 @@
-import { useQuery,useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-deleteClientBlockParameter,
-getClientBlockParameter,
-listAlertRules,
-saveClientBlockParameter,
+  deleteClientBlockParameter,
+  getClientBlockParameter,
+  listAlertRules,
+  saveClientBlockParameter,
 } from "@/features/alerts/alert-rules.supabase";
 import { readSmvm } from "@/features/regulatory-reports/compliance.supabase";
 import { useState } from "react";
 import { toast } from "sonner";
 import { userMessage } from "@/shared/lib/errors";
-import { Pencil,ShieldAlert,Trash2 } from "lucide-react";
+import { Pencil, ShieldAlert, Trash2 } from "lucide-react";
 import { formatMoney } from "@/shared/lib/format";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { Cabecera } from "./customer-monitoring-cards-parts";
-import { btnCls,inputCls } from "@/features/alerts/customer-monitoring-cards.rules";
+import { btnCls, inputCls } from "@/features/alerts/customer-monitoring-cards.rules";
+import { LoadingLines } from "@/shared/ui/table-skeleton";
 
 /** Umbral de bloqueo por salarios mínimos depositados: individual del cliente o general. */
 export function UmbralBlockCustomerCard({
@@ -112,14 +113,14 @@ export function UmbralBlockCustomerCard({
       </Cabecera>
 
       {individual.isLoading || rules.isLoading ? (
-        <p className="text-xs text-muted-foreground">Cargando…</p>
+        <LoadingLines label="Cargando…" />
       ) : individual.isError ? (
         <p className="text-xs text-red-600">No se pudo cargar: {userMessage(individual.error)}</p>
       ) : (
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <div className="text-[10px] text-muted-foreground uppercase">Umbral mensual</div>
-            <div className="text-sm font-semibold tabular-nums">
+            <div className="text-[11px] text-muted-foreground">Umbral mensual</div>
+            <div className="text-sm font-medium tabular-nums">
               {efectivo != null ? `${efectivo} SMVM` : "—"}
             </div>
             <div className="text-[11px] text-muted-foreground">
@@ -127,8 +128,8 @@ export function UmbralBlockCustomerCard({
             </div>
           </div>
           <div>
-            <div className="text-[10px] text-muted-foreground uppercase">Equivale a</div>
-            <div className="text-sm font-semibold tabular-nums">
+            <div className="text-[11px] text-muted-foreground">Equivale a</div>
+            <div className="text-sm font-medium tabular-nums">
               {efectivo != null && valueSmvm > 0 ? formatMoney(efectivo * valueSmvm) : "—"}
             </div>
             <div className="text-[11px] text-muted-foreground">
@@ -153,7 +154,7 @@ export function UmbralBlockCustomerCard({
           onSubmit={() => void save()}
           submitLabel={saving ? "Guardando…" : "Guardar"}
         >
-          <label className="text-xs font-semibold mb-1.5 block">
+          <label className="text-xs font-medium mb-1.5 block">
             Salarios mínimos depositados por mes (
             {personType === "juridica" ? "empresa" : "persona"})
           </label>

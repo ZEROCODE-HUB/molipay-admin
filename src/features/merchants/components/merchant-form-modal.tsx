@@ -1,18 +1,18 @@
 import {
-LEVELS_MERCHANT,
-STATUSES_MERCHANT,
-type CodeCategory,
-type CustomerSelect,
-type LevelMerchant,
-type Merchant,
-type StatusMerchant,
+  LEVELS_MERCHANT,
+  STATUSES_MERCHANT,
+  type CodeCategory,
+  type CustomerSelect,
+  type LevelMerchant,
+  type Merchant,
+  type StatusMerchant,
 } from "@/infrastructure/supabase/legacy/types";
 import { type BackofficeUserOption } from "@/features/backoffice-users/backoffice-users.types";
 import { useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { useCustomersForSelect } from "@/features/merchants/merchants.hooks";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
 import { Search } from "lucide-react";
 import { LabelHelp } from "./merchants-parts";
 import { BrandsSection } from "./brands-section";
@@ -130,7 +130,7 @@ export function MerchantFormModal({
                   }}
                   onFocus={() => setComboboxOpen(true)}
                   onBlur={() => setTimeout(() => setComboboxOpen(false), 150)}
-                  placeholder="Buscar por nombre, legajo o correo…"
+                  placeholder="Buscar por nombre, legajo o correo"
                   className="pl-9"
                   autoComplete="off"
                 />
@@ -155,7 +155,7 @@ export function MerchantFormModal({
                           setUser(c.correo);
                           setComboboxOpen(false);
                         }}
-                        className={`w-full text-left px-3 py-2 text-sm hover:bg-accent flex flex-col ${
+                        className={`w-full text-left px-3 py-2 text-sm hover:bg-muted flex flex-col ${
                           c.legajo === customerLegajo ? "bg-accent" : ""
                         }`}
                       >
@@ -180,7 +180,7 @@ export function MerchantFormModal({
         {customerSeleccionado && (
           <div className="sm:col-span-2">
             <div className="rounded-md border border-border bg-muted/30 px-4 py-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground mb-2">
+              <p className="text-[11px] font-medium text-muted-foreground mb-2">
                 Datos del cliente (solo lectura)
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -1,8 +1,8 @@
 import { FilingsFilters } from "./filings-filters";
 import { useFilingsTab } from "./use-filings-tab";
-import { BCRA_FILES,type BcraFiling } from "@/features/regulatory-reports/bcra.supabase";
+import { BCRA_FILES, type BcraFiling } from "@/features/regulatory-reports/bcra.supabase";
 import { ActionsDropdown } from "@/shared/ui/actions-dropdown";
-import { AlertTriangle,FileArchive,Wand2 } from "lucide-react";
+import { AlertTriangle, FileArchive, Wand2 } from "lucide-react";
 import { DataTable } from "@/shared/ui/data-table";
 import { Card } from "@/shared/ui/card";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";

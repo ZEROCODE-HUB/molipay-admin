@@ -1,18 +1,18 @@
 import {
-BCRA_FILE_LABEL,
-corregirRow,
-getRowsFiling,
-type BcraFiling,
+  BCRA_FILE_LABEL,
+  corregirRow,
+  getRowsFiling,
+  type BcraFiling,
 } from "@/features/regulatory-reports/bcra.supabase";
-import { useQuery,useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import {
-FIELDS_EDITABLES,
-QK,
-errMsg,
-labelPeriod,
+  FIELDS_EDITABLES,
+  QK,
+  errMsg,
+  labelPeriod,
 } from "@/features/regulatory-reports/bcra-reports.rules";
 
 export function CorregirDialog({
@@ -83,7 +83,7 @@ export function CorregirDialog({
       ) : (
         <div className="space-y-3">
           <div>
-            <label className="text-xs font-semibold mb-1.5 block">Fila</label>
+            <label className="text-xs font-medium mb-1.5 block">Fila</label>
             <select
               className={inputCls}
               value={row}
@@ -98,7 +98,7 @@ export function CorregirDialog({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold mb-1.5 block">Campo</label>
+              <label className="text-xs font-medium mb-1.5 block">Campo</label>
               <select className={inputCls} value={field} onChange={(e) => setField(e.target.value)}>
                 {fields.map((c) => (
                   <option key={c.key} value={c.key}>
@@ -108,7 +108,7 @@ export function CorregirDialog({
               </select>
             </div>
             <div>
-              <label className="text-xs font-semibold mb-1.5 block">Valor actual</label>
+              <label className="text-xs font-medium mb-1.5 block">Valor actual</label>
               <div className="h-9 flex items-center rounded-md border border-dashed border-border px-3 font-mono text-sm text-muted-foreground">
                 {current === null || current === undefined || current === ""
                   ? "—"
@@ -117,7 +117,7 @@ export function CorregirDialog({
             </div>
           </div>
           <div>
-            <label className="text-xs font-semibold mb-1.5 block">Nuevo valor</label>
+            <label className="text-xs font-medium mb-1.5 block">Nuevo valor</label>
             <input
               className={`${inputCls} font-mono`}
               value={value}
@@ -125,12 +125,12 @@ export function CorregirDialog({
             />
           </div>
           <div>
-            <label className="text-xs font-semibold mb-1.5 block">Motivo</label>
+            <label className="text-xs font-medium mb-1.5 block">Motivo</label>
             <textarea
               className="w-full min-h-[70px] rounded-md border border-input bg-card px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring/40"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              placeholder="Ej.: Observación SISCEN del 05/10, saldo del día 12 informado sin retenidos."
+              placeholder="Ej.: Observación SISCEN del 05/10, saldo del día 12 informado sin retenidos"
             />
           </div>
         </div>

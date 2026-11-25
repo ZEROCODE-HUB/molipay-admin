@@ -1,14 +1,14 @@
-import { useMemo,useState } from "react";
+import { useMemo, useState } from "react";
 import { Badge } from "@/shared/ui/badge";
-import type { RbacAuditEntry,RbacAuditFilters } from "./activity.types";
+import type { RbacAuditEntry, RbacAuditFilters } from "./activity.types";
 import { useRbacAudit } from "./activity.hooks";
 import { type ActivityColumn } from "./activity-ui";
 import { formatDateTime } from "@/shared/lib/format";
 import {
-EMPTY_FILTERS,
-actorLabel,
-describe,
-changedFields,
+  EMPTY_FILTERS,
+  actorLabel,
+  describe,
+  changedFields,
 } from "@/features/activity/rbac-audit-tab.rules";
 
 /** Estado y acciones de RbacAuditTab: el componente solo dibuja. */

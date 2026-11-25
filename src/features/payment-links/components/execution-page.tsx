@@ -16,7 +16,7 @@ export function ExecutionPage() {
     <PermissionGuard recurso="comercios">
       <PageHeader
         title="Ejecución masiva de acreditaciones"
-        description="Seleccionar, revisar, confirmar y ver resultados. Nada se acredita hasta el paso 3, y solo se llega si los números cierran."
+        description="Seleccionar, revisar, confirmar y ver resultados; solo se acredita si los números cierran"
         action={
           history ? (
             <BtnOutline onClick={() => void navigate({ search: {} })}>Nueva ejecución</BtnOutline>

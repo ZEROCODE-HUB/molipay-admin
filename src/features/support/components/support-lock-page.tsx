@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Plus,Edit3,Trash2 } from "lucide-react";
+import { Plus, Edit3, Trash2 } from "lucide-react";
 import { PageHeader } from "@/shared/ui/page-header";
-import { DataTable,type Column } from "@/shared/ui/data-table";
+import { DataTable, type Column } from "@/shared/ui/data-table";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
-import { ActionsDropdown,type ActionItem } from "@/shared/ui/actions-dropdown";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
+import { ActionsDropdown, type ActionItem } from "@/shared/ui/actions-dropdown";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
 import { Badge } from "@/shared/ui/badge";
 
 const KINDS = [
@@ -156,7 +156,7 @@ export function SupportLockPage() {
         action={
           <button
             onClick={openNew}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:opacity-90"
           >
             <Plus size={14} /> Nuevo bloqueo
           </button>

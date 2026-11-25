@@ -1,8 +1,8 @@
 import type {
-BackofficeUserFilters,
-BackofficeUserOption,
-BackofficeUserPage,
-InviteBackofficeUserInput,
+  BackofficeUserFilters,
+  BackofficeUserOption,
+  BackofficeUserPage,
+  InviteBackofficeUserInput,
 } from "./backoffice-users.types";
 
 type ReadOptions = { signal?: AbortSignal };

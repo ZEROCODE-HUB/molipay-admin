@@ -1,8 +1,10 @@
 import { userMessage } from "@/shared/lib/errors";
-import { Eye,Globe,Inbox,Landmark,Link2,RefreshCw } from "lucide-react";
+import { Eye, Globe, Inbox, Landmark, Link2, RefreshCw } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
 import { formatMoney } from "@/shared/lib/format";
 import { SectionCard } from "./customer-detail-parts";
+import { Segmented } from "@/shared/ui/segmented";
+import { TableSkeleton } from "@/shared/ui/table-skeleton";
 import { ApiUsersInline } from "./api-users-inline";
 
 import type { CustomerDetailPageVm } from "./use-customer-detail-page";
@@ -47,49 +49,38 @@ export function CustomerModulesTab({
                 modulesQuery.refetch();
                 customerApiUsersQuery.refetch();
               }}
-              className="inline-flex items-center gap-1 h-8 rounded-md border border-input px-2 text-xs font-medium text-foreground hover:bg-accent"
+              className="inline-flex items-center gap-1 h-8 rounded-md border border-input px-2 text-xs font-medium text-foreground hover:bg-muted"
             >
               <RefreshCw size={13} /> Recargar
             </button>
           }
         >
           {modulesQuery.isLoading ? (
-            <p className="text-sm text-muted-foreground">Cargando…</p>
+            <TableSkeleton columns={3} rows={4} label="Cargando módulos…" />
           ) : modulesQuery.isError ? (
             <p className="text-sm text-red-600">{userMessage(modulesQuery.error)}</p>
           ) : (
             <div>
               {/* Sub-tabs */}
-              <div className="flex gap-1 border-b border-border mb-4">
-                {[
-                  { key: "pct" as const, label: "PCT", icon: Landmark },
-                  { key: "links" as const, label: "Links de pago", icon: Link2 },
-                  { key: "api" as const, label: "API externa", icon: Globe },
-                ].map((st) => (
-                  <button
-                    key={st.key}
-                    type="button"
-                    onClick={() => setModulesSub(st.key)}
-                    className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${
-                      modulesSub === st.key
-                        ? "border-primary text-primary"
-                        : "border-transparent text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    <st.icon size={14} />
-                    {st.label}
-                  </button>
-                ))}
-              </div>
+              <Segmented
+                className="mb-4"
+                value={modulesSub}
+                onChange={setModulesSub}
+                options={[
+                  { key: "pct", label: "PCT", icon: Landmark },
+                  { key: "links", label: "Links de pago", icon: Link2 },
+                  { key: "api", label: "API externa", icon: Globe },
+                ]}
+              />
 
               {/* PCT sub-tab */}
               {modulesSub === "pct" && (
                 <div className="space-y-4">
-                  <div className="rounded-lg border border-border p-4">
-                    <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground mb-2">
+                  <div className="rounded-lg border border-border bg-muted/30 p-4">
+                    <div className="text-xs font-medium text-muted-foreground mb-2">
                       Comercios vinculados
                     </div>
-                    <div className="text-2xl font-semibold tabular-nums">{merchantsPst.length}</div>
+                    <div className="text-2xl font-medium tabular-nums">{merchantsPst.length}</div>
                     {merchantsPst.length === 0 ? (
                       <p className="mt-1 text-xs text-muted-foreground">
                         No se encontró comercio PCT asociado por email o legajo.
@@ -101,29 +92,31 @@ export function CustomerModulesTab({
                     )}
                   </div>
                   {merchantsPst.length > 0 ? (
-                    <div className="overflow-x-auto rounded-xl border border-border bg-card">
+                    <div className="overflow-x-auto rounded-lg border border-border bg-card">
                       <table className="w-full text-sm">
                         <thead>
-                          <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-muted-foreground">
-                            <th className="px-4 py-3 font-medium">Comercio</th>
-                            <th className="px-4 py-3 font-medium">Email</th>
-                            <th className="px-4 py-3 font-medium">Legajo</th>
-                            <th className="px-4 py-3 font-medium text-right">Acciones</th>
+                          <tr className="border-b border-border">
+                            <th className="px-4 py-2.5">Comercio</th>
+                            <th className="px-4 py-2.5">Email</th>
+                            <th className="px-4 py-2.5">Legajo</th>
+                            <th className="px-4 py-2.5 text-right">Acciones</th>
                           </tr>
                         </thead>
                         <tbody>
                           {merchantsPst.map((c) => (
                             <tr key={c.id} className="border-b border-border last:border-b-0">
-                              <td className="px-4 py-3 font-medium">{c.nombre}</td>
-                              <td className="px-4 py-3 text-muted-foreground">{c.email ?? "—"}</td>
-                              <td className="px-4 py-3 font-mono text-xs">
+                              <td className="px-4 py-2.5 font-medium">{c.nombre}</td>
+                              <td className="px-4 py-2.5 text-muted-foreground">
+                                {c.email ?? "—"}
+                              </td>
+                              <td className="px-4 py-2.5 font-mono text-xs">
                                 {c.legajo_comercio ?? "—"}
                               </td>
-                              <td className="px-4 py-3 text-right">
+                              <td className="px-4 py-2.5 text-right">
                                 <button
                                   type="button"
                                   onClick={() => setPstOpen(true)}
-                                  className="inline-flex items-center gap-1 h-8 rounded-md border border-input px-2 text-xs font-medium text-foreground hover:bg-accent"
+                                  className="inline-flex items-center gap-1 h-8 rounded-md border border-input px-2 text-xs font-medium text-foreground hover:bg-muted"
                                 >
                                   <Eye size={13} /> Ver detalle
                                 </button>
@@ -134,7 +127,7 @@ export function CustomerModulesTab({
                       </table>
                     </div>
                   ) : (
-                    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-card px-6 py-8 text-sm text-muted-foreground">
+                    <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-card px-6 py-8 text-sm text-muted-foreground">
                       <Inbox size={22} />
                       <p>No se encontró comercio PCT asociado por email o legajo.</p>
                     </div>
@@ -145,11 +138,11 @@ export function CustomerModulesTab({
               {/* Links de pago sub-tab */}
               {modulesSub === "links" && (
                 <div className="space-y-4">
-                  <div className="rounded-lg border border-border p-4">
-                    <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground mb-2">
+                  <div className="rounded-lg border border-border bg-muted/30 p-4">
+                    <div className="text-xs font-medium text-muted-foreground mb-2">
                       Comercios vinculados
                     </div>
-                    <div className="text-2xl font-semibold tabular-nums">{linksPayment.length}</div>
+                    <div className="text-2xl font-medium tabular-nums">{linksPayment.length}</div>
                     {linksPayment.length === 0 ? (
                       <p className="mt-1 text-xs text-muted-foreground">
                         Sin comercios vinculados con links de pago.
@@ -160,29 +153,29 @@ export function CustomerModulesTab({
                       </p>
                     )}
                     {linksPayment.some((l) => l.estado === "Pendiente") && (
-                      <p className="mt-2 text-xs font-semibold text-amber-700">
+                      <p className="mt-2 text-xs font-medium text-amber-700">
                         {linksPayment.filter((l) => l.estado === "Pendiente").length} comercio(s)
                         pendiente(s) de aprobación.
                       </p>
                     )}
                   </div>
                   {linksPayment.length > 0 ? (
-                    <div className="overflow-x-auto rounded-xl border border-border bg-card">
+                    <div className="overflow-x-auto rounded-lg border border-border bg-card">
                       <table className="w-full text-sm">
                         <thead>
-                          <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-muted-foreground">
-                            <th className="px-4 py-3 font-medium">Comercio</th>
-                            <th className="px-4 py-3 font-medium">URL</th>
-                            <th className="px-4 py-3 font-medium text-right">Monto</th>
-                            <th className="px-4 py-3 font-medium">Estado</th>
-                            <th className="px-4 py-3 font-medium text-right">Acciones</th>
+                          <tr className="border-b border-border">
+                            <th className="px-4 py-2.5">Comercio</th>
+                            <th className="px-4 py-2.5">URL</th>
+                            <th className="px-4 py-2.5 text-right">Monto</th>
+                            <th className="px-4 py-2.5">Estado</th>
+                            <th className="px-4 py-2.5 text-right">Acciones</th>
                           </tr>
                         </thead>
                         <tbody>
                           {linksPayment.map((l) => (
                             <tr key={l.id} className="border-b border-border last:border-b-0">
-                              <td className="px-4 py-3 font-medium">{l.comercio_nombre}</td>
-                              <td className="px-4 py-3">
+                              <td className="px-4 py-2.5 font-medium">{l.comercio_nombre}</td>
+                              <td className="px-4 py-2.5">
                                 {l.url ? (
                                   <a
                                     href={l.url}
@@ -196,10 +189,10 @@ export function CustomerModulesTab({
                                   "—"
                                 )}
                               </td>
-                              <td className="px-4 py-3 text-right tabular-nums">
+                              <td className="px-4 py-2.5 text-right tabular-nums">
                                 {l.monto != null ? formatMoney(l.monto) : "—"}
                               </td>
-                              <td className="px-4 py-3">
+                              <td className="px-4 py-2.5">
                                 <Badge
                                   tone={
                                     l.estado === "Activo"
@@ -212,11 +205,11 @@ export function CustomerModulesTab({
                                   {l.estado ?? "—"}
                                 </Badge>
                               </td>
-                              <td className="px-4 py-3 text-right">
+                              <td className="px-4 py-2.5 text-right">
                                 <button
                                   type="button"
                                   onClick={() => setLinksOpen(true)}
-                                  className="inline-flex items-center gap-1 h-8 rounded-md border border-input px-2 text-xs font-medium text-foreground hover:bg-accent"
+                                  className="inline-flex items-center gap-1 h-8 rounded-md border border-input px-2 text-xs font-medium text-foreground hover:bg-muted"
                                 >
                                   <Eye size={13} /> Ver detalle
                                 </button>
@@ -227,7 +220,7 @@ export function CustomerModulesTab({
                       </table>
                     </div>
                   ) : (
-                    <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-card px-6 py-8 text-sm text-muted-foreground">
+                    <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-card px-6 py-8 text-sm text-muted-foreground">
                       <Inbox size={22} />
                       <p>Sin links de pago vinculados.</p>
                     </div>
@@ -238,11 +231,11 @@ export function CustomerModulesTab({
               {/* API externa sub-tab */}
               {modulesSub === "api" && (
                 <div className="space-y-4">
-                  <div className="rounded-lg border border-border p-4">
-                    <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground mb-2">
+                  <div className="rounded-lg border border-border bg-muted/30 p-4">
+                    <div className="text-xs font-medium text-muted-foreground mb-2">
                       Usuarios asociados
                     </div>
-                    <div className="text-2xl font-semibold tabular-nums">{apiQuantityReal}</div>
+                    <div className="text-2xl font-medium tabular-nums">{apiQuantityReal}</div>
                     <p className="mt-1 text-xs text-muted-foreground">
                       {apiQuantityReal === 0
                         ? "Sin vínculos de API externa para este cliente."

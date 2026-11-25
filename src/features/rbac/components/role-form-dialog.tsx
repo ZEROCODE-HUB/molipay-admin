@@ -4,7 +4,7 @@ import { useRoleActions } from "@/features/rbac/rbac.hooks";
 import { toast } from "sonner";
 import { userMessage } from "@/shared/lib/errors";
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { Input,Label } from "@/shared/ui/form-controls";
+import { Input, Label } from "@/shared/ui/form-controls";
 import { selectClass } from "@/shared/ui/field-classes";
 
 // ---------------------------------------------------------------------------

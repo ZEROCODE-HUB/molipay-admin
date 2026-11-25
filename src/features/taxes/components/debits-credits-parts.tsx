@@ -19,7 +19,7 @@ export function TarjetaAction({
   return (
     <div className="rounded-lg border bg-card p-4 flex flex-col gap-3">
       <div>
-        <h3 className="font-semibold text-sm">{title}</h3>
+        <h3 className="font-medium text-sm">{title}</h3>
         <p className="text-xs text-muted-foreground mt-1">{text}</p>
       </div>
       <div className="mt-auto">{children}</div>
@@ -34,7 +34,7 @@ export function TarjetaAction({
 export function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="text-xs text-muted-foreground uppercase tracking-wide">{label}</div>
+      <div className="text-xs text-muted-foreground">{label}</div>
       <div className="font-medium mt-0.5 break-words">{children}</div>
     </div>
   );

@@ -1,4 +1,3 @@
-import { LoadingBlock } from "@/shared/ui/loading-block";
 import { MerchantsFilters } from "./merchants-filters";
 import { useMerchantsPage } from "./use-merchants-page";
 import { ActionsDropdown } from "@/shared/ui/actions-dropdown";
@@ -27,7 +26,6 @@ export function MerchantsPage() {
     isLoading,
     isFetching,
     isError,
-    isEmpty,
     refetch,
     categories,
     customers,
@@ -57,7 +55,7 @@ export function MerchantsPage() {
     <PermissionGuard recurso="comercios">
       <PageHeader
         title="Comercios"
-        description="Listado centralizado de comercios de la plataforma, recuperados desde la base de datos."
+        description="Comercios de la plataforma, con su estado y nivel"
         action={
           <BtnPrimary
             type="button"
@@ -71,23 +69,22 @@ export function MerchantsPage() {
 
       <MerchantsFilters {...vm} />
 
-      {isLoading ? (
-        <LoadingBlock label="Cargando comercios…" />
-      ) : isError ? (
+      {isError ? (
         <StatusMessage
           kind={err?.kind === "permission" ? "permission" : "error"}
           errorTitle="Ocurrió un error al cargar los comercios"
           message={err?.message ?? "Error desconocido"}
           onRetry={() => refetch()}
         />
-      ) : isEmpty ? (
-        <StatusMessage kind="empty" message="No hay comercios que coincidan con la búsqueda." />
       ) : (
         <>
           <DataTable
             columns={columns}
             data={rows}
             keyExtractor={(r) => r.id}
+            loading={isLoading}
+            refreshing={isFetching && !isLoading}
+            emptyMessage="No hay comercios que coincidan con la búsqueda."
             pageSize={pageSize}
             showDownloadButton={false}
             showGlobalFilter={false}
@@ -142,12 +139,12 @@ export function MerchantsPage() {
         onConfirm={disable}
         extraContent={
           <div className="mt-3">
-            <label className="text-xs font-semibold">Motivo de deshabilitación (requerido)</label>
+            <label className="text-xs font-medium">Motivo de deshabilitación (requerido)</label>
             <textarea
               value={disableReason}
               onChange={(e) => setDisableReason(e.target.value)}
               rows={3}
-              placeholder="Motivo de la deshabilitación..."
+              placeholder="Motivo de la deshabilitación"
               className="mt-1 w-full rounded-md border bg-background px-3 py-2 text-sm"
             />
           </div>

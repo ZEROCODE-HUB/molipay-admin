@@ -1,7 +1,13 @@
 import { memo, useEffect, useState } from "react";
-import { Search, X } from "lucide-react";
 import { FILTER_STATUSES_OPTIONS } from "@/features/customers/customer-status.rules";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
+import {
+  ClearFiltersButton,
+  FilterBar,
+  FilterField,
+  SearchInput,
+  filterControlCls,
+} from "@/shared/ui/filter-bar";
 
 /**
  * Filtros de las listas de clientes. Viven fuera de la tabla y guardan lo que se escribe
@@ -29,47 +35,31 @@ export const CustomerListFilters = memo(function CustomerListFilters({
   const hasFilters = !!text || !!status;
 
   return (
-    <div className="mb-3 flex flex-col gap-2 rounded-lg border bg-card p-3 sm:flex-row sm:items-center">
-      <div className="relative min-w-0 flex-1">
-        <Search
-          size={15}
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-          aria-hidden
-        />
-        <input
-          type="search"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder={placeholder}
-          aria-label="Buscar"
-          className="h-9 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        />
-      </div>
-      <select
-        value={status}
-        onChange={(e) => onStatusChange(e.target.value)}
-        aria-label="Estado"
-        className="h-9 rounded-md border border-input bg-background px-2 text-sm sm:w-56"
-      >
-        <option value="">Todos los estados</option>
-        {FILTER_STATUSES_OPTIONS.map((o) => (
-          <option key={o} value={o}>
-            {o}
-          </option>
-        ))}
-      </select>
+    <FilterBar>
+      <SearchInput value={text} onChange={setText} placeholder={placeholder} className="max-w-xl" />
+      <FilterField label="Estado">
+        <select
+          value={status}
+          onChange={(e) => onStatusChange(e.target.value)}
+          aria-label="Estado"
+          className={`${filterControlCls} sm:w-56`}
+        >
+          <option value="">Todos los estados</option>
+          {FILTER_STATUSES_OPTIONS.map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
+        </select>
+      </FilterField>
       {hasFilters && (
-        <button
-          type="button"
+        <ClearFiltersButton
           onClick={() => {
             setText("");
             onStatusChange("");
           }}
-          className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-md px-2 text-xs font-semibold text-primary hover:underline"
-        >
-          <X size={14} aria-hidden /> Limpiar
-        </button>
+        />
       )}
-    </div>
+    </FilterBar>
   );
 });

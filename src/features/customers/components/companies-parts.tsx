@@ -1,6 +1,6 @@
 import { type Column } from "@/shared/ui/data-table";
-import { LEGAJO_TOOLTIP,LegajoCell } from "@/shared/ui/legajo-label";
-import { Building2,Store } from "lucide-react";
+import { LEGAJO_TOOLTIP, LegajoCell } from "@/shared/ui/legajo-label";
+import { Building2, Store } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
 import { type JuridicaRow } from "@/features/customers/companies.types";
 
@@ -26,7 +26,7 @@ export const columns: Column<JuridicaRow>[] = [
   },
   {
     key: "razonSocial",
-    label: "Razón social / Fantasía",
+    label: "Razon social / Fantasía",
     filterable: true,
     minWidth: 220,
     maxWidth: 360,
@@ -47,7 +47,7 @@ export const columns: Column<JuridicaRow>[] = [
     label: "Tipo",
     minWidth: 80,
     render: (r) => (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-border bg-card text-xs font-semibold">
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-border bg-card text-xs font-medium">
         <Building2 size={12} className="text-muted-foreground" />
         {r.tipoLabel}
       </span>
@@ -65,7 +65,7 @@ export const columns: Column<JuridicaRow>[] = [
     minWidth: 70,
     render: (r) =>
       r.esPep ? (
-        <span className="inline-flex items-center justify-center w-7 h-5 rounded-md border text-xs font-semibold bg-red-100 text-red-800 border-red-200">
+        <span className="inline-flex items-center justify-center w-7 h-5 rounded-md border text-xs font-medium bg-red-100 text-red-800 border-red-200">
           Sí
         </span>
       ) : (

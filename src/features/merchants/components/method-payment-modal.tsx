@@ -4,10 +4,10 @@ import { toast } from "sonner";
 import { Modal } from "@/shared/ui/modal";
 import { X } from "lucide-react";
 import { Card } from "@/shared/ui/card";
-import { Input,Label,Select } from "@/shared/ui/form-controls";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
+import { Input, Label, Select } from "@/shared/ui/form-controls";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
 import { type MethodPaymentForm } from "@/features/merchants/payment-methods.types";
-import { KINDS_METHOD,STATUSES } from "@/features/merchants/payment-methods.rules";
+import { KINDS_METHOD, STATUSES } from "@/features/merchants/payment-methods.rules";
 
 export function MethodPaymentModal({
   metodo: method,
@@ -44,7 +44,7 @@ export function MethodPaymentModal({
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="sticky top-0 bg-card border-b border-border px-6 py-4 flex justify-between items-start z-10">
           <div>
-            <h3 className="font-display text-lg font-semibold">
+            <h3 className="font-display text-lg font-medium">
               {method ? "Editar método de pago" : "Crear método de pago"}
             </h3>
             <p className="text-sm text-muted-foreground mt-0.5">
@@ -60,7 +60,7 @@ export function MethodPaymentModal({
 
         <div className="p-6 space-y-5">
           <Card className="p-5">
-            <h4 className="font-display text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-4">
+            <h4 className="font-display text-xs font-medium text-muted-foreground mb-4">
               Información general
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-4 gap-y-4">

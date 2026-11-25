@@ -1,12 +1,12 @@
-import { infiniteQueryOptions,queryOptions } from "@tanstack/react-query";
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { STALE } from "@/app/query-client";
 import { privateScope } from "@/shared/lib/query-scope";
-import { listRbacAudit,listSecurityEventTypes,listSecurityEvents } from "./activity.supabase";
+import { listRbacAudit, listSecurityEventTypes, listSecurityEvents } from "./activity.supabase";
 import type {
-RbacAuditCursor,
-RbacAuditFilters,
-SecurityEventCursor,
-SecurityEventFilters,
+  RbacAuditCursor,
+  RbacAuditFilters,
+  SecurityEventCursor,
+  SecurityEventFilters,
 } from "./activity.types";
 
 export const activityKeys = {

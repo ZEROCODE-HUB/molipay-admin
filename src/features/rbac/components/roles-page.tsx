@@ -3,12 +3,12 @@ import { useRolesPage } from "@/features/rbac/components/use-roles-page";
 import { RouteSkeleton } from "@/shared/ui/route-skeleton";
 import { userMessage } from "@/shared/lib/errors";
 import { PageHeader } from "@/shared/ui/page-header";
-import { ChevronRight,Copy,Loader2,Pencil,Plus,Search,Trash2 } from "lucide-react";
+import { ChevronRight, Copy, Loader2, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { Input } from "@/shared/ui/form-controls";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
 import { Fragment } from "react";
-import { ACTION_COLUMNS,COLUMN_COUNT } from "@/features/rbac/roles.rules";
-import { ModuleCheckbox,PermissionCheckbox } from "./roles-parts";
+import { ACTION_COLUMNS, COLUMN_COUNT } from "@/features/rbac/roles.rules";
+import { ModuleCheckbox, PermissionCheckbox } from "./roles-parts";
 import { RoleFormDialog } from "./role-form-dialog";
 import { DeleteRoleDialog } from "./delete-role-dialog";
 
@@ -67,7 +67,7 @@ export function RolesPage() {
     <>
       <PageHeader
         title="Roles y permisos"
-        description="Qué módulos y funcionalidades puede usar cada rol del backoffice."
+        description="Qué módulos y funcionalidades puede usar cada rol del backoffice"
       />
 
       {/* Roles */}
@@ -78,7 +78,7 @@ export function RolesPage() {
             type="button"
             onClick={() => selectRole(role.id)}
             title={`${role.userCount} usuario(s)`}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
               selectedRole?.id === role.id
                 ? "bg-primary text-primary-foreground"
                 : "border bg-card hover:bg-muted"
@@ -96,7 +96,7 @@ export function RolesPage() {
           <button
             type="button"
             onClick={() => setRoleDialog({ role: null })}
-            className="inline-flex items-center gap-1 rounded-lg border border-dashed px-4 py-2 text-sm font-semibold text-muted-foreground hover:border-solid hover:text-foreground"
+            className="inline-flex items-center gap-1 rounded-lg border border-dashed px-4 py-2 text-sm font-medium text-muted-foreground hover:border-solid hover:text-foreground"
           >
             <Plus size={14} /> Nuevo rol
           </button>
@@ -109,7 +109,7 @@ export function RolesPage() {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h3 className="font-semibold">{selectedRole.name}</h3>
+                <h3 className="font-medium">{selectedRole.name}</h3>
                 {canManage && !selectedRole.isSuperadmin && (
                   <button
                     type="button"
@@ -140,12 +140,12 @@ export function RolesPage() {
                   className="h-9 w-56 pl-8"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Buscar permiso…"
+                  placeholder="Buscar permiso"
                 />
               </div>
               <button
                 type="button"
-                className="text-xs font-semibold text-primary hover:underline"
+                className="text-xs font-medium text-primary hover:underline"
                 onClick={() =>
                   setCollapsed((prev) =>
                     prev.size === 0 ? new Set(catalog.map((m) => m.code)) : new Set(),
@@ -175,18 +175,18 @@ export function RolesPage() {
             <table className="w-full min-w-[820px] text-sm">
               <thead>
                 <tr>
-                  <th className="sticky top-0 z-10 bg-muted shadow-[inset_0_-1px_0_rgba(0,0,0,0.08)] px-4 py-3 text-left font-semibold">
+                  <th className="sticky top-0 z-10 bg-muted shadow-[inset_0_-1px_0_rgba(0,0,0,0.08)] px-4 py-2.5 text-left">
                     Módulo / recurso
                   </th>
                   {ACTION_COLUMNS.map((column) => (
                     <th
                       key={column.key}
-                      className="sticky top-0 z-10 bg-muted shadow-[inset_0_-1px_0_rgba(0,0,0,0.08)] w-20 px-2 py-3 text-center font-semibold"
+                      className="sticky top-0 z-10 bg-muted shadow-[inset_0_-1px_0_rgba(0,0,0,0.08)] w-20 px-2 py-3 text-center"
                     >
                       {column.label}
                     </th>
                   ))}
-                  <th className="sticky top-0 z-10 bg-muted shadow-[inset_0_-1px_0_rgba(0,0,0,0.08)] px-4 py-3 text-left font-semibold">
+                  <th className="sticky top-0 z-10 bg-muted shadow-[inset_0_-1px_0_rgba(0,0,0,0.08)] px-4 py-2.5 text-left">
                     Otras acciones
                   </th>
                 </tr>
@@ -225,7 +225,7 @@ export function RolesPage() {
                                 disabled={readOnly}
                                 onChange={(value) => setMany(codes, value)}
                               />
-                              <span className="font-semibold">{module.name}</span>
+                              <span className="font-medium">{module.name}</span>
                               <span className="text-xs text-muted-foreground tabular-nums">
                                 {grantedCount}/{codes.length}
                               </span>

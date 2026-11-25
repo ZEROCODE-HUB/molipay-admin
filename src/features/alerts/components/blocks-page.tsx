@@ -15,7 +15,7 @@ export function BlocksPage() {
     <>
       <PageHeader
         title="Listado de bloqueos"
-        description="Bloqueos preventivos vigentes e históricos. Un bloqueo activo impide los egresos de la cuenta o subcuenta y retiene los depósitos entrantes."
+        description="Bloqueos preventivos vigentes e históricos; un bloqueo activo frena egresos y retiene depósitos"
         action={
           <BtnPrimary onClick={() => setNew(true)}>
             <Plus size={14} /> Nuevo bloqueo manual

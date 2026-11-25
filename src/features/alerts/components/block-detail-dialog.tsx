@@ -1,6 +1,6 @@
 import { FormDialog } from "@/shared/ui/form-dialog";
-import { formatMoney,formatDateTime } from "@/shared/lib/format";
-import { STATUS_LABEL,COMPLIANCE_LABEL } from "@/features/alerts/blocks-table.rules";
+import { formatMoney, formatDateTime } from "@/shared/lib/format";
+import { STATUS_LABEL, COMPLIANCE_LABEL } from "@/features/alerts/blocks-table.rules";
 import { Field } from "@/features/alerts/components/alerts-table-parts";
 import type { BlocksTableVm } from "./use-blocks-table";
 

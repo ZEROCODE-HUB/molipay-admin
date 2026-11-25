@@ -1,10 +1,10 @@
 import { userMessage } from "@/shared/lib/errors";
 import { useNavigate } from "@tanstack/react-router";
-import { useMemo,useState } from "react";
-import { keepPreviousData,useQuery,useQueryClient } from "@tanstack/react-query";
-import { Eye,CheckCircle,XCircle,FileWarning,ShieldCheck,ArrowRightLeft } from "lucide-react";
+import { useMemo, useState } from "react";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Eye, CheckCircle, XCircle, FileWarning, ShieldCheck, ArrowRightLeft } from "lucide-react";
 import { toast } from "sonner";
-import { type Column,type TableServerFilters } from "@/shared/ui/data-table";
+import { type Column, type TableServerFilters } from "@/shared/ui/data-table";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
 import { Badge } from "@/shared/ui/badge";
 import { LegajoCell } from "@/shared/ui/legajo-label";
@@ -12,25 +12,25 @@ import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { downloadCsv } from "@/features/alerts/alert-rules.supabase";
 import { useAnalysts } from "@/features/alerts/components/alert-management-panel";
 import {
-ALERT_RESOLUTION_LABEL,
-ALERT_STATUS_LABEL,
-acceptAlert,
-listAlerts,
-listAllAlerts,
-resolveAlert,
-type AlertFilters,
-type AlertItem,
-type AlertResolution,
+  ALERT_RESOLUTION_LABEL,
+  ALERT_STATUS_LABEL,
+  acceptAlert,
+  listAlerts,
+  listAllAlerts,
+  resolveAlert,
+  type AlertFilters,
+  type AlertItem,
+  type AlertResolution,
 } from "@/features/regulatory-reports/compliance.supabase";
 import { formatDateTime } from "@/shared/lib/format";
 import {
-STATUS_BY_LABEL,
-WITHOUT_ASSIGN,
-ALERTS_QUERY_KEY,
-STATUS_OPTIONS,
-STATUS_TONE,
-fmtDay,
-daysRestantes,
+  STATUS_BY_LABEL,
+  WITHOUT_ASSIGN,
+  ALERTS_QUERY_KEY,
+  STATUS_OPTIONS,
+  STATUS_TONE,
+  fmtDay,
+  daysRestantes,
 } from "@/features/alerts/alerts-table.rules";
 import { type Ruling } from "@/features/alerts/alerts-table.types";
 
@@ -195,7 +195,7 @@ export function useAlertsTable({ legajo }: { legajo?: string }) {
       ...(abierta
         ? [
             {
-              label: "Resolver: operación justificada",
+              label: "Resolver: operacion justificada",
               icon: ShieldCheck,
               onClick: () => openRuling(a, "justified"),
             },

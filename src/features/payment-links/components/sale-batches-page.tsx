@@ -1,9 +1,8 @@
 import { StatusMessage } from "@/shared/ui/status-message";
-import { LoadingBlock } from "@/shared/ui/loading-block";
 import { useState } from "react";
 import { listSalesDayPaginado, type SaleDay } from "@/features/payment-links/credits.supabase";
 import { useMerchants } from "@/features/merchants/merchants.hooks";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { listBrands } from "@/features/merchants/card-brands.supabase";
 import { DataTable, type Column } from "@/shared/ui/data-table";
 import { formatMoney } from "@/shared/lib/format";
@@ -38,6 +37,7 @@ export function SaleBatchesPage() {
   });
 
   const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
+    placeholderData: keepPreviousData,
     queryKey: [
       "lotes-venta",
       page,
@@ -143,7 +143,7 @@ export function SaleBatchesPage() {
       maxWidth: 320,
       render: (r) => (
         <div>
-          <div className="font-semibold text-sm truncate max-w-[180px]">
+          <div className="font-medium text-sm truncate max-w-[180px]">
             {r.comercio_nombre ?? "—"}
           </div>
           <div className="font-mono text-xs text-muted-foreground">{r.comercio_legajo}</div>
@@ -163,7 +163,7 @@ export function SaleBatchesPage() {
       hint: "Suma total bruta cobrada al cliente final.",
       minWidth: 150,
       render: (r) => (
-        <span className="font-mono tabular-nums font-semibold">{formatMoney(Number(r.bruto))}</span>
+        <span className="font-mono tabular-nums font-medium">{formatMoney(Number(r.bruto))}</span>
       ),
     },
     {
@@ -199,126 +199,124 @@ export function SaleBatchesPage() {
     <PermissionGuard recurso="comercios">
       <PageHeader
         title="Lotes de Venta"
-        description="Volumen bruto de ventas aprobadas por comercio y día. Es informativo y no mueve dinero: lo cobrado vive en Lotes de Acreditación."
+        description="Volumen bruto de ventas aprobadas por comercio y día (informativo, no mueve dinero)"
       />
 
-      <Card className="p-4 mb-4">
-        <div className="flex flex-wrap items-end gap-3">
-          <div className="flex-1 min-w-[200px]">
-            <Label>Buscar</Label>
-            <div className="relative">
-              <Search
-                size={14}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
-              />
-              <Input
-                value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  setPage(0);
-                }}
-                placeholder="Comercio o legajo…"
-                className="pl-8 h-8 text-xs"
-              />
-            </div>
-          </div>
-          <div>
-            <Label>Bandera</Label>
-            <div className="relative">
-              <Store
-                size={14}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
-              />
-              <select
-                value={brandFilter}
-                onChange={(e) => {
-                  setBrandFilter(e.target.value);
-                  setPage(0);
-                }}
-                className="w-full sm:min-w-[160px] h-8 pl-8 pr-2 rounded-md border bg-background text-xs"
-              >
-                <option value="">Todas</option>
-                {brands.map((b) => (
-                  <option key={b.id} value={b.nombre}>
-                    {b.nombre}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-          <div>
-            <Label>Comercio</Label>
-            <select
-              value={merchantFilter}
+      <div className="mb-3 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-card p-3">
+        <div className="flex-1 min-w-[200px]">
+          <Label>Buscar</Label>
+          <div className="relative">
+            <Search
+              size={14}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
+            />
+            <Input
+              value={search}
               onChange={(e) => {
-                setMerchantFilter(e.target.value);
+                setSearch(e.target.value);
                 setPage(0);
               }}
-              className="w-full sm:min-w-[180px] h-8 px-2 rounded-md border bg-background text-xs"
+              placeholder="Comercio o legajo"
+              className="pl-8"
+            />
+          </div>
+        </div>
+        <div>
+          <Label>Bandera</Label>
+          <div className="relative">
+            <Store
+              size={14}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
+            />
+            <select
+              value={brandFilter}
+              onChange={(e) => {
+                setBrandFilter(e.target.value);
+                setPage(0);
+              }}
+              className="w-full sm:min-w-[160px] h-10 pl-8 pr-2 rounded-md border bg-background text-sm"
             >
-              <option value="">Todos</option>
-              {merchantsOptions.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.nombreComercio ?? c.usuario} · {c.legajo}
+              <option value="">Todas</option>
+              {brands.map((b) => (
+                <option key={b.id} value={b.nombre}>
+                  {b.nombre}
                 </option>
               ))}
             </select>
           </div>
-          <div>
-            <Label>Desde</Label>
-            <div className="relative">
-              <Calendar
-                size={14}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
-              />
-              <Input
-                type="date"
-                value={dateFrom}
-                onChange={(e) => {
-                  setDateFrom(e.target.value);
-                  setPage(0);
-                }}
-                className="pl-8 h-8 text-xs"
-              />
-            </div>
-          </div>
-          <div>
-            <Label>Hasta</Label>
-            <div className="relative">
-              <Calendar
-                size={14}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
-              />
-              <Input
-                type="date"
-                value={dateTo}
-                onChange={(e) => {
-                  setDateTo(e.target.value);
-                  setPage(0);
-                }}
-                className="pl-8 h-8 text-xs"
-              />
-            </div>
-          </div>
-          <BtnOutline onClick={exportar} disabled={exporting || isLoading}>
-            <Download size={16} />
-            {exporting ? "Exportando…" : "Descargar CSV"}
-          </BtnOutline>
         </div>
-      </Card>
+        <div>
+          <Label>Comercio</Label>
+          <select
+            value={merchantFilter}
+            onChange={(e) => {
+              setMerchantFilter(e.target.value);
+              setPage(0);
+            }}
+            className="w-full sm:min-w-[180px] h-10 px-2 rounded-md border bg-background text-sm"
+          >
+            <option value="">Todos</option>
+            {merchantsOptions.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.nombreComercio ?? c.usuario} · {c.legajo}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <Label>Desde</Label>
+          <div className="relative">
+            <Calendar
+              size={14}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
+            />
+            <Input
+              type="date"
+              value={dateFrom}
+              onChange={(e) => {
+                setDateFrom(e.target.value);
+                setPage(0);
+              }}
+              className="pl-8"
+            />
+          </div>
+        </div>
+        <div>
+          <Label>Hasta</Label>
+          <div className="relative">
+            <Calendar
+              size={14}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none"
+            />
+            <Input
+              type="date"
+              value={dateTo}
+              onChange={(e) => {
+                setDateTo(e.target.value);
+                setPage(0);
+              }}
+              className="pl-8"
+            />
+          </div>
+        </div>
+        <BtnOutline onClick={exportar} disabled={exporting || isLoading}>
+          <Download size={16} />
+          {exporting ? "Exportando…" : "Descargar CSV"}
+        </BtnOutline>
+      </div>
 
-      {isLoading ? (
-        <LoadingBlock label="Cargando lotes de venta…" />
-      ) : isError ? (
+      {isError ? (
         <StatusMessage kind="error" message={err?.message ?? "Error"} onRetry={() => refetch()} />
-      ) : batches.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
+      ) : !isLoading && batches.length === 0 ? (
+        <div className="flex flex-col items-center gap-3 rounded-lg border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
           <Inbox size={28} />
           <p>No hay lotes de venta que coincidan con los filtros.</p>
         </div>
       ) : (
         <>
           <DataTable
+            loading={isLoading}
+            refreshing={isFetching && !isLoading}
             columns={columns}
             data={batches}
             keyExtractor={(r) => `${r.comercio_id}-${r.fecha}`}
@@ -329,7 +327,7 @@ export function SaleBatchesPage() {
               <button
                 type="button"
                 onClick={() => setDetail(r)}
-                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-input bg-card text-xs font-semibold hover:bg-accent transition"
+                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-input bg-card text-xs font-medium hover:bg-muted transition"
               >
                 <Eye size={14} />
                 Ver detalle

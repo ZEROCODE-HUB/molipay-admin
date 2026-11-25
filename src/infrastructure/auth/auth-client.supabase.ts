@@ -1,7 +1,7 @@
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/infrastructure/supabase/client";
 import { AppError } from "@/shared/lib/errors";
-import type { AuthClient,AuthUser } from "./auth-client";
+import type { AuthClient, AuthUser } from "./auth-client";
 import { getAuthErrorMessage } from "./auth-errors";
 
 const toAuthUser = (user: User | null | undefined): AuthUser | null =>

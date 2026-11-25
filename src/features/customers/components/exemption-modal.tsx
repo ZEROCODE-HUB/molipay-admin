@@ -1,8 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {
-createExemption,
-type ExemptionAddress,
+  createExemption,
+  type ExemptionAddress,
 } from "@/features/customers/customer-detail.supabase";
 import { userMessage } from "@/shared/lib/errors";
 import { ModalDialog } from "@/shared/ui/modal-dialog";
@@ -57,7 +57,7 @@ export function ExemptionModal({
     >
       <div className="space-y-3">
         <div>
-          <label className="mb-1 block text-xs font-semibold text-muted-foreground">CUIT</label>
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">CUIT</label>
           <input
             className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring/40"
             value={cuit}
@@ -66,9 +66,7 @@ export function ExemptionModal({
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-semibold text-muted-foreground">
-            Dirección
-          </label>
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">Dirección</label>
           <select
             className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring/40"
             value={address}
@@ -80,7 +78,7 @@ export function ExemptionModal({
           </select>
         </div>
         <div>
-          <label className="mb-1 block text-xs font-semibold text-muted-foreground">Motivo</label>
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">Motivo</label>
           <textarea
             className="min-h-[72px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring/40"
             value={reason}
@@ -89,7 +87,7 @@ export function ExemptionModal({
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-semibold text-muted-foreground">
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">
             Vigencia desde
           </label>
           <input
@@ -100,7 +98,7 @@ export function ExemptionModal({
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-semibold text-muted-foreground">
+          <label className="mb-1 block text-xs font-medium text-muted-foreground">
             Vigencia hasta
           </label>
           <textarea

@@ -1,6 +1,6 @@
-import { FileArchive,Loader2,Search,Wand2 } from "lucide-react";
-import { BtnOutline,BtnPrimary } from "@/shared/ui/button";
-import { cortoPeriod,labelPeriod } from "@/features/regulatory-reports/bcra-reports.rules";
+import { FileArchive, Loader2, Search, Wand2 } from "lucide-react";
+import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
+import { cortoPeriod, labelPeriod } from "@/features/regulatory-reports/bcra-reports.rules";
 
 import type { FilingsTabVm } from "./use-filings-tab";
 
@@ -36,7 +36,7 @@ export function FilingsFilters({
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div className="flex flex-wrap items-end gap-3">
         <div>
-          <label htmlFor="bsra-fecha" className="text-xs font-semibold mb-1.5 block">
+          <label htmlFor="bsra-fecha" className="text-xs font-medium mb-1.5 block">
             Fecha
           </label>
           <input
@@ -56,7 +56,7 @@ export function FilingsFilters({
           <button
             type="button"
             onClick={() => setFilter(null)}
-            className="h-9 text-xs font-semibold text-primary underline underline-offset-2"
+            className="h-9 text-xs font-medium text-primary underline underline-offset-2"
           >
             Ver últimos 12 meses
           </button>

@@ -11,18 +11,16 @@ export function MiniDashboard<T>({
 }) {
   return (
     <div className="rounded-lg border border-border p-4">
-      <h4 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {title}
-      </h4>
+      <h4 className="mb-3 text-xs font-medium text-muted-foreground">{title}</h4>
       {data.length === 0 ? (
         <p className="text-xs text-muted-foreground">{empty}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="border-b border-border text-left uppercase tracking-wide text-muted-foreground">
+              <tr className="border-b border-border">
                 {columns.map((c, i) => (
-                  <th key={i} className="px-2 py-1.5 font-medium">
+                  <th key={i} className="px-2 py-1.5">
                     {c.label}
                   </th>
                 ))}

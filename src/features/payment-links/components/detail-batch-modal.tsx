@@ -45,7 +45,7 @@ export function DetailBatchModal({ lote: batch, onClose }: { lote: SaleDay; onCl
     },
     {
       key: "idTxn",
-      label: "ID Transacción",
+      label: "ID Transaccion",
       minWidth: 180,
       maxWidth: 240,
       render: (r) => (
@@ -59,7 +59,7 @@ export function DetailBatchModal({ lote: batch, onClose }: { lote: SaleDay; onCl
       label: "Bandera",
       minWidth: 110,
       render: (r) => (
-        <span className="inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold bg-muted/50">
+        <span className="inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium bg-muted/50">
           {r.bandera ?? "—"}
         </span>
       ),
@@ -86,7 +86,7 @@ export function DetailBatchModal({ lote: batch, onClose }: { lote: SaleDay; onCl
     },
     {
       key: "lote",
-      label: "Lote de acreditación",
+      label: "Lote de acreditacion",
       minWidth: 180,
       render: (r) =>
         r.lote ? (
@@ -114,11 +114,11 @@ export function DetailBatchModal({ lote: batch, onClose }: { lote: SaleDay; onCl
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div className="rounded-lg border bg-muted/30 p-3">
             <div className="text-xs text-muted-foreground">Ventas</div>
-            <div className="font-mono font-semibold text-lg">{batch.ventas}</div>
+            <div className="font-mono font-medium text-lg tabular-nums">{batch.ventas}</div>
           </div>
           <div className="rounded-lg border bg-emerald-50 dark:bg-emerald-950/30 p-3">
             <div className="text-xs text-muted-foreground">Monto bruto vendido</div>
-            <div className="font-mono font-semibold text-lg text-emerald-700">
+            <div className="font-mono font-medium text-lg text-emerald-700 tabular-nums">
               {formatMoney(Number(batch.bruto))}
             </div>
           </div>
@@ -128,7 +128,7 @@ export function DetailBatchModal({ lote: batch, onClose }: { lote: SaleDay; onCl
               {Object.entries(batch.por_bandera ?? {}).map(([b, v]) => (
                 <span key={b} className="text-sm">
                   <span className="text-muted-foreground">{b}:</span>{" "}
-                  <span className="font-mono font-semibold">{formatMoney(Number(v))}</span>
+                  <span className="font-mono font-medium">{formatMoney(Number(v))}</span>
                 </span>
               ))}
             </div>
@@ -146,13 +146,13 @@ export function DetailBatchModal({ lote: batch, onClose }: { lote: SaleDay; onCl
               setSearch(e.target.value);
               setPage(0);
             }}
-            placeholder="Buscar por ID o bandera…"
+            placeholder="Buscar por ID o bandera"
             className="pl-8 h-8 text-xs"
           />
         </div>
 
         {isLoading ? (
-          <div className="flex items-center justify-center rounded-xl border bg-card py-12 text-sm text-muted-foreground">
+          <div className="flex items-center justify-center rounded-lg border bg-card py-12 text-sm text-muted-foreground">
             <span className="inline-block w-4 h-4 border-2 border-muted-foreground/30 border-t-muted-foreground rounded-full animate-spin mr-2" />
             Cargando operaciones…
           </div>
@@ -163,7 +163,7 @@ export function DetailBatchModal({ lote: batch, onClose }: { lote: SaleDay; onCl
             onRetry={() => refetch()}
           />
         ) : ops.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 rounded-xl border bg-card px-6 py-10 text-center text-sm text-muted-foreground">
+          <div className="flex flex-col items-center gap-3 rounded-lg border bg-card px-6 py-10 text-center text-sm text-muted-foreground">
             <Inbox size={24} />
             <p>No hay operaciones que coincidan.</p>
           </div>

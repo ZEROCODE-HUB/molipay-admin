@@ -1,5 +1,5 @@
 import { type PermissionDefinition } from "@/features/rbac/rbac.types";
-import { useEffect,useRef } from "react";
+import { useEffect, useRef } from "react";
 import { checkboxClass } from "@/features/rbac/roles.rules";
 
 export function PermissionCheckbox({
