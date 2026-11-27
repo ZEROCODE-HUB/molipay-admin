@@ -50,6 +50,8 @@ export function useExternalApiActions() {
         await queryClient.invalidateQueries({ queryKey: externalApiKeys.all(userId) });
       };
     return {
+      approveAccess: after((id: string) => api.approveAccess(id)),
+      rejectAccess: after(api.rejectAccess),
       approveProduction: after((id: string) => api.approveProduction(id)),
       rejectProduction: after(api.rejectProduction),
       suspend: after(api.suspendIntegration),

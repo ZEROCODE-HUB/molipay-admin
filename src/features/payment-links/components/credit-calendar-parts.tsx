@@ -1,14 +1,16 @@
 import { type DayCalendario } from "@/features/payment-links/credits.supabase";
-import { Amount } from "@/features/payment-links/components/credits-common";
 import { type Capa } from "@/features/payment-links/credit-calendar.types";
-import { CAPAS } from "@/features/payment-links/credit-calendar.rules";
+import { CAPA_COLOR, CAPA_ORDER } from "@/features/payment-links/credit-calendar.rules";
+import { compactMoney } from "@/shared/lib/compact";
+import { formatMoney } from "@/shared/lib/format";
 
+/** Celda del calendario mensual: numero del dia, total y un renglon por estado. */
 export function Celda({
   f,
   d,
   capas,
   activo: active,
-  esHoy: esToday,
+  esHoy: isToday,
   onClick,
 }: {
   f: string;
@@ -19,27 +21,55 @@ export function Celda({
   onClick: () => void;
 }) {
   const noHabil = d?.no_habil ?? [0, 6].includes(new Date(`${f}T12:00:00`).getDay());
-  const tieneAlgo = d && CAPAS.some((c) => capas[c.k] && Number(d[c.k]) !== 0);
+  const items = d ? CAPA_ORDER.filter((k) => capas[k] && Number(d[k]) !== 0) : [];
+  const total = items.reduce((s, k) => s + Number(d![k]), 0);
+  const overdue = !!d && capas.vencido && Number(d.vencido) > 0;
+
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`min-h-[86px] rounded-md border p-1.5 text-left text-[11px] transition ${noHabil ? "bg-muted/50" : "bg-card hover:bg-muted/30"} ${
-        active ? "ring-2 ring-primary" : ""
+      aria-pressed={active}
+      title={items.map((k) => `${k}: ${formatMoney(Number(d![k]))}`).join("\n") || undefined}
+      className={`group relative flex min-h-[112px] flex-col rounded-xl border p-2 text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+        noHabil
+          ? "border-transparent bg-[color:var(--fin-hover)]"
+          : "border-[color:var(--fin-line)] bg-[color:var(--fin-card)]"
+      } ${active ? "ring-2 ring-[#1d4ed8]" : ""} ${isToday ? "border-[#1d4ed8]" : ""} ${
+        overdue ? "border-red-300 dark:border-red-900/60" : ""
       }`}
     >
-      <div className={`font-medium ${esToday ? "text-primary" : "text-muted-foreground"}`}>
-        {Number(f.slice(8))}
+      <div className="flex items-center justify-between gap-1">
+        <span
+          className={`grid h-6 min-w-6 place-items-center rounded-full px-1 text-xs font-bold ${
+            isToday ? "bg-[#1d4ed8] text-white" : noHabil ? "text-[color:var(--fin-mut)]" : ""
+          }`}
+        >
+          {Number(f.slice(8))}
+        </span>
+        {total !== 0 && (
+          <span className="text-[11px] font-bold tabular-nums">{compactMoney(total)}</span>
+        )}
       </div>
-      {tieneAlgo &&
-        CAPAS.filter((c) => capas[c.k] && Number(d![c.k]) !== 0).map((c) => (
-          <div key={c.k} className="flex items-center gap-1 mt-0.5">
-            <span className={`h-1.5 w-1.5 rounded-full ${c.color}`} />
-            <Amount v={Number(d![c.k])} className="text-[11px]" />
+      <div className="mt-1.5 space-y-1">
+        {items.map((k) => (
+          <div
+            key={k}
+            className="flex items-center justify-between gap-1 rounded-md px-1.5 py-0.5 text-[10.5px]"
+            style={{ background: `color-mix(in oklab, ${CAPA_COLOR[k]} 11%, transparent)` }}
+          >
+            <span
+              className="h-1.5 w-1.5 shrink-0 rounded-full"
+              style={{ background: CAPA_COLOR[k] }}
+            />
+            <span className="truncate font-semibold tabular-nums">
+              {compactMoney(Number(d![k]))}
+            </span>
           </div>
         ))}
-      {noHabil && tieneAlgo && (
-        <div className="text-[9px] text-amber-700 mt-0.5">Día no hábil [A-22]</div>
+      </div>
+      {noHabil && items.length > 0 && (
+        <div className="mt-auto pt-1 text-[9.5px] font-semibold text-amber-700">Día no hábil</div>
       )}
     </button>
   );

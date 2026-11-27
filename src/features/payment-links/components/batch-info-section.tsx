@@ -25,12 +25,12 @@ export function BatchInfoSection({
         <div className="font-mono font-medium mt-1">
           {parseDateLocal(batch.fecha).toLocaleDateString("es-AR")}
         </div>
-        <div className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
-          Acreditación:{" "}
+        <div className="text-[11px] text-muted-foreground mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5">
+          Acreditación:
           {batch.fechaAcreditacion ? (
             <>
               <span className="font-mono">{fmtDateCorta(batch.fechaAcreditacion)}</span>
-              <Badge tone="success">real</Badge>
+              <Badge tone="success">confirmada</Badge>
             </>
           ) : (
             <Badge tone="neutral">pendiente</Badge>

@@ -542,3 +542,41 @@ function n(n: number): string {
   // como número (acepta ";" como delimitador y "," como decimal).
   return n.toFixed(2).replace(".", ",");
 }
+
+/**
+ * CSV de prueba de una bandera con todos sus lotes Programados: como el archivo real de
+ * Payway, una fila por fecha + marca + establecimiento (aca, una por lote). Cada fila se
+ * calcula igual que `generateCsvSettlementTest`.
+ */
+export function generateCsvSettlementTestForBrand(
+  bandera: string,
+  batches: (BatchForCsvTestInput & { establecimiento: string })[],
+): { filename: string; contenido: string } {
+  const rows = batches.map((b) => {
+    const single = generateCsvSettlementTest(
+      {
+        codigo: b.codigo,
+        fecha: b.fecha,
+        bandera: b.bandera,
+        importeBruto: b.importeBruto,
+        tasaPaywayPct: b.tasaPaywayPct,
+        impuestos: b.impuestos,
+        costoPaywayPagoUnico: b.costoPaywayPagoUnico,
+      },
+      { establecimiento: b.establecimiento, fecha: b.fecha },
+    );
+    // La fila de datos es la ultima linea del archivo de un lote.
+    return single.contenido.trim().split("\r\n").pop() as string;
+  });
+  const today = todayLocalIso();
+  const slug = bandera
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const lineTitle = `Detalle de Liquidaciones de Payway Test - ${bandera} - ${batches.length} lotes - Generado ${today}`;
+  const header = "FECHA;MARCA;ESTABLECIMIENTO;TOTAL_BRUTO;COSTO_DE_SERVICIO;IMPUESTOS;TOTAL_NETO";
+  return {
+    filename: `liquidacion_test_${slug}_${today}.csv`,
+    contenido: "﻿" + [lineTitle, header, ...rows].join("\r\n") + "\r\n",
+  };
+}

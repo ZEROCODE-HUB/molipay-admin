@@ -8,7 +8,7 @@ export const Route = createFileRoute("/admin/comercios/apis")({
       { title: "APIs externas — Admin — Moli" },
       {
         name: "description",
-        content: "API de MoliPay para comercios: credenciales, permisos y catálogo de endpoints.",
+        content: "API de MoliPay para clientes: solicitudes de acceso, credenciales, permisos y catálogo de endpoints.",
       },
     ],
   }),

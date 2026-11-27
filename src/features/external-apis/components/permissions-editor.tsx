@@ -189,7 +189,7 @@ export function PermissionsEditor({
         <Card className="overflow-hidden p-0">
           {productionNotApproved && (
             <div className="flex items-center gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-900">
-              <ShieldAlert size={14} /> Producción todavía no está aprobada para este comercio: los
+              <ShieldAlert size={14} /> Producción todavía no está aprobada para este cliente: los
               permisos que marques rigen recién cuando se apruebe el pase.
             </div>
           )}
@@ -255,7 +255,7 @@ export function PermissionsEditor({
             />
             <p className="text-[11px] text-muted-foreground">
               Una por línea; acepta rangos CIDR. Las peticiones desde otras IPs se rechazan con 403
-              IP_NOT_ALLOWED. El comercio también puede editarlas desde su portal.
+              IP_NOT_ALLOWED. El cliente también puede editarlas desde su portal.
             </p>
           </Card>
           {result && (

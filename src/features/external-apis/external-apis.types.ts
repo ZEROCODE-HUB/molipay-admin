@@ -1,6 +1,6 @@
 /*
- * APIs externas para comercios (migracion 20261031100000): integraciones, llaves,
- * permisos por endpoint, webhooks y catalogo de endpoints.
+ * APIs externas (migraciones 20261031100000 y 20261126100000): una integracion por
+ * cliente, llaves, permisos por endpoint, webhooks y catalogo de endpoints.
  */
 
 export type IntegrationStatus =
@@ -19,13 +19,17 @@ export type ApiKeySummary = {
   lastUsedAt: string | null;
 };
 
-/** Fila del listado de integraciones. */
+/** Fila del listado de integraciones (una por cliente). */
 export type ApiIntegration = {
   id: string;
-  merchantId: string;
-  merchantName: string;
+  clientId: string;
+  clientName: string;
   legajo: string;
+  taxId: string;
+  merchantCount: number;
   status: IntegrationStatus;
+  accessRequestedAt: string | null;
+  accessRequestNotes: string | null;
   productionRequestedAt: string | null;
   productionRequestNotes: string | null;
   suspensionReason: string | null;
@@ -113,6 +117,7 @@ export type StatusChange = {
 };
 
 export type IntegrationDetail = {
+  merchants: { id: string; name: string }[];
   integration: ApiIntegration & {
     ipWhitelist: string[];
     previousStatus: string | null;
@@ -128,7 +133,7 @@ export type IntegrationDetail = {
   deliveries: WebhookDelivery[];
 };
 
-export type ReasonAction = "suspend" | "revoke" | "reject";
+export type ReasonAction = "suspend" | "revoke" | "reject" | "rejectAccess";
 
 // --- Catalogo de endpoints (tabla api_endpoints) ---------------------------
 

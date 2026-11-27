@@ -4,10 +4,25 @@ import {
   type BatchDelDay,
 } from "@/features/payment-links/credits.supabase";
 import { useQuery } from "@tanstack/react-query";
-import { Amount, errMsg } from "@/features/payment-links/components/credits-common";
-import { formatDateTime } from "@/shared/lib/format";
-import { STATUSES_DAY } from "@/features/payment-links/credit-calendar.rules";
+import { errMsg } from "@/features/payment-links/components/credits-common";
+import { formatDateTime, formatMoney } from "@/shared/lib/format";
+import { CAPA_COLOR, STATUSES_DAY } from "@/features/payment-links/credit-calendar.rules";
 import { LoadingLines } from "@/shared/ui/table-skeleton";
+
+/** Si el lote se puede acreditar ya y, si no, por que (en palabras simples). */
+function creditability(l: BatchDelDay): { ok: boolean; text: string } {
+  if (l.estado_dia === "acreditado") {
+    return {
+      ok: true,
+      text: l.fecha_acreditacion
+        ? `Ya acreditado el ${l.fecha_acreditacion.split("-").reverse().join("/")}`
+        : "Ya acreditado",
+    };
+  }
+  if (l.elegible) return { ok: true, text: "Lista para acreditar" };
+  if (l.estado === "Programado") return { ok: false, text: "Espera el archivo de Payway" };
+  return { ok: false, text: l.motivo || "No cumple los controles" };
+}
 
 export function RowBatch({
   l,
@@ -26,77 +41,88 @@ export function RowBatch({
     enabled: open,
   });
   const e = STATUSES_DAY.find((x) => x.k === l.estado_dia)!;
+  const c = creditability(l);
+  const ready = l.elegible && l.estado_dia !== "acreditado";
   return (
     <>
-      <tr className="border-t">
-        <td className="px-4 py-1.5">{l.bandera}</td>
-        <td className="px-4 py-1.5 font-mono text-xs">
+      <tr>
+        <td>
+          <b>{l.bandera}</b>
+        </td>
+        <td className="left font-mono text-xs">
           {l.codigo}
-          {l.legacy && <span className="ml-1 text-[11px] text-muted-foreground">(histórico)</span>}
-        </td>
-        <td className="px-4 py-1.5 text-right font-mono">{l.cantidad_operaciones}</td>
-        <td className="px-4 py-1.5 text-right">
-          <Amount v={l.bruto} />
-        </td>
-        <td className="px-4 py-1.5 text-right">
-          <Amount v={l.neto} strong />
-        </td>
-        <td className="px-4 py-1.5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium">
-            <span className={`h-2 w-2 rounded-full ${e.color}`} />
-            <span className={e.texto}>{e.singular}</span>
-          </span>
-          {l.estado === "Pendiente" && l.motivo && (
-            <div className="text-[11px] text-muted-foreground">{l.motivo}</div>
+          {l.legacy && (
+            <span className="ml-1 text-[11px] text-[color:var(--fin-mut)]">(histórico)</span>
           )}
         </td>
-        <td className="px-4 py-1.5 whitespace-nowrap text-right">
-          <button
-            type="button"
-            className="text-xs text-primary hover:underline mr-3"
-            onClick={onToggle}
+        <td>{l.cantidad_operaciones}</td>
+        <td>{formatMoney(Number(l.bruto))}</td>
+        <td>
+          <b>{formatMoney(Number(l.neto))}</b>
+        </td>
+        <td className="left">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ background: CAPA_COLOR[l.estado_dia] }}
+            />
+            {e.singular}
+          </span>
+        </td>
+        <td className="left wrap max-w-[240px]">
+          <span
+            className={`fin-badge ${ready ? "b-ok" : c.ok ? "b-mut" : l.estado === "Programado" ? "b-warn" : "b-bad"}`}
           >
-            {open ? "Ocultar operaciones" : "Ver operaciones"}
-          </button>
-          <button
-            type="button"
-            className="text-xs text-primary hover:underline"
-            onClick={onBreakdown}
-          >
-            Apertura
-          </button>
+            {c.text}
+          </span>
+        </td>
+        <td>
+          <div className="flex justify-end gap-3 whitespace-nowrap text-xs font-semibold">
+            <button
+              type="button"
+              className="text-[color:var(--fin-brand)] hover:underline"
+              onClick={onToggle}
+            >
+              {open ? "Ocultar ventas" : "Ver ventas"}
+            </button>
+            <button
+              type="button"
+              className="text-[color:var(--fin-brand)] hover:underline"
+              onClick={onBreakdown}
+            >
+              Desglose
+            </button>
+          </div>
         </td>
       </tr>
       {open && (
-        <tr className="bg-muted/20">
-          <td colSpan={7} className="px-4 py-2">
+        <tr>
+          <td colSpan={8} className="left !bg-[color:var(--fin-hover)]">
             {sales.isLoading ? (
-              <LoadingLines label="Cargando operaciones…" />
+              <LoadingLines label="Cargando ventas…" />
             ) : sales.isError ? (
               <p className="text-xs text-red-700">{errMsg(sales.error)}</p>
             ) : (sales.data ?? []).length === 0 ? (
-              <p className="text-xs text-muted-foreground">
-                Sin operaciones vinculadas a este lote.
+              <p className="text-xs text-[color:var(--fin-mut)]">
+                Sin ventas vinculadas a este lote.
               </p>
             ) : (
               <table className="w-full text-xs">
-                <thead className="text-muted-foreground">
-                  <tr className="">
-                    <th className="py-1 pr-3">Fecha de venta</th>
-                    <th className="py-1 pr-3">Operación</th>
-                    <th className="py-1 pr-3">Cuotas</th>
-                    <th className="py-1 text-right">Bruto</th>
+                <thead className="text-[color:var(--fin-mut)]">
+                  <tr>
+                    <th className="py-1 pr-3 text-left font-semibold">Fecha de venta</th>
+                    <th className="py-1 pr-3 text-left font-semibold">Operación</th>
+                    <th className="py-1 pr-3 text-left font-semibold">Cuotas</th>
+                    <th className="py-1 text-right font-semibold">Bruto</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y">
+                <tbody>
                   {(sales.data ?? []).map((v) => (
                     <tr key={v.id}>
-                      <td className="py-1 pr-3">{formatDateTime(v.fecha)}</td>
-                      <td className="py-1 pr-3 font-mono">{v.id_txn}</td>
-                      <td className="py-1 pr-3">{v.cuotas ?? 1}</td>
-                      <td className="py-1 text-right">
-                        <Amount v={v.monto_operacion} />
-                      </td>
+                      <td className="left py-1 pr-3">{formatDateTime(v.fecha)}</td>
+                      <td className="left py-1 pr-3 font-mono">{v.id_txn}</td>
+                      <td className="left py-1 pr-3">{v.cuotas ?? 1}</td>
+                      <td className="py-1">{formatMoney(Number(v.monto_operacion))}</td>
                     </tr>
                   ))}
                 </tbody>

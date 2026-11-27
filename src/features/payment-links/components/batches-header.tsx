@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   Calendar,
   Download,
+  FileUp,
   FlaskConical,
   Store,
   Upload,
@@ -16,6 +17,7 @@ import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
 
 import type { BatchesPageVm } from "./use-batches-page";
 import { BulkTestModal } from "./bulk-test-modal";
+import { BrandCsvDialog } from "./brand-csv-dialog";
 
 export function BatchesHeader({
   exportCsv,
@@ -42,6 +44,7 @@ export function BatchesHeader({
   // En produccion la prueba se habilita con el modo desarrollador (el toggle del encabezado).
   const { devMode } = useDeveloperMode();
   const [bulkOpen, setBulkOpen] = useState(false);
+  const [brandCsvOpen, setBrandCsvOpen] = useState(false);
   return (
     <>
       <PageHeader
@@ -73,6 +76,12 @@ export function BatchesHeader({
                 <Store size={14} /> Prueba masiva
               </BtnOutline>
             )}
+            <BtnOutline
+              onClick={() => setBrandCsvOpen(true)}
+              title="Archivo de Payway de prueba con todos los lotes Programados de una bandera, para probar Programado → Pendiente"
+            >
+              <FileUp size={14} /> Descargar CSV de prueba
+            </BtnOutline>
             {canGestionar && (
               <BtnOutline
                 onClick={() => setSimulateCc(true)}
@@ -117,6 +126,7 @@ export function BatchesHeader({
         }
       />
       {bulkOpen && <BulkTestModal onClose={() => setBulkOpen(false)} />}
+      {brandCsvOpen && <BrandCsvDialog onClose={() => setBrandCsvOpen(false)} />}
     </>
   );
 }

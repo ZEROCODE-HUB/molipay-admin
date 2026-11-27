@@ -85,31 +85,40 @@ const toEnvironment = (v: unknown, field: string) => parseEnumMap(v, ENVIRONMENT
 
 type IntegrationRow = {
   id: string;
-  comercio_id: string;
-  comercio: string;
+  cliente_id: string;
+  cliente: string;
   legajo: string;
+  cuit: string;
+  comercios: number;
   estado: string;
+  solicitado_at: string | null;
+  solicitud_notas: string | null;
   pase_solicitado_at: string | null;
   pase_notas: string | null;
   motivo_suspension: string | null;
   rate_limit_sandbox: number;
   rate_limit_produccion: number;
   ips: number;
-  llaves: { ambiente: string; api_key: string; ultimo_uso_at: string | null }[];
-  requests_24h: number;
-  errores_24h: number;
+  /** El detalle no trae llaves resumidas ni contadores (vienen aparte). */
+  llaves?: { ambiente: string; api_key: string; ultimo_uso_at: string | null }[];
+  requests_24h?: number;
+  errores_24h?: number;
   ultimo_uso_at: string | null;
-  webhooks_fallidos: number;
+  webhooks_fallidos?: number;
   created_at: string;
   updated_at: string;
 };
 
 export const toApiIntegration = (r: IntegrationRow): ApiIntegration => ({
   id: r.id,
-  merchantId: r.comercio_id,
-  merchantName: r.comercio,
+  clientId: r.cliente_id,
+  clientName: r.cliente,
   legajo: r.legajo,
+  taxId: r.cuit,
+  merchantCount: r.comercios,
   status: parseEnumMap(r.estado, INTEGRATION_STATUS, "api_integraciones.estado"),
+  accessRequestedAt: r.solicitado_at,
+  accessRequestNotes: r.solicitud_notas,
   productionRequestedAt: r.pase_solicitado_at,
   productionRequestNotes: r.pase_notas,
   suspensionReason: r.motivo_suspension,
@@ -121,15 +130,16 @@ export const toApiIntegration = (r: IntegrationRow): ApiIntegration => ({
     apiKey: k.api_key,
     lastUsedAt: k.ultimo_uso_at,
   })),
-  requests24h: r.requests_24h,
-  errors24h: r.errores_24h,
+  requests24h: r.requests_24h ?? 0,
+  errors24h: r.errores_24h ?? 0,
   lastUsedAt: r.ultimo_uso_at,
-  failedWebhooks: r.webhooks_fallidos,
+  failedWebhooks: r.webhooks_fallidos ?? 0,
   createdAt: r.created_at,
   updatedAt: r.updated_at,
 });
 
 type DetailRow = {
+  comercios: { id: string; nombre: string }[] | null;
   integracion: IntegrationRow & {
     ip_whitelist: string[] | null;
     estado_previo: string | null;
@@ -199,6 +209,7 @@ type DetailRow = {
 export function toIntegrationDetail(d: DetailRow): IntegrationDetail {
   const i = d.integracion;
   return {
+    merchants: (d.comercios ?? []).map((c) => ({ id: c.id, name: c.nombre })),
     integration: {
       ...toApiIntegration(i),
       ipWhitelist: i.ip_whitelist ?? [],
@@ -304,6 +315,10 @@ export async function getIntegrationDetail(
 const rpc = (name: string, params: Record<string, unknown>) =>
   callRpc<unknown>(name, params, context(name)).then(() => undefined);
 
+export const approveAccess = (id: string, note?: string) =>
+  rpc("api_admin_aprobar_acceso", { p_id: id, p_nota: note ?? null });
+export const rejectAccess = (id: string, reason: string) =>
+  rpc("api_admin_rechazar_acceso", { p_id: id, p_motivo: reason });
 export const approveProduction = (id: string, note?: string) =>
   rpc("api_admin_aprobar_pase", { p_id: id, p_nota: note ?? null });
 export const rejectProduction = (id: string, reason: string) =>

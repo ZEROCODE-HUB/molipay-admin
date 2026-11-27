@@ -517,3 +517,14 @@ export async function getSaleBreakdown(idTxn: string): Promise<SaleBreakdown | n
   if (error) throw toAppError(error);
   return (data as SaleBreakdown | null) ?? null;
 }
+
+/** Lotes Programados (todavia sin liquidacion de Payway), para el CSV de prueba por bandera. */
+export async function listProgrammedBatches(): Promise<BatchCredit[]> {
+  const { data, error } = await requireSupabase()
+    .from(VISTA)
+    .select(COLUMNS)
+    .eq("estado", "Programado")
+    .order("fecha");
+  if (error) throw toAppError(error);
+  return ((data ?? []) as BatchCreditRow[]).map(toBatch);
+}

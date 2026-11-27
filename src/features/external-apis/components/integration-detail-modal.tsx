@@ -50,6 +50,8 @@ function GeneralInfo({ integration: i }: { integration: IntegrationDetail["integ
             </Badge>
           }
         />
+        <Field label="CUIT" value={i.taxId} />
+        <Field label="Acceso solicitado" value={formatDateTime(i.accessRequestedAt)} />
         <Field label="Límite Sandbox" value={`${i.sandboxRateLimit} req/min`} />
         <Field label="Límite Producción" value={`${i.productionRateLimit} req/min`} />
         <Field
@@ -58,8 +60,11 @@ function GeneralInfo({ integration: i }: { integration: IntegrationDetail["integ
         />
         <Field label="Pase solicitado" value={formatDateTime(i.productionRequestedAt)} />
         <Field label="Aprobado" value={formatDateTime(i.approvedAt)} />
+        {i.accessRequestNotes && (
+          <Field label="Comentario de la solicitud" value={i.accessRequestNotes} />
+        )}
         {i.productionRequestNotes && (
-          <Field label="Notas del comercio" value={i.productionRequestNotes} />
+          <Field label="Notas del pase" value={i.productionRequestNotes} />
         )}
         {i.suspensionReason && (
           <Field
@@ -154,7 +159,7 @@ function WebhooksSection({ detail, canManage }: { detail: IntegrationDetail; can
   return (
     <Section title="Webhooks">
       {detail.webhooks.length === 0 ? (
-        <p className="text-sm text-muted-foreground">El comercio no configuró webhooks.</p>
+        <p className="text-sm text-muted-foreground">El cliente no configuró webhooks.</p>
       ) : (
         <div className="space-y-2 text-sm">
           {detail.webhooks.map((w) => (
@@ -293,6 +298,29 @@ function HistorySection({ history }: { history: IntegrationDetail["integration"]
   );
 }
 
+/** Comercios del cliente: los cobros por API usan el principal salvo que se indique otro. */
+function MerchantsSection({ merchants }: { merchants: IntegrationDetail["merchants"] }) {
+  return (
+    <Section title="Comercios del cliente">
+      {merchants.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          El cliente no tiene comercios: puede usar consultas y transferencias, no links de pago.
+        </p>
+      ) : (
+        <ul className="space-y-1 text-sm">
+          {merchants.map((m, n) => (
+            <li key={m.id} className="flex items-center gap-2">
+              <span className="font-medium">{m.name}</span>
+              {n === 0 && <Badge tone="neutral">Principal</Badge>}
+              <span className="font-mono text-xs text-muted-foreground">{m.id}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  );
+}
+
 /** Detalle de una integracion: estado, llaves, webhooks, entregas, logs e historial. */
 export function IntegrationDetailModal({
   integrationId,
@@ -315,7 +343,7 @@ export function IntegrationDetailModal({
       <ModalHeader
         title="Detalle de la integración"
         description={
-          integration ? `${integration.merchantName} · Legajo ${integration.legajo}` : "Cargando…"
+          integration ? `${integration.clientName} · Legajo ${integration.legajo}` : "Cargando…"
         }
         titleId={titleId}
         onClose={onClose}
@@ -330,6 +358,7 @@ export function IntegrationDetailModal({
         ) : (
           <>
             <GeneralInfo integration={detail.integration} />
+            <MerchantsSection merchants={detail.merchants} />
             <KeysSection keys={detail.keys} canManage={canManage} onRevoke={setKeyToRevoke} />
             <WebhooksSection detail={detail} canManage={canManage} />
             <RequestLogsSection logs={detail.logs} />
@@ -346,7 +375,7 @@ export function IntegrationDetailModal({
       <ReasonDialog
         open={!!keyToRevoke}
         title="Revocar llave"
-        description="La llave deja de funcionar al instante. El comercio puede generar una nueva."
+        description="La llave deja de funcionar al instante. El cliente puede generar una nueva."
         submitLabel="Revocar llave"
         onSubmit={async (reason) => {
           if (keyToRevoke) await revokeKey(keyToRevoke, reason);

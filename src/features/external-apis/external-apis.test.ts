@@ -6,10 +6,14 @@ import type { EndpointPermission } from "./external-apis.types";
 
 const integrationRow = {
   id: "i1",
-  comercio_id: "c1",
-  comercio: "Acme",
+  cliente_id: "c1",
+  cliente: "Acme",
   legajo: "L1",
+  cuit: "30712345678",
+  comercios: 2,
   estado: "Pendiente_Pase_Produccion",
+  solicitado_at: null,
+  solicitud_notas: null,
   pase_solicitado_at: null,
   pase_notas: null,
   motivo_suspension: null,

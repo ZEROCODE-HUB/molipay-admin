@@ -9,6 +9,9 @@ import type { PermissionCode } from "./permission-codes";
  * para el rol Admin (por defecto, cerrado).
  */
 const ROUTE_PERMISSIONS: [prefix: string, anyOf: PermissionCode[]][] = [
+  ["/admin/dashboard/rentabilidad", ["finance.profitability.read"]],
+  ["/admin/dashboard", ["finance.dashboards.read"]],
+
   ["/admin/general/usuarios/juridicas", ["customers.legal_entities.read"]],
   ["/admin/general/usuarios/comisiones", ["customers.commissions.read"]],
   ["/admin/general/usuarios/cvu", ["customers.cvu.read"]],

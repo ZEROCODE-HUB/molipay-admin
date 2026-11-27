@@ -1,7 +1,8 @@
 import { userMessage } from "@/shared/lib/errors";
-import { useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Search } from "lucide-react";
+import { Check, ChevronDown, Search, X } from "lucide-react";
+import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { Badge } from "@/shared/ui/badge";
 import { Card } from "@/shared/ui/card";
 import { HeaderHint } from "@/shared/ui/header-hint";
@@ -149,10 +150,14 @@ export function Kpi({
 }
 
 /** Buscador de comercio (nombre de usuario o legajo). */
+/**
+ * Buscador de comercios en un solo campo: al abrir muestra la lista y se filtra
+ * mientras se escribe (usuario, nombre, legajo o CUIT). Teclado: flechas, Enter y Esc.
+ */
 export function MerchantPicker({
   value,
   onChange,
-  placeholder = "Buscar comercio por usuario o legajo",
+  placeholder = "Buscar por nombre, usuario, legajo o CUIT",
   allowEmpty = true,
 }: {
   value: string;
@@ -160,46 +165,154 @@ export function MerchantPicker({
   placeholder?: string;
   allowEmpty?: boolean;
 }) {
+  const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
+  const [active, setActive] = useState(0);
+  const [selectedLabel, setSelectedLabel] = useState("");
+  const search = useDebouncedValue(q, 250);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
   const query = useQuery({
-    queryKey: ["comercios-picker", q],
-    queryFn: () => listMerchants({ page: 0, pageSize: 30, search: q || undefined }),
+    queryKey: ["comercios-picker", search],
+    queryFn: () => listMerchants({ page: 0, pageSize: 30, search: search || undefined }),
     staleTime: 30_000,
+    enabled: open || !!value,
   });
   const rows = query.data?.rows ?? [];
+  const labelOf = (c: (typeof rows)[number]) => `${c.nombreComercio ?? c.usuario} · ${c.legajo}`;
+  const options: { id: string; title: string; sub: string; label: string }[] = [
+    ...(allowEmpty
+      ? [{ id: "", title: "Todos los comercios", sub: "Sin filtrar", label: "" }]
+      : []),
+    ...rows.map((c) => ({
+      id: c.id,
+      title: c.nombreComercio ?? c.usuario,
+      sub: [c.legajo, c.cliente?.cuit].filter(Boolean).join(" · "),
+      label: labelOf(c),
+    })),
+  ];
+  const current = value ? (rows.find((r) => r.id === value) ?? null) : null;
+  const shown = value ? (current ? labelOf(current) : selectedLabel || "Comercio elegido") : "";
+
+  useEffect(() => {
+    if (!value) setSelectedLabel("");
+  }, [value]);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => {
+      if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [open]);
+
+  const pick = (o: (typeof options)[number]) => {
+    setSelectedLabel(o.label);
+    onChange(o.id, o.label);
+    setOpen(false);
+    setQ("");
+  };
+
   return (
-    <div className="space-y-1.5">
+    <div ref={boxRef} className="relative">
       <div className="relative">
         <Search
           size={14}
-          className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
         />
         <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={placeholder}
-          className="w-full h-9 pl-8 pr-3 rounded-md border border-input bg-background text-sm outline-none focus:ring-2 focus:ring-ring/30"
+          role="combobox"
+          aria-expanded={open}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          value={open ? q : shown}
+          onFocus={() => {
+            setOpen(true);
+            setActive(0);
+          }}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setOpen(true);
+            setActive(0);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setOpen(true);
+              setActive((i) => Math.min(i + 1, options.length - 1));
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              setActive((i) => Math.max(i - 1, 0));
+            } else if (e.key === "Enter" && open && options[active]) {
+              e.preventDefault();
+              pick(options[active]!);
+            } else if (e.key === "Escape") {
+              setOpen(false);
+            }
+          }}
+          placeholder={
+            value
+              ? shown
+              : allowEmpty
+                ? `Todos los comercios · ${placeholder.toLowerCase()}`
+                : placeholder
+          }
+          className="h-10 w-full rounded-xl border border-input bg-background pl-9 pr-9 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
+        {value && allowEmpty ? (
+          <button
+            type="button"
+            aria-label="Quitar filtro de comercio"
+            onClick={() => pick(options[0]!)}
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:bg-muted"
+          >
+            <X size={14} />
+          </button>
+        ) : (
+          <ChevronDown
+            size={14}
+            className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition ${open ? "rotate-180" : ""}`}
+          />
+        )}
       </div>
-      <select
-        value={value}
-        onChange={(e) => {
-          const c = rows.find((r) => r.id === e.target.value);
-          onChange(e.target.value, c ? `${c.nombreComercio ?? c.usuario} · ${c.legajo}` : "");
-        }}
-        className="w-full h-9 rounded-md border border-input bg-background px-2 text-sm"
-      >
-        {allowEmpty && <option value="">Todos los comercios</option>}
-        {!allowEmpty && <option value="">Elegí un comercio…</option>}
-        {rows.map((c) => (
-          <option key={c.id} value={c.id}>
-            {(c.nombreComercio ?? c.usuario) +
-              " · " +
-              c.legajo +
-              (c.cliente?.cuit ? ` · ${c.cliente.cuit}` : "")}
-          </option>
-        ))}
-      </select>
+      {open && (
+        <ul
+          id={listId}
+          role="listbox"
+          className="absolute z-50 mt-1.5 max-h-72 w-full overflow-auto rounded-xl border bg-popover p-1 shadow-lg animate-in fade-in-0 zoom-in-95"
+        >
+          {query.isFetching && rows.length === 0 && (
+            <li className="px-3 py-2 text-xs text-muted-foreground">Buscando…</li>
+          )}
+          {!query.isFetching && options.length === (allowEmpty ? 1 : 0) && (
+            <li className="px-3 py-2 text-xs text-muted-foreground">
+              No hay comercios que coincidan con «{q}».
+            </li>
+          )}
+          {options.map((o, i) => (
+            <li
+              key={o.id || "todos"}
+              role="option"
+              aria-selected={o.id === value}
+              onMouseEnter={() => setActive(i)}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                pick(o);
+              }}
+              className={`flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm ${
+                i === active ? "bg-muted" : ""
+              }`}
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-medium">{o.title}</span>
+                <span className="block truncate text-[11px] text-muted-foreground">{o.sub}</span>
+              </span>
+              {o.id === value && <Check size={14} className="shrink-0 text-primary" />}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

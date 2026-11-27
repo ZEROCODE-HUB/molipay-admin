@@ -81,3 +81,13 @@ export const STATUSES_DAY: {
     texto: "text-red-700",
   },
 ];
+
+/** Colores por estado: los mismos de la vista en lista. */
+export const CAPA_COLOR: Record<Capa, string> = {
+  vencido: "#dc2626",
+  pendiente: "#0ea5e9",
+  programado: "#c8921e",
+  acreditado: "#059669",
+};
+
+export const CAPA_ORDER: Capa[] = ["vencido", "pendiente", "programado", "acreditado"];

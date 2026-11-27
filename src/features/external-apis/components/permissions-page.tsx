@@ -28,7 +28,7 @@ export function PermissionsPage() {
     <PermissionGuard recurso="apis_externas">
       <PageHeader
         title="Permisos de API"
-        description="Endpoints, métodos, límite por minuto e IPs permitidas por comercio y ambiente"
+        description="Endpoints, métodos, límite por minuto e IPs permitidas por cliente y ambiente"
       />
 
       {integrations.isPending ? (
@@ -38,14 +38,14 @@ export function PermissionsPage() {
       ) : integrations.data.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
           <Inbox size={28} />
-          <p>Ningún comercio generó llaves de API todavía.</p>
+          <p>Ningún cliente solicitó acceso a la API todavía.</p>
         </div>
       ) : (
         <>
           <div className="mb-4 min-w-[260px] max-w-md">
-            <Label htmlFor="p-comercio">Comercio</Label>
+            <Label htmlFor="p-cliente">Cliente</Label>
             <Select
-              id="p-comercio"
+              id="p-cliente"
               value={id ?? ""}
               onChange={(e) =>
                 void navigate({
@@ -56,7 +56,7 @@ export function PermissionsPage() {
             >
               {integrations.data.map((r) => (
                 <option key={r.id} value={r.id}>
-                  {r.merchantName} · {INTEGRATION_STATUS_LABEL[r.status]}
+                  {r.clientName} · {r.legajo} · {INTEGRATION_STATUS_LABEL[r.status]}
                 </option>
               ))}
             </Select>

@@ -18,6 +18,9 @@ import {
   BellRing,
   UserCog,
   Store,
+  LineChart,
+  Percent,
+  PiggyBank,
 } from "lucide-react";
 import { PortalShell, type NavItem } from "@/app/portal-shell";
 import { useDemoMode } from "@/app/demo-mode";
@@ -36,7 +39,17 @@ export const Route = createFileRoute("/admin")({
 });
 
 const nav: NavItem[] = [
-  { to: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  {
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    items: [
+      { to: "/admin", label: "General", icon: LayoutDashboard },
+      { to: "/admin/dashboard/financiero", label: "Financiero", icon: LineChart },
+      { to: "/admin/dashboard/clientes", label: "Por cliente", icon: Users },
+      { to: "/admin/dashboard/impuestos", label: "Impuestos", icon: Percent },
+      { to: "/admin/dashboard/rentabilidad", label: "Rentabilidad", icon: PiggyBank },
+    ],
+  },
   {
     label: "General",
     icon: Activity,

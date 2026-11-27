@@ -452,3 +452,140 @@
   --color-red-200: rgb(230 57 79 / 0.28);
   --moli-red-light: rgb(230 57 79 / 0.14);
 }
+
+/* ============================================================================
+ * Dashboards financieros (features/finance): mismo diseno que la propuesta
+ * Dashboards_Comisiones_Impuestos_Octubre2026.html. Acotado a .fin.
+ * ========================================================================== */
+.fin {
+  /* Colores del admin (siguen el modo oscuro); acentos de la propuesta. */
+  --fin-card: var(--card);
+  --fin-ink: var(--foreground);
+  --fin-mut: var(--muted-foreground);
+  --fin-line: var(--border);
+  --fin-row: color-mix(in oklab, var(--border) 60%, transparent);
+  --fin-hover: color-mix(in oklab, var(--muted) 45%, transparent);
+  --fin-foot: color-mix(in oklab, var(--muted) 60%, transparent);
+  --fin-brand: #1d4ed8;
+  --fin-brand2: #0f766e;
+  --fin-gold: #c8921e;
+  --fin-ok: #059669;
+  --fin-bad: #dc2626;
+  --fin-soft: color-mix(in oklab, #1d4ed8 10%, var(--card));
+  --fin-seg: var(--muted);
+  --fin-input: var(--border);
+  color: var(--fin-ink);
+}
+.dark .fin {
+  --fin-brand: #6b9cf5;
+  --fin-ok: #34d399;
+  --fin-bad: #f87171;
+}
+.fin .fin-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.fin h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.4px; }
+.fin .fin-sub { color: var(--fin-mut); font-size: 13px; margin-top: 4px; }
+.fin .fin-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--fin-soft); color: var(--fin-brand); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.fin .fin-seg { display: inline-flex; flex-wrap: wrap; background: var(--fin-seg); border-radius: 12px; padding: 3px; }
+.fin .fin-seg button { border: 0; background: none; padding: 7px 13px; border-radius: 9px; font-size: 12.5px; cursor: pointer; color: var(--fin-mut); font-weight: 600; }
+.fin .fin-seg button.on { background: var(--fin-card); color: var(--fin-brand); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12); }
+.fin .fin-kpis { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 16px; }
+.fin .fin-card { background: var(--fin-card); border: 1px solid var(--fin-line); border-radius: 14px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 8px 24px rgba(15, 23, 42, 0.04); min-width: 0; }
+.fin .fin-card.flush { padding: 0; overflow: hidden; }
+.fin .fin-card.flush > .fin-card-head { padding: 18px 20px 0; }
+.fin .fin-card h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+.fin .fin-hint { font-size: 12px; color: var(--fin-mut); margin-bottom: 12px; }
+.fin .fin-kpi .l { font-size: 12px; color: var(--fin-mut); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.fin .fin-kpi .v { font-size: 22px; font-weight: 750; margin: 8px 0 4px; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.fin .fin-kpi .d { font-size: 12px; color: var(--fin-mut); }
+.fin .fin-kpi .bar { height: 3px; border-radius: 4px; margin-top: 10px; background: linear-gradient(90deg, #1d4ed8, #0f766e 60%, #c8921e); }
+.fin .up { color: var(--fin-ok); }
+.fin .dn { color: var(--fin-bad); }
+.fin .fin-row { display: grid; gap: 16px; margin-bottom: 16px; }
+.fin .fin-row.r2 { grid-template-columns: 2fr 1fr; }
+.fin .fin-row.r2b { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1100px) {
+  .fin .fin-row.r2, .fin .fin-row.r2b { grid-template-columns: 1fr; }
+}
+.fin .fin-scroll { max-height: 380px; overflow: auto; }
+.fin table.fin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fin .fin-table th { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--fin-mut); text-align: right; padding: 9px 8px; border-bottom: 1px solid var(--fin-line); position: sticky; top: 0; background: var(--fin-card); white-space: nowrap; }
+.fin .fin-table th:first-child, .fin .fin-table td:first-child { text-align: left; }
+.fin .fin-table td { padding: 10px 8px; border-bottom: 1px solid var(--fin-row); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fin .fin-table td.wrap { white-space: normal; }
+.fin .fin-table td.left, .fin .fin-table th.left { text-align: left; }
+.fin .fin-table tbody tr:hover td { background: var(--fin-hover); }
+.fin .fin-table tr.sel td { background: var(--fin-soft); }
+.fin .fin-table tfoot td { font-weight: 700; background: var(--fin-foot); }
+.fin .fin-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.fin .b-ok { background: color-mix(in oklab, #059669 16%, var(--card)); color: var(--fin-ok); }
+.fin .b-bad { background: color-mix(in oklab, #dc2626 14%, var(--card)); color: var(--fin-bad); }
+.fin .b-warn { background: color-mix(in oklab, #d97706 16%, var(--card)); color: #b45309; }
+.fin .b-mut { background: var(--fin-seg); color: var(--fin-mut); }
+.fin .fin-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.fin .fin-chip { border: 1px solid var(--fin-line); background: var(--fin-card); padding: 8px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; font-weight: 600; color: var(--fin-mut); display: flex; gap: 8px; align-items: center; }
+.fin .fin-chip i { width: 9px; height: 9px; border-radius: 50%; }
+.fin .fin-chip.on { background: var(--fin-ink); color: var(--fin-card); border-color: var(--fin-ink); }
+.fin .fin-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--fin-mut); margin-top: 8px; }
+.fin .fin-legend span { display: flex; align-items: center; gap: 6px; }
+.fin .fin-legend i { width: 10px; height: 10px; border-radius: 3px; }
+.fin input.fin-input, .fin select.fin-input, .fin textarea.fin-input { font: inherit; font-size: 13px; padding: 9px 11px; border: 1px solid var(--fin-input); border-radius: 10px; background: var(--fin-card); color: var(--fin-ink); outline: none; }
+.fin .fin-input:focus { border-color: var(--fin-brand); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15); }
+.fin .fin-btn { border: 0; background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+.fin .fin-btn.ghost { background: var(--fin-soft); color: var(--fin-brand); }
+.fin .fin-btn.red { background: color-mix(in oklab, #dc2626 14%, var(--card)); color: var(--fin-bad); }
+.fin .fin-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.fin .fin-note { font-size: 12px; color: var(--fin-mut); background: var(--fin-foot); border: 1px dashed var(--border); border-radius: 12px; padding: 10px 12px; }
+.fin .fin-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end; }
+.fin .fin-form label { font-size: 11px; font-weight: 700; color: var(--fin-mut); text-transform: uppercase; display: block; margin-bottom: 4px; }
+.fin .fin-form .fin-input { width: 100%; }
+.fin-tip { background: #0b1b36; color: #fff; font-size: 12px; padding: 8px 11px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); line-height: 1.5; }
+.fin .fin-line-item { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; padding: 4px 0; }
+.fin .fin-line-item.total { border-top: 1px solid var(--fin-line); margin-top: 4px; padding-top: 8px; font-weight: 700; }
+.fin .fin-line-item span:last-child { font-variant-numeric: tabular-nums; }
+
+/* Animaciones de entrada de los tableros (.fin) y del cambio de vista. */
+@keyframes fin-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fin-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fin .fin-top,
+.fin .fin-kpis > *,
+.fin .fin-row > *,
+.fin > .fin-card,
+.fin > section,
+.fin .fin-anim {
+  animation: fin-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.fin .fin-kpis > *:nth-child(2) { animation-delay: 40ms; }
+.fin .fin-kpis > *:nth-child(3) { animation-delay: 80ms; }
+.fin .fin-kpis > *:nth-child(4) { animation-delay: 120ms; }
+.fin .fin-kpis > *:nth-child(5) { animation-delay: 160ms; }
+.fin .fin-kpis > *:nth-child(6) { animation-delay: 200ms; }
+.fin .fin-row > *:nth-child(2) { animation-delay: 80ms; }
+.fin .fin-view { animation: fin-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fin .fin-pop { animation: fin-fade 0.18s ease-out both; }
+.fin .fin-card { transition: box-shadow 0.2s ease, transform 0.2s ease; }
+.fin .fin-lift:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 12px 28px rgba(15, 23, 42, 0.08); }
+/* Selector de vista con indicador deslizante. */
+.fin-switch { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--muted); border-radius: 12px; padding: 3px; }
+.fin-switch button { position: relative; z-index: 1; border: 0; background: none; padding: 7px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 600; color: var(--muted-foreground); display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; cursor: pointer; transition: color 0.2s ease; }
+.fin-switch button.on { color: #1d4ed8; }
+.dark .fin-switch button.on { color: #6b9cf5; }
+.fin-switch .thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; border-radius: 9px; background: var(--card); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .fin *, .fin-switch * { animation: none !important; transition: none !important; }
+}
+/* Indicadores en una sola fila (KpiGrid cols). */
+.fin .fin-kpis.one-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) {
+  .fin .fin-kpis.one-row.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fin .fin-kpis.one-row.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fin .fin-kpis.one-row.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .fin .fin-kpis.one-row.cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.fin .fin-kpis.one-row .fin-kpi .v { font-size: clamp(17px, 1.6vw, 22px); }
+.fin .fin-kpis.one-row .fin-kpi .d { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

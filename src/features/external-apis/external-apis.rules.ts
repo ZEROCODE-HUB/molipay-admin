@@ -10,7 +10,7 @@ import type {
 type Tone = "success" | "neutral" | "warn" | "danger";
 
 export const INTEGRATION_STATUS_LABEL: Record<IntegrationStatus, string> = {
-  pending_validation: "Pendiente de validación",
+  pending_validation: "Solicitud pendiente",
   sandbox: "Sandbox",
   pending_production: "Pase a producción pendiente",
   production: "Producción",
@@ -20,12 +20,12 @@ export const INTEGRATION_STATUS_LABEL: Record<IntegrationStatus, string> = {
 
 /** Orden del filtro: primero lo que requiere accion. */
 export const INTEGRATION_STATUS_FILTER: IntegrationStatus[] = [
+  "pending_validation",
   "pending_production",
   "sandbox",
   "production",
   "suspended",
   "revoked",
-  "pending_validation",
 ];
 
 export function integrationStatusTone(status: IntegrationStatus): Tone {
@@ -83,14 +83,17 @@ export const REASON_ACTION_COPY: Record<ReasonAction, { title: string; submitLab
   suspend: { title: "Suspender integración", submitLabel: "Suspender" },
   revoke: { title: "Revocar integración", submitLabel: "Revocar" },
   reject: { title: "Rechazar pase a producción", submitLabel: "Rechazar" },
+  rejectAccess: { title: "Rechazar solicitud de acceso", submitLabel: "Rechazar solicitud" },
 };
 
-export function reasonActionDescription(action: ReasonAction, merchantName: string): string {
+export function reasonActionDescription(action: ReasonAction, clientName: string): string {
   if (action === "suspend")
-    return `Corta al instante todo el tráfico de API de ${merchantName} (403). Se puede reactivar.`;
+    return `Corta al instante todo el tráfico de API de ${clientName} (403). Se puede reactivar.`;
   if (action === "revoke")
-    return `Anula las llaves y desactiva los webhooks de ${merchantName}. No se puede reactivar: el comercio tiene que empezar de nuevo con un Sandbox.`;
-  return `La integración de ${merchantName} vuelve a Sandbox. El comercio ve el motivo.`;
+    return `Anula las llaves y desactiva los webhooks de ${clientName}. No se puede reactivar: el cliente tiene que solicitar el acceso de nuevo.`;
+  if (action === "rejectAccess")
+    return `${clientName} no podrá generar llaves. El cliente ve el motivo y puede volver a solicitar el acceso.`;
+  return `La integración de ${clientName} vuelve a Sandbox. El cliente ve el motivo.`;
 }
 
 /** Parsea la lista de IPs escrita a mano (una por linea, o separadas por coma / punto y coma). */

@@ -45,13 +45,20 @@ const PAGE_SIZE = 10;
 
 const columns: Column<ApiIntegration>[] = [
   {
-    key: "merchantName",
-    label: "Comercio",
+    key: "clientName",
+    label: "Cliente",
     sortable: true,
     render: (r) => (
       <div>
-        <div className="font-medium">{r.merchantName}</div>
-        <div className="font-mono text-xs text-muted-foreground">{r.legajo}</div>
+        <div className="font-medium">{r.clientName}</div>
+        <div className="font-mono text-xs text-muted-foreground">
+          {r.legajo} · CUIT {r.taxId}
+        </div>
+        <div className="text-[11px] text-muted-foreground">
+          {r.merchantCount === 0
+            ? "Sin comercios"
+            : `${r.merchantCount} comercio${r.merchantCount === 1 ? "" : "s"}`}
+        </div>
       </div>
     ),
   },
@@ -121,13 +128,20 @@ const columns: Column<ApiIntegration>[] = [
     ),
   },
   {
-    key: "productionRequestedAt",
-    label: "Pase solicitado",
+    key: "accessRequestedAt",
+    label: "Solicitudes",
     sortable: true,
     render: (r) => (
-      <span className="font-mono text-xs tabular-nums">
-        {formatDateTime(r.productionRequestedAt)}
-      </span>
+      <div className="font-mono text-xs tabular-nums">
+        <div>
+          <span className="text-muted-foreground">Acceso </span>
+          {formatDateTime(r.accessRequestedAt)}
+        </div>
+        <div>
+          <span className="text-muted-foreground">Pase </span>
+          {formatDateTime(r.productionRequestedAt)}
+        </div>
+      </div>
     ),
   },
 ];
@@ -149,13 +163,14 @@ export function CredentialsPage() {
   } | null>(null);
 
   const all = useMemo(() => query.data ?? [], [query.data]);
+  const pendingAccess = all.filter((r) => r.status === "pending_validation");
   const pending = all.filter((r) => r.status === "pending_production");
   const rows = useMemo(() => {
     const s = search.trim().toLowerCase();
     return all.filter(
       (r) =>
         (!statusFilter || r.status === statusFilter) &&
-        (!s || `${r.merchantName} ${r.legajo}`.toLowerCase().includes(s)),
+        (!s || `${r.clientName} ${r.legajo} ${r.taxId}`.toLowerCase().includes(s)),
     );
   }, [all, statusFilter, search]);
 
@@ -181,6 +196,7 @@ export function CredentialsPage() {
     const { action, row } = reasonAction;
     if (action === "suspend") await actions.suspend(row.id, reason);
     else if (action === "revoke") await actions.revoke(row.id, reason);
+    else if (action === "rejectAccess") await actions.rejectAccess(row.id, reason);
     else await actions.rejectProduction(row.id, reason);
     toast.success(`${REASON_ACTION_COPY[action].title}: listo`);
   };
@@ -195,6 +211,29 @@ export function CredentialsPage() {
           void navigate({ to: "/admin/comercios/apis/restricciones", search: { id: r.id } }),
       },
     ];
+    if (r.status === "pending_validation") {
+      items.push(
+        {
+          label: "Aprobar acceso (Sandbox)",
+          icon: CheckCircle2,
+          disabled: !canManage,
+          onClick: () =>
+            void confirmAndRun(
+              "Aprobar acceso a la API",
+              `${r.clientName} (${r.legajo}) va a poder generar sus llaves de Sandbox y probar la API sin mover dinero real. Producción se aprueba aparte cuando pida el pase.`,
+              "Aprobar acceso",
+              () => actions.approveAccess(r.id),
+            ),
+        },
+        {
+          label: "Rechazar solicitud",
+          icon: XCircle,
+          variant: "danger",
+          disabled: !canManage,
+          onClick: () => setReasonAction({ action: "rejectAccess", row: r }),
+        },
+      );
+    }
     if (r.status === "pending_production") {
       items.push(
         {
@@ -204,7 +243,7 @@ export function CredentialsPage() {
           onClick: () =>
             void confirmAndRun(
               "Aprobar pase a producción",
-              `${r.merchantName} va a poder operar con dinero real con su llave mp_live_. Se habilitan todos los endpoints salvo Transferencia saliente, que se habilita aparte en Permisos.`,
+              `${r.clientName} va a poder operar con dinero real con su llave mp_live_. Se habilitan todos los endpoints salvo Transferencia saliente, que se habilita aparte en Permisos.`,
               "Aprobar",
               () => actions.approveProduction(r.id),
             ),
@@ -226,12 +265,12 @@ export function CredentialsPage() {
         onClick: () =>
           void confirmAndRun(
             "Reactivar integración",
-            `Vuelve al estado anterior a la suspensión y las llaves de ${r.merchantName} funcionan de nuevo.`,
+            `Vuelve al estado anterior a la suspensión y las llaves de ${r.clientName} funcionan de nuevo.`,
             "Reactivar",
             () => actions.reactivate(r.id),
           ),
       });
-    } else if (r.status !== "revoked") {
+    } else if (r.status !== "revoked" && r.status !== "pending_validation") {
       items.push({
         label: "Suspender",
         icon: PauseCircle,
@@ -240,7 +279,7 @@ export function CredentialsPage() {
         onClick: () => setReasonAction({ action: "suspend", row: r }),
       });
     }
-    if (r.status !== "revoked") {
+    if (r.status !== "revoked" && r.status !== "pending_validation") {
       items.push({
         label: "Revocar definitivamente",
         icon: Ban,
@@ -256,14 +295,30 @@ export function CredentialsPage() {
     <PermissionGuard recurso="apis_externas">
       <PageHeader
         title="Credenciales de API"
-        description="Integraciones de los comercios con la API: sandbox, producción, suspensión y revocación"
+        description="Integraciones de los clientes con la API: solicitudes de acceso, sandbox, producción, suspensión y revocación"
       />
+
+      {pendingAccess.length > 0 && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <span className="flex items-center gap-2">
+            <ShieldCheck size={16} /> {pendingAccess.length} cliente(s) solicitaron acceso a la API:{" "}
+            <b>{pendingAccess.map((p) => p.clientName).join(", ")}</b>
+          </span>
+          <button
+            type="button"
+            className="text-xs font-medium underline"
+            onClick={() => setStatusFilter("pending_validation")}
+          >
+            Revisar solicitudes
+          </button>
+        </div>
+      )}
 
       {pending.length > 0 && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           <span className="flex items-center gap-2">
-            <ShieldCheck size={16} /> {pending.length} comercio(s) esperan la aprobación del pase a
-            producción: <b>{pending.map((p) => p.merchantName).join(", ")}</b>
+            <ShieldCheck size={16} /> {pending.length} cliente(s) esperan la aprobación del pase a
+            producción: <b>{pending.map((p) => p.clientName).join(", ")}</b>
           </span>
           <button
             type="button"
@@ -282,7 +337,7 @@ export function CredentialsPage() {
             id="buscar"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Comercio o legajo"
+            placeholder="Cliente, legajo o CUIT"
           />
         </div>
         <div>
@@ -320,7 +375,7 @@ export function CredentialsPage() {
           message={
             all.length
               ? "No hay integraciones con ese filtro."
-              : "Ningún comercio generó llaves de API todavía."
+              : "Ningún cliente solicitó acceso a la API todavía."
           }
         />
       ) : (
@@ -349,7 +404,7 @@ export function CredentialsPage() {
         title={reasonAction ? REASON_ACTION_COPY[reasonAction.action].title : ""}
         description={
           reasonAction
-            ? reasonActionDescription(reasonAction.action, reasonAction.row.merchantName)
+            ? reasonActionDescription(reasonAction.action, reasonAction.row.clientName)
             : ""
         }
         submitLabel={reasonAction ? REASON_ACTION_COPY[reasonAction.action].submitLabel : ""}

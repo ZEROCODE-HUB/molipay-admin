@@ -67,7 +67,7 @@ export function BatchFinancialSection({
           label={
             est
               ? `Arancel / costo Payway estimado (${pctLabel(fin.arancelPct)})`
-              : "Arancel / costo de servicio Payway real"
+              : "Arancel / costo de servicio Payway liquidado"
           }
           monto={fin.costoPayway}
           estimado={est}
@@ -77,14 +77,14 @@ export function BatchFinancialSection({
           label={
             est
               ? `Impuestos / retenciones Payway estimado (${pctLabel(fin.impuestosPct)})`
-              : "Impuestos / retenciones reales Payway"
+              : "Impuestos y retenciones de Payway liquidados"
           }
           monto={fin.impuestosPayway}
           estimado={est}
         />
         <div className="flex justify-between text-xs font-medium border-t pt-2">
           <span className="text-muted-foreground">
-            {est ? "Subtotal neto estimado de Payway" : "Subtotal neto liquidado real Payway"}
+            {est ? "Subtotal neto estimado de Payway" : "Subtotal neto liquidado por Payway"}
           </span>
           <span className={`font-mono ${faded}`}>{formatMoney(fin.netoPayway)}</span>
         </div>
@@ -98,12 +98,6 @@ export function BatchFinancialSection({
           icon={<Receipt size={12} />}
           label={`IVA sobre tasa MoliPay (${pctLabel(fin.ivaPct)} s/ ${formatMoney(fin.tasa)})`}
           monto={fin.iva}
-          estimado={est}
-        />
-        <RowDescuento
-          icon={<Percent size={12} />}
-          label={`Comisión cierre de lote (${pctLabel(fin.cierrePct)})`}
-          monto={fin.cierre}
           estimado={est}
         />
         {fin.iibb && (
@@ -141,9 +135,9 @@ export function BatchFinancialSection({
           />
         ))}
         <div className="flex justify-between text-xs font-medium border-t pt-2">
-          <span>{est ? "Total descuentos estimados" : "Total descuentos reales"}</span>
+          <span>{est ? "Total descuentos estimados" : "Total de descuentos"}</span>
           <span className={`font-mono ${est ? faded : "text-red-600"}`}>
-            - {formatMoney(fin.totalDescuentos)}
+            - {formatMoney(fin.totalDescuentos - fin.cierre)}
           </span>
         </div>
         {fin.compensacion > 0 && (
@@ -172,6 +166,21 @@ export function BatchFinancialSection({
             monto={fin.recuperacion}
           />
         )}
+        {/* Solo visual: el cierre de lote va al final, sobre el total previo. */}
+        <div className="flex justify-between text-sm font-medium border-t pt-2">
+          <span>
+            {est
+              ? "Subtotal estimado previo a comisión de cierre"
+              : "Subtotal previo a comisión de cierre"}
+          </span>
+          <span className={`font-mono ${faded}`}>{formatMoney(fin.neto + fin.cierre)}</span>
+        </div>
+        <RowDescuento
+          icon={<Percent size={12} />}
+          label={`Comisión cierre de lote (${pctLabel(fin.cierrePct)})`}
+          monto={fin.cierre}
+          estimado={est}
+        />
         <div className="border-t-2 my-2" />
         <div className="flex justify-between text-base font-medium">
           <span>
@@ -179,7 +188,7 @@ export function BatchFinancialSection({
               ? "Estimado final a acreditar"
               : batch.estado === "Acreditado"
                 ? "Importe acreditado"
-                : "Importe final real a acreditar"}
+                : "Importe neto a acreditar"}
           </span>
           <span
             className={`font-mono flex items-center gap-1.5 ${

@@ -45,14 +45,6 @@ export function batchRowActions(r: BatchCredit, h: BatchRowHandlers): ActionItem
         h.onCredit(r);
       },
     });
-    if (r.subestado === "no_conciliado") {
-      base.push({
-        label: "Conciliar con la recaudadora",
-        icon: CheckCircle2,
-        disabled: !h.canManage,
-        onClick: () => h.onReconcile(r),
-      });
-    }
   }
   if (statusMostrado(r) === "Contracargo") {
     base.push({
@@ -64,7 +56,7 @@ export function batchRowActions(r: BatchCredit, h: BatchRowHandlers): ActionItem
   return base;
 }
 
-/** Boton principal segun estado: Subir CSV, Acreditar, Conciliar o Ver liquidacion. */
+/** Boton principal segun estado: Subir CSV, Acreditar o Ver liquidacion. Al acreditar, la base concilia el lote. */
 export function BatchRowButton({ r, h }: { r: BatchCredit; h: BatchRowHandlers }) {
   if (!h.canManage) return null;
   if (r.estado === "Programado") {
@@ -78,17 +70,6 @@ export function BatchRowButton({ r, h }: { r: BatchCredit; h: BatchRowHandlers }
     );
   }
   if (r.estado === "Pendiente" && !r.legacy) {
-    if (r.subestado === "no_conciliado") {
-      return (
-        <button
-          onClick={() => h.onReconcile(r)}
-          className="h-8 px-3 rounded-md text-xs font-medium bg-card border text-foreground hover:bg-muted inline-flex items-center gap-1"
-          title="Falta verificar que el neto entró a la recaudadora"
-        >
-          <CheckCircle2 size={13} /> Conciliar
-        </button>
-      );
-    }
     return (
       <button
         onClick={() => h.onCredit(r)}

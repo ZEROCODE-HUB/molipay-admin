@@ -35,6 +35,10 @@ import { Route as AdminComerciosLinkPagoRouteImport } from './routes/admin.comer
 import { Route as AdminConfiguracionIndexRouteImport } from './routes/admin.configuracion.index'
 import { Route as AdminConfiguracionConfiguracionesRouteImport } from './routes/admin.configuracion.configuraciones'
 import { Route as AdminConfiguracionLoginsRouteImport } from './routes/admin.configuracion.logins'
+import { Route as AdminDashboardClientesRouteImport } from './routes/admin.dashboard.clientes'
+import { Route as AdminDashboardFinancieroRouteImport } from './routes/admin.dashboard.financiero'
+import { Route as AdminDashboardImpuestosRouteImport } from './routes/admin.dashboard.impuestos'
+import { Route as AdminDashboardRentabilidadRouteImport } from './routes/admin.dashboard.rentabilidad'
 import { Route as AdminGeneralAlertasRouteImport } from './routes/admin.general.alertas'
 import { Route as AdminGeneralMovimientosRouteImport } from './routes/admin.general.movimientos'
 import { Route as AdminGeneralUsuariosRouteImport } from './routes/admin.general.usuarios'
@@ -221,6 +225,28 @@ const AdminConfiguracionLoginsRoute =
     id: '/logins',
     path: '/logins',
     getParentRoute: () => AdminConfiguracionRoute,
+  } as any)
+const AdminDashboardClientesRoute = AdminDashboardClientesRouteImport.update({
+  id: '/dashboard/clientes',
+  path: '/dashboard/clientes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDashboardFinancieroRoute =
+  AdminDashboardFinancieroRouteImport.update({
+    id: '/dashboard/financiero',
+    path: '/dashboard/financiero',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminDashboardImpuestosRoute = AdminDashboardImpuestosRouteImport.update({
+  id: '/dashboard/impuestos',
+  path: '/dashboard/impuestos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDashboardRentabilidadRoute =
+  AdminDashboardRentabilidadRouteImport.update({
+    id: '/dashboard/rentabilidad',
+    path: '/dashboard/rentabilidad',
+    getParentRoute: () => AdminRoute,
   } as any)
 const AdminGeneralAlertasRoute = AdminGeneralAlertasRouteImport.update({
   id: '/general/alertas',
@@ -543,6 +569,10 @@ export interface FileRoutesByFullPath {
   '/admin/comercios/link-pago': typeof AdminComerciosLinkPagoRouteWithChildren
   '/admin/configuracion/configuraciones': typeof AdminConfiguracionConfiguracionesRoute
   '/admin/configuracion/logins': typeof AdminConfiguracionLoginsRoute
+  '/admin/dashboard/clientes': typeof AdminDashboardClientesRoute
+  '/admin/dashboard/financiero': typeof AdminDashboardFinancieroRoute
+  '/admin/dashboard/impuestos': typeof AdminDashboardImpuestosRoute
+  '/admin/dashboard/rentabilidad': typeof AdminDashboardRentabilidadRoute
   '/admin/general/alertas': typeof AdminGeneralAlertasRouteWithChildren
   '/admin/general/movimientos': typeof AdminGeneralMovimientosRouteWithChildren
   '/admin/general/usuarios': typeof AdminGeneralUsuariosRouteWithChildren
@@ -610,6 +640,10 @@ export interface FileRoutesByTo {
   '/admin/administracion/reportes': typeof AdminAdministracionReportesRoute
   '/admin/configuracion/configuraciones': typeof AdminConfiguracionConfiguracionesRoute
   '/admin/configuracion/logins': typeof AdminConfiguracionLoginsRoute
+  '/admin/dashboard/clientes': typeof AdminDashboardClientesRoute
+  '/admin/dashboard/financiero': typeof AdminDashboardFinancieroRoute
+  '/admin/dashboard/impuestos': typeof AdminDashboardImpuestosRoute
+  '/admin/dashboard/rentabilidad': typeof AdminDashboardRentabilidadRoute
   '/admin/comercios': typeof AdminComerciosIndexRoute
   '/admin/configuracion': typeof AdminConfiguracionIndexRoute
   '/admin/notificaciones': typeof AdminNotificacionesIndexRoute
@@ -685,6 +719,10 @@ export interface FileRoutesById {
   '/admin/comercios/link-pago': typeof AdminComerciosLinkPagoRouteWithChildren
   '/admin/configuracion/configuraciones': typeof AdminConfiguracionConfiguracionesRoute
   '/admin/configuracion/logins': typeof AdminConfiguracionLoginsRoute
+  '/admin/dashboard/clientes': typeof AdminDashboardClientesRoute
+  '/admin/dashboard/financiero': typeof AdminDashboardFinancieroRoute
+  '/admin/dashboard/impuestos': typeof AdminDashboardImpuestosRoute
+  '/admin/dashboard/rentabilidad': typeof AdminDashboardRentabilidadRoute
   '/admin/general/alertas': typeof AdminGeneralAlertasRouteWithChildren
   '/admin/general/movimientos': typeof AdminGeneralMovimientosRouteWithChildren
   '/admin/general/usuarios': typeof AdminGeneralUsuariosRouteWithChildren
@@ -765,6 +803,10 @@ export interface FileRouteTypes {
     | '/admin/comercios/link-pago'
     | '/admin/configuracion/configuraciones'
     | '/admin/configuracion/logins'
+    | '/admin/dashboard/clientes'
+    | '/admin/dashboard/financiero'
+    | '/admin/dashboard/impuestos'
+    | '/admin/dashboard/rentabilidad'
     | '/admin/general/alertas'
     | '/admin/general/movimientos'
     | '/admin/general/usuarios'
@@ -832,6 +874,10 @@ export interface FileRouteTypes {
     | '/admin/administracion/reportes'
     | '/admin/configuracion/configuraciones'
     | '/admin/configuracion/logins'
+    | '/admin/dashboard/clientes'
+    | '/admin/dashboard/financiero'
+    | '/admin/dashboard/impuestos'
+    | '/admin/dashboard/rentabilidad'
     | '/admin/comercios'
     | '/admin/configuracion'
     | '/admin/notificaciones'
@@ -906,6 +952,10 @@ export interface FileRouteTypes {
     | '/admin/comercios/link-pago'
     | '/admin/configuracion/configuraciones'
     | '/admin/configuracion/logins'
+    | '/admin/dashboard/clientes'
+    | '/admin/dashboard/financiero'
+    | '/admin/dashboard/impuestos'
+    | '/admin/dashboard/rentabilidad'
     | '/admin/general/alertas'
     | '/admin/general/movimientos'
     | '/admin/general/usuarios'
@@ -1153,6 +1203,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/configuracion/logins'
       preLoaderRoute: typeof AdminConfiguracionLoginsRouteImport
       parentRoute: typeof AdminConfiguracionRoute
+    }
+    '/admin/dashboard/clientes': {
+      id: '/admin/dashboard/clientes'
+      path: '/dashboard/clientes'
+      fullPath: '/admin/dashboard/clientes'
+      preLoaderRoute: typeof AdminDashboardClientesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/dashboard/financiero': {
+      id: '/admin/dashboard/financiero'
+      path: '/dashboard/financiero'
+      fullPath: '/admin/dashboard/financiero'
+      preLoaderRoute: typeof AdminDashboardFinancieroRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/dashboard/impuestos': {
+      id: '/admin/dashboard/impuestos'
+      path: '/dashboard/impuestos'
+      fullPath: '/admin/dashboard/impuestos'
+      preLoaderRoute: typeof AdminDashboardImpuestosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/dashboard/rentabilidad': {
+      id: '/admin/dashboard/rentabilidad'
+      path: '/dashboard/rentabilidad'
+      fullPath: '/admin/dashboard/rentabilidad'
+      preLoaderRoute: typeof AdminDashboardRentabilidadRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/admin/general/alertas': {
       id: '/admin/general/alertas'
@@ -1802,6 +1880,10 @@ interface AdminRouteChildren {
   AdminAdministracionReportesRoute: typeof AdminAdministracionReportesRoute
   AdminAdministracionSoporteRoute: typeof AdminAdministracionSoporteRouteWithChildren
   AdminAdministracionUsuariosRoute: typeof AdminAdministracionUsuariosRouteWithChildren
+  AdminDashboardClientesRoute: typeof AdminDashboardClientesRoute
+  AdminDashboardFinancieroRoute: typeof AdminDashboardFinancieroRoute
+  AdminDashboardImpuestosRoute: typeof AdminDashboardImpuestosRoute
+  AdminDashboardRentabilidadRoute: typeof AdminDashboardRentabilidadRoute
   AdminGeneralAlertasRoute: typeof AdminGeneralAlertasRouteWithChildren
   AdminGeneralMovimientosRoute: typeof AdminGeneralMovimientosRouteWithChildren
   AdminGeneralUsuariosRoute: typeof AdminGeneralUsuariosRouteWithChildren
@@ -1821,6 +1903,10 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAdministracionSoporteRoute: AdminAdministracionSoporteRouteWithChildren,
   AdminAdministracionUsuariosRoute:
     AdminAdministracionUsuariosRouteWithChildren,
+  AdminDashboardClientesRoute: AdminDashboardClientesRoute,
+  AdminDashboardFinancieroRoute: AdminDashboardFinancieroRoute,
+  AdminDashboardImpuestosRoute: AdminDashboardImpuestosRoute,
+  AdminDashboardRentabilidadRoute: AdminDashboardRentabilidadRoute,
   AdminGeneralAlertasRoute: AdminGeneralAlertasRouteWithChildren,
   AdminGeneralMovimientosRoute: AdminGeneralMovimientosRouteWithChildren,
   AdminGeneralUsuariosRoute: AdminGeneralUsuariosRouteWithChildren,
