@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/shared/ui/page-header";
-import { MovementsLinesTable } from "@/features/movements/components/movement-lines-table";
+import { CardPaymentsTable } from "@/features/movements/components/card-payments-table";
 import { PermissionGuard } from "@/features/rbac/access-gate";
 
 export const Route = createFileRoute("/admin/general/movimientos/pagos-tarjeta")({
@@ -14,9 +14,9 @@ export const Route = createFileRoute("/admin/general/movimientos/pagos-tarjeta")
     <PermissionGuard recurso="movimientos">
       <PageHeader
         title="Pagos con tarjeta"
-        description="Pagos con tarjeta, una fila por concepto. Las líneas de un mismo pago comparten el TXID."
+        description="Cobros con tarjeta procesados por Payway, uno por fila. El comercio recibe la plata en la acreditación del lote."
       />
-      <MovementsLinesTable tiposOperacion={["tarjeta"]} />
+      <CardPaymentsTable />
     </PermissionGuard>
   ),
 });

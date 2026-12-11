@@ -227,6 +227,8 @@ export type Movement = {
   destinatarioNombre?: string | null;
   destinatarioCuit?: string | null;
   destinatarioBanco?: string | null;
+  /** Nombre del comercio (embed comercios), para los cobros con tarjeta. */
+  comercioNombre?: string | null;
   estadoCodigo?: string;
   estadoNombre?: string;
   esFinal?: boolean;
@@ -1339,6 +1341,7 @@ export type BatchCreditRow = {
   motivo_no_elegible?: string | null;
   elegible?: boolean;
   contracargos?: number | null;
+  contracargos_definitivos?: number | null;
   comercio_nombre?: string | null;
   comercio_legajo?: string | null;
   comercio_usuario?: string | null;
@@ -1426,6 +1429,8 @@ export type BatchCredit = {
   /** Se puede acreditar (Listo o Negativo). */
   elegible: boolean;
   contracargos: number;
+  /** Contracargos del lote con la disputa perdida (Cerrado_retenido). */
+  contracargosDefinitivos: number;
 };
 
 export type BatchMovementRow = {

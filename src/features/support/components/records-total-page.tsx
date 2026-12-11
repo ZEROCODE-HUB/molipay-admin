@@ -10,6 +10,7 @@ import { Input, Label } from "@/shared/ui/form-controls";
 import { formatMoney, formatDateTime } from "@/shared/lib/format";
 import { userMessage } from "@/shared/lib/errors";
 import { QK_FUNDS, getFundsTotal, registerBankBalance } from "@/features/support/records.supabase";
+import { ManualTaskButton } from "@/features/regulatory-reports/components/manual-task-button";
 
 const todayAr = () =>
   new Date().toLocaleDateString("en-CA", { timeZone: "America/Argentina/Buenos_Aires" });
@@ -159,6 +160,11 @@ export function RecordsTotalPage() {
         description="Control crítico: lo que MoliPay informa a sus clientes contra lo que hay en el banco"
         action={
           <div className="flex items-center gap-2">
+            <ManualTaskButton
+              task="fondos"
+              label="Guardar foto del día"
+              onDone={() => void q.refetch()}
+            />
             <BtnOutline onClick={() => void q.refetch()} disabled={q.isFetching}>
               <RefreshCw size={14} className={q.isFetching ? "animate-spin" : ""} /> Recalcular
             </BtnOutline>

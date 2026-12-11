@@ -1,5 +1,4 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import { MerchantsProvider } from "@/features/merchants/merchants-context";
 
 export const Route = createFileRoute("/admin/comercios")({
   component: MerchantsLayout,
@@ -12,9 +11,5 @@ export const Route = createFileRoute("/admin/comercios")({
 });
 
 function MerchantsLayout() {
-  return (
-    <MerchantsProvider>
-      <Outlet />
-    </MerchantsProvider>
-  );
+  return <Outlet />;
 }

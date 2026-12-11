@@ -14,6 +14,7 @@ import { DemoModeProvider } from "@/app/demo-mode";
 import { AuthProvider } from "@/features/auth/auth-provider";
 import { Toaster } from "@/shared/ui/sonner";
 import ogImageSrc from "@/assets/miniaturaadminfinal.png";
+import faviconSrc from "@/assets/favicon.svg";
 import { PermissionsProvider } from "@/features/rbac/permissions-provider";
 import { ConfirmProvider } from "@/shared/ui/confirm-provider";
 
@@ -90,6 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Panel de Administración — Moli" },
       { property: "og:description", content: "Panel de administración de la plataforma Moli." },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "es_AR" },
       { name: "twitter:title", content: "Panel de Administración — Moli" },
       { name: "twitter:description", content: "Panel de administración de la plataforma Moli." },
       { property: "og:image", content: ogImageSrc },
@@ -100,6 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/svg+xml", href: faviconSrc },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -116,7 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="es">
       <head>
         <HeadContent />
       </head>

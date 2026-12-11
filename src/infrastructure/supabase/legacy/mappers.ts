@@ -119,9 +119,11 @@ export function toFee(
 export function toMovement(
   r: MovementRow & {
     clientes?: { correo: string; nombre: string; cuit: string }[] | null;
+    comercios?: { nombre_comercio: string | null } | { nombre_comercio: string | null }[] | null;
   },
 ): Movement {
   const cli = Array.isArray(r.clientes) ? (r.clientes[0] ?? null) : (r.clientes ?? null);
+  const merchant = Array.isArray(r.comercios) ? (r.comercios[0] ?? null) : (r.comercios ?? null);
   // PostgREST devuelve el embed many-to-one como objeto; se acepta array por compatibilidad.
   const status = Array.isArray(r.estados_movimiento)
     ? (r.estados_movimiento[0] ?? null)
@@ -151,6 +153,7 @@ export function toMovement(
     destinatarioNombre: (r as MovementRow).destinatario_nombre ?? null,
     destinatarioCuit: (r as MovementRow).destinatario_cuit ?? null,
     destinatarioBanco: (r as MovementRow).destinatario_banco ?? null,
+    comercioNombre: merchant?.nombre_comercio ?? null,
     cliente: cli,
   };
 }

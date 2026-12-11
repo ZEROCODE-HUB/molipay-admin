@@ -16,6 +16,7 @@ BEGIN;
 
 INSERT INTO public.permission_modules (code, name, description, icon, sort_order) VALUES
     ('dashboard', 'Dashboard', 'Panel de inicio con indicadores.', 'layout-dashboard', 10),
+    ('finance', 'Finanzas', 'Dashboards financieros, por cliente, impuestos y rentabilidad.', 'line-chart', 15),
     ('customers', 'Usuarios', 'Clientes: ficha, estado, documentos, comisiones y cuentas.', 'users', 20),
     ('movements', 'Movimientos', 'Depósitos, retiros, pagos con tarjeta, comisiones e impuestos.', 'activity', 30),
     ('alerts', 'Alertas y bloqueos', 'Monitoreo transaccional, alertas, bloqueos y reglas.', 'bell', 40),
@@ -33,6 +34,9 @@ ON CONFLICT (code) DO UPDATE SET name = EXCLUDED.name, description = EXCLUDED.de
 
 INSERT INTO public.permissions (code, module_code, name, description, is_sensitive, sort_order) VALUES
     ('dashboard.view', 'dashboard', 'Ver dashboard', 'Indicadores generales del inicio.', false, 10),
+    ('finance.dashboards.read', 'finance', 'Ver dashboards financieros', 'Flujo total, dashboard por cliente e impuestos.', false, 10),
+    ('finance.profitability.read', 'finance', 'Ver rentabilidad', 'Comisiones contra gastos, margen y resumen mensual.', true, 20),
+    ('finance.expenses.manage', 'finance', 'Cargar gastos', 'Alta, edición y baja de gastos y de sus categorías.', true, 30),
     ('customers.read', 'customers', 'Ver clientes', 'Listado y ficha de clientes.', false, 10),
     ('customers.update', 'customers', 'Editar clientes', 'Modificar datos de la ficha.', false, 20),
     ('customers.status.update', 'customers', 'Cambiar estado', 'Activar, suspender o deshabilitar clientes.', true, 30),
@@ -44,6 +48,8 @@ INSERT INTO public.permissions (code, module_code, name, description, is_sensiti
     ('customers.cvu.manage', 'customers', 'Gestionar CVU y subcuentas', 'Alta y edición de subcuentas.', false, 90),
     ('customers.balance.adjust', 'customers', 'Ajustar saldo', 'Ajustes manuales de saldo.', true, 100),
     ('customers.legal_entities.read', 'customers', 'Ver personas jurídicas', 'Listado de personas jurídicas.', false, 110),
+    ('customers.kyc.review', 'customers', 'Revisar KYC', 'Vincular personas y revisar documentos y solicitudes.', true, 120),
+    ('customers.compliance.review', 'customers', 'Revisar compliance', 'Registrar controles y decidir casos.', true, 130),
     ('movements.read', 'movements', 'Ver movimientos', 'Movimientos por línea y su detalle.', false, 10),
     ('movements.export', 'movements', 'Exportar movimientos', 'Descargar movimientos.', false, 20),
     ('movements.status.update', 'movements', 'Cambiar estado', 'Cambiar el estado de un movimiento.', true, 30),
