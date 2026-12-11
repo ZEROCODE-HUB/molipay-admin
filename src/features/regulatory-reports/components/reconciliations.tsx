@@ -15,6 +15,26 @@ import { FormDialog } from "@/shared/ui/form-dialog";
 import { Input, Label } from "@/shared/ui/form-controls";
 import { FileDropzone } from "@/shared/ui/file-dropzone";
 import { type Archivo } from "@/features/regulatory-reports/reports.types";
+import { reconciliationFilesStorage } from "@/app/dependencies";
+import { downloadText } from "@/shared/lib/download";
+import { buildSampleStatement } from "@/features/regulatory-reports/reconciliation-sample";
+
+/**
+ * Filas del archivo para el Excel. Los archivos que vienen de la base no traen
+ * las filas en memoria (antes se descargaba un Excel vacio): se baja el CSV
+ * original del storage y se vuelve a leer.
+ */
+async function rowsForDownload(r: Archivo): Promise<Record<string, unknown>[]> {
+  if (r.downloadRows.length > 0) return r.downloadRows;
+  let file = r.rawFile ?? null;
+  if (!file && r.storagePath) {
+    const data = await reconciliationFilesStorage.download(r.storagePath);
+    file = new File([data], r.archivo, { type: (data as Blob).type || "text/csv" });
+  }
+  if (!file) return [];
+  const parsed = await parseBankFile(file);
+  return parsed.map((b) => ({ ...b.raw, IMPORTE_COELSA: b.importeCoelsa }));
+}
 import { FILES_INITIALS } from "@/features/regulatory-reports/reports.rules";
 import { AnalysisReconciliationModal } from "./analysis-reconciliation-modal";
 
@@ -23,6 +43,29 @@ export function Reconciliations() {
   const [analysisTarget, setAnalysisTarget] = useState<Archivo | null>(null);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [sampling, setSampling] = useState(false);
+
+  // Extracto de prueba con la fecha de carga elegida (o hoy).
+  const downloadSample = async () => {
+    const today = new Date();
+    const day =
+      uploadForm.fecha ||
+      `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    setSampling(true);
+    try {
+      const r = await buildSampleStatement(day);
+      downloadText(r.filename, r.content, "text/csv;charset=utf-8");
+      setUploadForm((f) => ({ ...f, fecha: day }));
+      toast.success(
+        `Archivo de prueba: ${r.summary.reales} movimientos reales, ${r.summary.diferencia} con diferencia, ` +
+          `${r.summary.noEncontrados} no encontrado y ${r.summary.noCompletados} no completado. Cargalo con fecha ${day}.`,
+      );
+    } catch (e) {
+      toast.error(userMessage(e));
+    } finally {
+      setSampling(false);
+    }
+  };
   const [uploadForm, setUploadForm] = useState({
     nombre: "",
     fecha: "",
@@ -48,9 +91,7 @@ export function Reconciliations() {
           );
         }
       })
-      .catch(() => {
-        // fallback a mocks si RLS/migración aún no aplicada
-      });
+      .catch((e) => toast.error(userMessage(e, "No se pudieron cargar los archivos")));
   }, []);
 
   const saveFile = async () => {
@@ -160,8 +201,20 @@ export function Reconciliations() {
           <BtnOutline
             className="h-7 text-xs px-3"
             onClick={() => {
-              downloadXlsx(r.archivo.replace(".csv", ".xlsx"), r.downloadRows);
-              toast.success("Archivo descargado correctamente");
+              void rowsForDownload(r)
+                .then((rows) => {
+                  if (rows.length === 0) {
+                    toast.error(
+                      r.storagePath
+                        ? "El archivo no tiene renglones"
+                        : "Este registro no tiene el archivo guardado: volvé a cargar el CSV",
+                    );
+                    return;
+                  }
+                  downloadXlsx(r.archivo.replace(/\.csv$/i, ".xlsx"), rows);
+                  toast.success("Archivo descargado correctamente");
+                })
+                .catch((e) => toast.error(userMessage(e)));
             }}
           >
             <Download size={14} /> Descargar
@@ -223,6 +276,20 @@ export function Reconciliations() {
               onChange={(e) => setUploadForm((f) => ({ ...f, fecha: e.target.value }))}
               className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring/40 [color-scheme:light] dark:[color-scheme:dark]"
             />
+          </div>
+          <div className="rounded-md border border-dashed border-border p-3 text-xs text-muted-foreground flex flex-wrap items-center justify-between gap-2">
+            <span>
+              ¿No tenés un extracto del banco? Bajá uno de prueba con las operaciones reales del
+              sistema y el formato que se sube.
+            </span>
+            <BtnOutline
+              type="button"
+              className="h-8 text-xs px-3"
+              disabled={sampling}
+              onClick={() => void downloadSample()}
+            >
+              <Download size={14} /> {sampling ? "Armando…" : "Descargar archivo de prueba"}
+            </BtnOutline>
           </div>
           <div>
             <Label>Archivo CSV</Label>

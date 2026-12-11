@@ -1,9 +1,10 @@
 import { Modal } from "@/shared/ui/modal";
-import { useState } from "react";
 import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
-import { toast } from "sonner";
+import { formatIsoDate, formatMoney } from "@/shared/lib/format";
 import { type BlpFile } from "@/features/regulatory-reports/reports.types";
+import { downloadBlpDetail } from "./reports-parts";
 
+/** Totales del archivo antes de descargar: bruto → costos → neto a comercios. */
 export function BlpAnalysisModal({
   archivo: file,
   onClose,
@@ -11,7 +12,15 @@ export function BlpAnalysisModal({
   archivo: BlpFile;
   onClose: () => void;
 }) {
-  const [ejecutado, setEjecutado] = useState(false);
+  const lines: [string, number][] = [
+    ["Total bruto", file.bruto],
+    ["Costo de servicio Payway", -file.costoServicio],
+    ["Impuestos Payway", -file.impuestos],
+    ["Neto Payway", file.neto],
+    ["Comisión MoliPay", -file.comisionMolipay],
+    ["Comisión cierre de lote", -file.comisionCierre],
+    ["Neto a comercios", file.netoFinal],
+  ];
   return (
     <Modal open onClose={onClose} size="custom" className="max-w-md">
       <div className="min-h-0 flex-1 overflow-y-auto">
@@ -25,31 +34,37 @@ export function BlpAnalysisModal({
             <div>
               <span className="text-foreground font-medium">Fecha:</span>{" "}
               <span className="font-mono">{file.fecha}</span>
+              {file.desde ? (
+                <span>
+                  {" "}
+                  · liquida del {formatIsoDate(file.desde)} al {formatIsoDate(file.hasta)}
+                </span>
+              ) : null}
             </div>
             <div>
-              <span className="text-foreground font-medium">Estado:</span> {file.estado}
+              <span className="text-foreground font-medium">Estado:</span> {file.estado} ·{" "}
+              {file.renglones} renglones
             </div>
           </div>
-          <p className="text-sm">
-            Se ejecutará el análisis de la conciliación BLP correspondiente.
-          </p>
-          {ejecutado && (
-            <div className="rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 text-sm px-3 py-2">
-              Análisis ejecutado correctamente.
+          <dl className="rounded-md border border-border divide-y divide-border text-sm">
+            {lines.map(([label, value]) => (
+              <div key={label} className="flex justify-between px-3 py-1.5">
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd className="font-mono tabular-nums">{formatMoney(value)}</dd>
+              </div>
+            ))}
+          </dl>
+          {file.excepciones > 0 && (
+            <div className="rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-700 text-sm px-3 py-2">
+              {file.excepciones} renglones en excepción: se resuelven en Link de Pago → Excepciones.
             </div>
           )}
           <div className="flex justify-end gap-2">
             <BtnOutline className="h-9 text-sm px-3" onClick={onClose}>
               Cerrar
             </BtnOutline>
-            <BtnPrimary
-              className="h-9 text-sm px-3"
-              onClick={() => {
-                setEjecutado(true);
-                toast.success("Análisis de conciliación ejecutado");
-              }}
-            >
-              Ejecutar análisis
+            <BtnPrimary className="h-9 text-sm px-3" onClick={() => void downloadBlpDetail(file)}>
+              Descargar detalle
             </BtnPrimary>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { toast } from "sonner";
+import { useNavigate } from "@tanstack/react-router";
 import { DataTable, type Column } from "@/shared/ui/data-table";
 import { Badge } from "@/shared/ui/badge";
 import { BtnOutline, BtnPrimary } from "@/shared/ui/button";
@@ -12,53 +12,51 @@ import {
   TAXES_AVAILABLES,
   generateTxtTax,
   generateXmlTax,
-  taxesData,
 } from "@/features/regulatory-reports/reports.rules";
+import { useTaxFilings } from "@/features/regulatory-reports/reports.hooks";
+import { userMessage } from "@/shared/lib/errors";
+
+/** Cada impuesto se genera, presenta y paga en su pantalla (con comprobante). */
+const TAX_PAGE: Record<string, string> = {
+  "Ingresos Brutos": "/admin/comercios/impuestos/ingresos-brutos",
+  "Débitos y Créditos": "/admin/comercios/impuestos/debitos-creditos",
+};
 import { TaxDetailModal } from "./tax-detail-modal";
+import { ManualTaskButton } from "./manual-task-button";
 
 export function ReportsTaxes() {
-  const [data, setData] = useState<Tax[]>(taxesData);
+  const navigate = useNavigate();
+  const { data = [], isLoading, error, refetch } = useTaxFilings();
   const [detail, setDetail] = useState<Tax | null>(null);
   const [generating, setGenerating] = useState(false);
   const [form, setForm] = useState({ fecha: "", impuesto: "", tramo: "" });
 
-  const markFiled = (id: string) => {
-    setData((prev) => prev.map((d) => (d.id === id ? { ...d, presentado: "Sí" } : d)));
-    setDetail((prev) => (prev && prev.id === id ? { ...prev, presentado: "Sí" } : prev));
-    toast.success("Reporte marcado como presentado");
+  const goTo = (impuesto: string) => {
+    const to = TAX_PAGE[impuesto];
+    if (to) void navigate({ to });
   };
-
-  const markPaid = (id: string) => {
-    setData((prev) => prev.map((d) => (d.id === id ? { ...d, pagado: "Sí" } : d)));
-    setDetail((prev) => (prev && prev.id === id ? { ...prev, pagado: "Sí" } : prev));
-    toast.success("Reporte marcado como pagado");
-  };
+  // Presentar y pagar piden comprobante: se hace en la pantalla del impuesto.
+  const markFiled = (id: string) => goTo(data.find((d) => d.id === id)?.reporte ?? "");
+  const markPaid = markFiled;
 
   const generateReport = () => {
-    if (!form.fecha || !form.impuesto || !form.tramo) return;
-    const id = `IMP-${String(data.length + 1).padStart(4, "0")}`;
-    setData((prev) => [
-      ...prev,
-      {
-        id,
-        reporte: form.impuesto,
-        periodo: form.fecha.slice(0, 7),
-        tramo: form.tramo,
-        creado: form.fecha,
-        presentado: "No",
-        pagado: "No",
-        totalRegistros: 0,
-        totalMovimientos: 0,
-        totalMonto: "$ 0",
-        totalRetenciones: "$ 0",
-      },
-    ]);
-    setForm({ fecha: "", impuesto: "", tramo: "" });
+    if (!form.impuesto) return;
     setGenerating(false);
-    toast.success("Reporte generado correctamente");
+    goTo(form.impuesto);
   };
 
+  const tramos = [...new Set(data.map((d) => d.tramo))].sort((a, b) =>
+    a.localeCompare(b, "es", { numeric: true }),
+  );
+
   const columns: Column<Tax>[] = [
+    {
+      key: "reporte",
+      label: "Impuesto",
+      filterable: "enum",
+      filterOptions: TAXES_AVAILABLES,
+      render: (r) => r.reporte,
+    },
     {
       key: "periodo",
       label: "Periodo",
@@ -70,7 +68,7 @@ export function ReportsTaxes() {
       key: "tramo",
       label: "Tramo",
       filterable: "enum",
-      filterOptions: ["Tramo 1", "Tramo 2", "Tramo 3"],
+      filterOptions: tramos,
       render: (r) => r.tramo,
     },
     {
@@ -103,6 +101,13 @@ export function ReportsTaxes() {
         <p className="text-sm text-muted-foreground">
           Reportes de presentación de impuestos por período y tramo.
         </p>
+        {error ? <p className="text-sm text-red-600 w-full">{userMessage(error)}</p> : null}
+        {isLoading ? <p className="text-sm text-muted-foreground w-full">Cargando…</p> : null}
+        <ManualTaskButton
+          task="diaria"
+          label="Generar tramos cerrados"
+          onDone={() => void refetch()}
+        />
         <BtnPrimary type="button" className="h-9 text-sm" onClick={() => setGenerating(true)}>
           <Plus size={14} /> Generar reporte
         </BtnPrimary>
@@ -139,8 +144,8 @@ export function ReportsTaxes() {
             </BtnOutline>
             <BtnOutline
               className="h-7 px-2 text-xs"
-              onClick={() => downloadText(`${r.reporte}_${r.periodo}.zip`, "")}
-              title="Descargar ZIP"
+              onClick={() => goTo(r.reporte)}
+              title="El .zip oficial se descarga en la pantalla del impuesto"
             >
               <Download size={14} /> ZIP
             </BtnOutline>
@@ -162,9 +167,9 @@ export function ReportsTaxes() {
           open
           onClose={() => setGenerating(false)}
           title="Generar reporte"
-          description="Completá los datos para generar un nuevo reporte de impuesto"
+          description="La presentación se genera en la pantalla del impuesto, con su vista previa"
           onSubmit={generateReport}
-          submitLabel="Generar reporte"
+          submitLabel="Ir a generar"
           size="md"
         >
           <div>

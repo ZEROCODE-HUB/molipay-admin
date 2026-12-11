@@ -4,22 +4,28 @@ import { Input, Label } from "@/shared/ui/form-controls";
 import { Download, Search } from "lucide-react";
 import { BtnOutline } from "@/shared/ui/button";
 import { downloadXlsx } from "@/shared/lib/download";
-import { ACTIVIDAD_BASE, parseDateDMY } from "@/features/regulatory-reports/reports.rules";
 import { type Actividad } from "@/features/regulatory-reports/reports.types";
+import { useActivity, useLegajoOptions } from "@/features/regulatory-reports/reports.hooks";
+
+/** "AAAA-MM-DD" de hoy + `offset` dias, en hora local. */
+function isoDay(offset: number) {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+import { userMessage } from "@/shared/lib/errors";
 
 export function ActividadUsers() {
   const [legajo, setLegajo] = useState("");
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
+  // Por defecto, los ultimos 30 dias.
+  const [from, setFrom] = useState(() => isoDay(-30));
+  const [to, setTo] = useState(() => isoDay(0));
+  const options = useLegajoOptions().data ?? [];
   const [consultado, setConsultado] = useState(false);
 
-  const filtrados = consultado
-    ? (ACTIVIDAD_BASE[legajo] ?? []).filter(
-        (a) =>
-          (!from || (parseDateDMY(a.fecha) ?? 0) >= (parseDateDMY(from) ?? 0)) &&
-          (!to || (parseDateDMY(a.fecha) ?? 0) <= (parseDateDMY(to) ?? 0)),
-      )
-    : [];
+  const query = useActivity(legajo.trim(), from, to, consultado);
+  const filtrados = consultado ? (query.data ?? []) : [];
+  const listo = consultado && !query.isFetching && !query.error;
 
   const columns: Column<Actividad>[] = [
     {
@@ -72,11 +78,11 @@ export function ActividadUsers() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        Ingresá un Legajo para consultar la actividad del usuario. Los datos se muestran como en el
-        historial de cambios del detalle del usuario.
+        Ingresá un legajo de backoffice (ej. ADM-001) para ver lo que hizo ese operador, o un legajo
+        de cliente (LPF-/LPJ-) para ver su historial de cambios.
       </p>
       <div className="flex flex-wrap items-end gap-3">
-        <div className="min-w-[180px]">
+        <div className="min-w-[240px]">
           <Label htmlFor="act-legajo">Legajo</Label>
           <Input
             id="act-legajo"
@@ -85,8 +91,17 @@ export function ActividadUsers() {
               setLegajo(e.target.value);
               setConsultado(false);
             }}
-            placeholder="Ej: ADM-001"
+            placeholder="Buscá por legajo o nombre"
+            list="act-legajo-opciones"
+            autoComplete="off"
           />
+          <datalist id="act-legajo-opciones">
+            {options.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </datalist>
         </div>
         <div className="min-w-[160px]">
           <Label htmlFor="act-desde">Desde</Label>
@@ -122,7 +137,13 @@ export function ActividadUsers() {
           <Search size={14} /> Buscar
         </button>
       </div>
-      {consultado && filtrados.length > 0 && (
+      {query.error && consultado ? (
+        <p className="text-sm text-red-600">{userMessage(query.error)}</p>
+      ) : null}
+      {consultado && query.isFetching ? (
+        <p className="text-sm text-muted-foreground">Buscando actividad…</p>
+      ) : null}
+      {listo && filtrados.length > 0 && (
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <BtnOutline onClick={() => downloadXlsx(`actividad_${legajo}.xlsx`, excelRows)}>
@@ -134,15 +155,15 @@ export function ActividadUsers() {
           </div>
         </div>
       )}
-      {consultado && filtrados.length === 0 ? (
+      {listo && filtrados.length === 0 ? (
         <p className="text-sm text-muted-foreground">
           No se encontraron registros para la búsqueda realizada.
         </p>
-      ) : consultado ? (
+      ) : listo ? (
         <DataTable
           columns={columns}
           data={filtrados}
-          keyExtractor={(r) => r.fecha + r.hora + r.campo}
+          keyExtractor={(r) => `${r.fecha}${r.hora}${r.campo}${r.valorNuevo}`}
           pageSize={10}
           showDownloadButton={false}
         />

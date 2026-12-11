@@ -4,14 +4,38 @@ import { Input, Label } from "@/shared/ui/form-controls";
 import { Download, Search } from "lucide-react";
 import { BtnOutline } from "@/shared/ui/button";
 import { downloadXlsx } from "@/shared/lib/download";
-import { MOVEMENTS } from "@/features/regulatory-reports/reports.rules";
 import { type Movimiento } from "@/features/regulatory-reports/reports.types";
+import { useCuitOptions, useMovementsByCuit } from "@/features/regulatory-reports/reports.hooks";
+
+/** "AAAA-MM-DD" de hoy + `offset` dias, en hora local. */
+function isoDay(offset: number) {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+const INGRESOS = new Set(["Depósito", "Cobro con tarjeta", "Acreditación", "Cobro"]);
+
+const DATE_INPUT =
+  "mt-1 w-full h-10 rounded-md border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring/40 [color-scheme:light] dark:[color-scheme:dark]";
+import { userMessage } from "@/shared/lib/errors";
 
 export function ReportsMovements() {
   const [cuit, setCuit] = useState("");
   const [consulta, setConsulta] = useState("");
   const valid = /^\d{11}$/.test(cuit);
-  const rows = consulta ? (MOVEMENTS[consulta] ?? []) : [];
+  // Por defecto, los ultimos 30 dias.
+  const [from, setFrom] = useState(() => isoDay(-30));
+  const [to, setTo] = useState(() => isoDay(0));
+  const options = useCuitOptions().data ?? [];
+  const { data: all = [], isFetching, error } = useMovementsByCuit(consulta);
+  // Por defecto, solo lo que cuentan los demas reportes (operaciones completadas):
+  // asi el Excel suma lo mismo que Comisiones, Unidad de negocio y los dashboards.
+  const [soloCompletadas, setSoloCompletadas] = useState(true);
+  const rows = all.filter(
+    (r) =>
+      (!from || r.dia >= from) && (!to || r.dia <= to) && (!soloCompletadas || r.completada),
+  );
 
   const columns: Column<Movimiento>[] = [
     {
@@ -53,7 +77,15 @@ export function ReportsMovements() {
       label: "Tipo",
       sortable: true,
       filterable: "enum",
-      filterOptions: ["Depósito", "Retiro"],
+      filterOptions: [
+        "Depósito",
+        "Transferencia",
+        "Retiro",
+        "Cobro con tarjeta",
+        "Acreditación",
+        "Cobro",
+        "Pago",
+      ],
       render: (r) => r.tipo,
     },
     {
@@ -86,19 +118,42 @@ export function ReportsMovements() {
     },
   ];
 
-  const excelRows = rows.map((r) => ({
-    "ID COELSA": r.coelsaId,
-    Legajo: r.legajo,
-    Email: r.email,
-    CVU: r.cvu,
-    Día: r.dia,
-    Hora: r.hora,
-    Tipo: r.tipo,
-    Monto: r.monto,
-    "CVU remitente": r.cvuRemitente,
-    "CUIT remitente": r.cuitRemitente,
-    "Nombre remitente": r.nombreRemitente,
-  }));
+  // Excel extendido para requerimientos de UIF / juzgados: origen y destino
+  // segun el sentido (en un deposito el origen es la contraparte).
+  const excelRows = rows.map((r) => {
+    // Lo que entra a la cuenta del cliente: el origen es la contraparte.
+    const entrante = INGRESOS.has(r.tipo);
+    return {
+      "ID COELSA": r.coelsaId,
+      Legajo: r.legajo,
+      "Cliente (nombre / razón social)": r.clienteNombre,
+      "CUIT cliente": r.clienteCuit,
+      Email: r.email,
+      Día: r.dia,
+      Hora: r.hora,
+      Tipo: r.tipo,
+      Operación: r.tipoOperacion,
+      Canal: r.canal,
+      Estado: r.estado,
+      Monto: r.monto,
+      "CBU/CVU origen": entrante ? r.cvuRemitente : r.cvu,
+      "CBU/CVU destino": entrante ? r.cvu : r.cvuRemitente,
+      "CUIT contraparte": r.cuitRemitente,
+      "Cuenta en reportes": r.completada ? "Sí" : "No",
+      "Nombre contraparte": r.nombreRemitente,
+    };
+  });
+
+  // Totales al pie del Excel: solo completadas, por sentido.
+  const completadas = rows.filter((r) => r.completada);
+  const sumar = (xs: typeof rows) =>
+    Math.round(xs.reduce((a, r) => a + r.montoNum, 0) * 100) / 100;
+  const entradas = completadas.filter((r) => INGRESOS.has(r.tipo));
+  const salidas = completadas.filter((r) => !INGRESOS.has(r.tipo));
+  const totalRows = [
+    { "ID COELSA": "TOTAL ENTRADAS (completadas)", Monto: sumar(entradas), Tipo: `${entradas.length} operaciones` },
+    { "ID COELSA": "TOTAL SALIDAS (completadas)", Monto: sumar(salidas), Tipo: `${salidas.length} operaciones` },
+  ];
 
   return (
     <div className="space-y-4">
@@ -117,7 +172,36 @@ export function ReportsMovements() {
               setCuit(v);
               if (v.length !== 11) setConsulta("");
             }}
-            placeholder="Ej: 20123456789"
+            placeholder="Buscá por CUIT o nombre"
+            list="cuit-mov-opciones"
+            autoComplete="off"
+          />
+          <datalist id="cuit-mov-opciones">
+            {options.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </datalist>
+        </div>
+        <div className="min-w-[160px]">
+          <Label htmlFor="mov-desde">Desde</Label>
+          <input
+            id="mov-desde"
+            type="date"
+            value={from}
+            onChange={(e) => setFrom(e.target.value)}
+            className={DATE_INPUT}
+          />
+        </div>
+        <div className="min-w-[160px]">
+          <Label htmlFor="mov-hasta">Hasta</Label>
+          <input
+            id="mov-hasta"
+            type="date"
+            value={to}
+            onChange={(e) => setTo(e.target.value)}
+            className={DATE_INPUT}
           />
         </div>
         <button
@@ -134,17 +218,39 @@ export function ReportsMovements() {
       {valid && consulta && (
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <BtnOutline onClick={() => downloadXlsx(`movimientos_${consulta}.xlsx`, excelRows)}>
+            <BtnOutline
+              onClick={() =>
+                downloadXlsx(`movimientos_${consulta}_${from || "inicio"}_${to || "hoy"}.xlsx`, [
+                  ...excelRows,
+                  {},
+                  ...totalRows,
+                ])
+              }
+            >
               <Download size={14} /> Descargar Excel
             </BtnOutline>
             <span className="text-sm text-muted-foreground">
               {rows.length} movimientos encontrados
             </span>
+            <label className="flex items-center gap-2 text-sm text-muted-foreground">
+              <input
+                type="checkbox"
+                checked={soloCompletadas}
+                onChange={(e) => setSoloCompletadas(e.target.checked)}
+              />
+              Solo operaciones completadas (las que cuentan los reportes)
+            </label>
           </div>
         </div>
       )}
+      {error ? <p className="text-sm text-red-600">{userMessage(error)}</p> : null}
+      {consulta && valid && isFetching ? (
+        <p className="text-sm text-muted-foreground">Buscando movimientos…</p>
+      ) : null}
       {consulta &&
         valid &&
+        !isFetching &&
+        !error &&
         (rows.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             No se encontraron movimientos para el CUIT consultado.
@@ -153,7 +259,7 @@ export function ReportsMovements() {
           <DataTable
             columns={columns}
             data={rows}
-            keyExtractor={(r) => r.coelsaId}
+            keyExtractor={(r) => r.id}
             pageSize={10}
             showDownloadButton={false}
           />
