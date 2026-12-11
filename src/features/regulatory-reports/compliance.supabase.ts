@@ -224,6 +224,37 @@ export const runComplianceSweep = () =>
     ultima_corrida_plaft: string | null;
   }>("ejecutar_barrido_compliance", {});
 
+/** Entrada de una lista restrictiva (REPET, ONU, OFAC...). */
+export type PlaftListEntry = {
+  dataid?: string;
+  nombre: string;
+  variante?: string;
+  documento?: string;
+  origen?: string;
+  referencia?: string;
+};
+
+export type PlaftScreeningResult = {
+  clientes: number;
+  entradas_lista: number;
+  coincidencias_nuevas: number;
+  umbral: number | null;
+};
+
+/**
+ * Carga (o reemplaza) una lista restrictiva y vuelve a cruzar a todos los
+ * clientes. Cada coincidencia genera su alerta (critica en la campana).
+ */
+export const importPlaftList = (lista: string, entradas: PlaftListEntry[], reemplazar = true) =>
+  rpc<{ lista: string; cargadas: number; cruce: PlaftScreeningResult }>("plaft_lista_importar", {
+    p_lista: lista,
+    p_entradas: entradas,
+    p_reemplazar: reemplazar,
+  });
+
+/** Cruza a todos los clientes contra las listas cargadas (queda en plaft_corridas). */
+export const runPlaftScreening = () => rpc<PlaftScreeningResult>("plaft_cruzar_todos", {});
+
 export type SimulatedDeposit = {
   estado: string;
   idCoelsa?: string;

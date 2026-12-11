@@ -2,14 +2,16 @@ import { moneyInputToNumber } from "@/shared/lib/money";
 import { userMessage } from "@/shared/lib/errors";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { RefreshCw, Loader2, Landmark, History } from "lucide-react";
+import { RefreshCw, Loader2, Landmark, History, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { BtnOutline } from "@/shared/ui/button";
 import { PageHeader } from "@/shared/ui/page-header";
 import { AlertsTable } from "@/features/alerts/components/alerts-table";
 import { ALERTS_QUERY_KEY } from "@/features/alerts/alerts-table.rules";
+import { readPlaftListFile } from "@/features/alerts/plaft-list-file";
 import {
+  importPlaftList,
   netDeposito,
   runComplianceSweep,
   simulateDeposit,
@@ -22,6 +24,7 @@ export function AlertsPage() {
   const [barriendo, setBarriendo] = useState(false);
   const [simOpen, setSimOpen] = useState(false);
   const [histOpen, setHistOpen] = useState(false);
+  const [plaftOpen, setPlaftOpen] = useState(false);
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: ALERTS_QUERY_KEY });
 
@@ -59,6 +62,9 @@ export function AlertsPage() {
             <BtnOutline onClick={() => setHistOpen(true)}>
               <History size={14} /> Simular historial
             </BtnOutline>
+            <BtnOutline onClick={() => setPlaftOpen(true)}>
+              <ShieldAlert size={14} /> Cargar lista PLAFT
+            </BtnOutline>
             <BtnOutline onClick={() => void barrer()} disabled={barriendo}>
               {barriendo ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />}{" "}
               Ejecutar barrido de compliance
@@ -71,6 +77,7 @@ export function AlertsPage() {
 
       {simOpen && <SimulateDepositoDialog onClose={() => setSimOpen(false)} onDone={refresh} />}
       {histOpen && <SimulateHistoryDialog onClose={() => setHistOpen(false)} />}
+      {plaftOpen && <PlaftListDialog onClose={() => setPlaftOpen(false)} onDone={refresh} />}
     </>
   );
 }
@@ -311,6 +318,83 @@ function SimulateHistoryDialog({ onClose }: { onClose: () => void }) {
               </option>
             ))}
           </select>
+        </div>
+      </div>
+    </FormDialog>
+  );
+}
+
+/**
+ * Carga de listas restrictivas (REPET, ONU, OFAC...). Al cargar, la base cruza a
+ * todos los clientes y cada coincidencia genera su alerta (critica, por email).
+ */
+function PlaftListDialog({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
+  const [lista, setLista] = useState("REPET");
+  const [file, setFile] = useState<File | null>(null);
+  const [reemplazar, setReemplazar] = useState(true);
+  const [sending, setSending] = useState(false);
+  const inputCls =
+    "w-full h-9 rounded-md border border-input bg-card px-3 text-sm outline-none focus:ring-2 focus:ring-ring/40";
+
+  const send = async () => {
+    if (!lista.trim()) {
+      toast.error("Indicá el nombre de la lista");
+      return;
+    }
+    if (!file) {
+      toast.error("Elegí el archivo de la lista (CSV o Excel)");
+      return;
+    }
+    setSending(true);
+    try {
+      const entradas = await readPlaftListFile(file);
+      if (entradas.length === 0) {
+        toast.error("El archivo no tiene filas con la columna «nombre»");
+        return;
+      }
+      const r = await importPlaftList(lista.trim(), entradas, reemplazar);
+      toast.success(
+        `Lista ${r.lista}: ${r.cargadas} entradas. Cruce: ${r.cruce.clientes} clientes, ${r.cruce.coincidencias_nuevas} coincidencias nuevas.`,
+      );
+      onDone();
+      onClose();
+    } catch (e) {
+      toast.error(userMessage(e));
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <FormDialog
+      open
+      onClose={onClose}
+      title="Cargar lista restrictiva (PLAFT)"
+      description="CSV o Excel con encabezados: nombre (obligatorio), dataid, variante/alias, documento, origen, referencia. Al cargarla se cruzan todos los clientes por documento y por similitud de nombre."
+      onSubmit={() => void send()}
+      submitLabel={sending ? "Cargando…" : "Cargar y cruzar"}
+    >
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <label className="text-xs font-medium mb-1.5 block">Lista</label>
+          <input className={inputCls} value={lista} onChange={(e) => setLista(e.target.value)} />
+        </div>
+        <label className="flex items-end gap-2 text-xs">
+          <input
+            type="checkbox"
+            checked={reemplazar}
+            onChange={(e) => setReemplazar(e.target.checked)}
+          />
+          Reemplazar la versión anterior de esta lista
+        </label>
+        <div className="col-span-2">
+          <label className="text-xs font-medium mb-1.5 block">Archivo</label>
+          <input
+            className="w-full text-sm"
+            type="file"
+            accept=".csv,.xlsx,.xls"
+            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+          />
         </div>
       </div>
     </FormDialog>
