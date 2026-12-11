@@ -7,8 +7,9 @@ import {
   KeyRound,
   PauseCircle,
   Play,
+  Plus,
   RotateCcw,
-  ShieldCheck,
+  Search,
   XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -17,12 +18,9 @@ import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { formatDateTime } from "@/shared/lib/format";
 import { isAppError, userMessage } from "@/shared/lib/errors";
 import { ActionsDropdown, type ActionItem } from "@/shared/ui/actions-dropdown";
-import { Badge } from "@/shared/ui/badge";
-import { BtnOutline } from "@/shared/ui/button";
 import { useConfirm } from "@/shared/ui/confirm-provider";
-import { DataTable, type Column } from "@/shared/ui/data-table";
-import { Input, Label, Select } from "@/shared/ui/form-controls";
-import { PageHeader } from "@/shared/ui/page-header";
+import { FinBadge, Kpi, KpiGrid } from "@/shared/ui/dashboard-kit";
+import { LoadingBlock } from "@/shared/ui/loading-block";
 import { StatusMessage } from "@/shared/ui/status-message";
 import {
   useApiIntegrations,
@@ -34,118 +32,34 @@ import {
   INTEGRATION_STATUS_FILTER,
   INTEGRATION_STATUS_LABEL,
   REASON_ACTION_COPY,
-  integrationStatusTone,
   reasonActionDescription,
 } from "../external-apis.rules";
 import type { ApiIntegration, IntegrationStatus, ReasonAction } from "../external-apis.types";
+import { ApiKeyValue } from "./copy-button";
+import { EnableApiDialog } from "./enable-api-dialog";
 import { IntegrationDetailModal } from "./integration-detail-modal";
 import { ReasonDialog } from "./reason-dialog";
 
-const PAGE_SIZE = 10;
+const STATUS_TONE: Record<IntegrationStatus, "ok" | "bad" | "warn" | "mut"> = {
+  pending_validation: "warn",
+  sandbox: "mut",
+  pending_production: "warn",
+  production: "ok",
+  suspended: "bad",
+  revoked: "bad",
+};
 
-const columns: Column<ApiIntegration>[] = [
-  {
-    key: "clientName",
-    label: "Cliente",
-    sortable: true,
-    render: (r) => (
-      <div>
-        <div className="font-medium">{r.clientName}</div>
-        <div className="font-mono text-xs text-muted-foreground">
-          {r.legajo} · CUIT {r.taxId}
-        </div>
-        <div className="text-[11px] text-muted-foreground">
-          {r.merchantCount === 0
-            ? "Sin comercios"
-            : `${r.merchantCount} comercio${r.merchantCount === 1 ? "" : "s"}`}
-        </div>
-      </div>
-    ),
-  },
-  {
-    key: "status",
-    label: "Estado de la integración",
-    sortable: true,
-    render: (r) => (
-      <div>
-        <Badge tone={integrationStatusTone(r.status)}>{INTEGRATION_STATUS_LABEL[r.status]}</Badge>
-        {r.status === "suspended" && r.suspensionReason && (
-          <div
-            className="mt-0.5 max-w-[200px] truncate text-[11px] text-red-700"
-            title={r.suspensionReason}
-          >
-            {r.suspensionReason}
-          </div>
-        )}
-      </div>
-    ),
-  },
-  {
-    key: "keys",
-    label: "Llaves activas",
-    render: (r) =>
-      r.keys.length === 0 ? (
-        <span className="text-xs text-muted-foreground">—</span>
-      ) : (
-        <div className="space-y-0.5">
-          {r.keys.map((k) => (
-            <div key={k.environment} className="text-xs">
-              <span
-                className={
-                  k.environment === "production"
-                    ? "font-medium text-emerald-700"
-                    : "text-muted-foreground"
-                }
-              >
-                {ENVIRONMENT_LABEL[k.environment]}
-              </span>{" "}
-              <span className="font-mono">{k.apiKey}</span>
-            </div>
-          ))}
-        </div>
-      ),
-  },
-  {
-    key: "requests24h",
-    label: "Uso 24 h",
-    sortable: true,
-    render: (r) => (
-      <span className="font-mono text-xs tabular-nums">
-        {r.requests24h} req
-        {r.errors24h > 0 && <span className="text-red-700"> · {r.errors24h} err</span>}
-        {r.failedWebhooks > 0 && (
-          <div className="text-amber-700">{r.failedWebhooks} webhook(s) fallido(s)</div>
-        )}
-      </span>
-    ),
-  },
-  {
-    key: "lastUsedAt",
-    label: "Ultimo uso",
-    sortable: true,
-    render: (r) => (
-      <span className="font-mono text-xs tabular-nums">{formatDateTime(r.lastUsedAt)}</span>
-    ),
-  },
-  {
-    key: "accessRequestedAt",
-    label: "Solicitudes",
-    sortable: true,
-    render: (r) => (
-      <div className="font-mono text-xs tabular-nums">
-        <div>
-          <span className="text-muted-foreground">Acceso </span>
-          {formatDateTime(r.accessRequestedAt)}
-        </div>
-        <div>
-          <span className="text-muted-foreground">Pase </span>
-          {formatDateTime(r.productionRequestedAt)}
-        </div>
-      </div>
-    ),
-  },
-];
+/** Que significa cada estado (se muestra debajo de la etiqueta). */
+const STATUS_HINT: Record<IntegrationStatus, string> = {
+  pending_validation: "Pidió acceso: aprobar o rechazar",
+  sandbox: "Probando sin dinero real",
+  pending_production: "Pidió el pase a Producción",
+  production: "Opera con dinero real",
+  suspended: "Todas las llamadas se rechazan",
+  revoked: "Sin acceso: puede volver a pedirlo",
+};
 
+/** APIs externas: clientes con acceso a la API, solicitudes y credenciales. */
 export function CredentialsPage() {
   const navigate = useNavigate();
   const confirm = useConfirm();
@@ -157,14 +71,17 @@ export function CredentialsPage() {
   const search = useDebouncedValue(searchInput, 250);
   const [statusFilter, setStatusFilter] = useState<IntegrationStatus | "">("");
   const [detailId, setDetailId] = useState<string | null>(null);
+  const [enableOpen, setEnableOpen] = useState(false);
   const [reasonAction, setReasonAction] = useState<{
     action: ReasonAction;
     row: ApiIntegration;
   } | null>(null);
 
   const all = useMemo(() => query.data ?? [], [query.data]);
-  const pendingAccess = all.filter((r) => r.status === "pending_validation");
-  const pending = all.filter((r) => r.status === "pending_production");
+  const count = (s: IntegrationStatus) => all.filter((r) => r.status === s).length;
+  const requests = all.filter(
+    (r) => r.status === "pending_validation" || r.status === "pending_production",
+  );
   const rows = useMemo(() => {
     const s = search.trim().toLowerCase();
     return all.filter(
@@ -174,22 +91,39 @@ export function CredentialsPage() {
     );
   }, [all, statusFilter, search]);
 
-  /** Confirma y ejecuta; si falla, avisa y deja el dialogo abierto. */
+  /** Confirma y ejecuta; si falla, avisa. */
   const confirmAndRun = async (
     title: string,
     message: string,
     confirmLabel: string,
     run: () => Promise<void>,
+    ok = "Listo",
   ) => {
-    const ok = await confirm({ title, message, confirmLabel });
-    if (!ok) return;
+    if (!(await confirm({ title, message, confirmLabel }))) return;
     try {
       await run();
-      toast.success("Listo");
+      toast.success(ok);
     } catch (e) {
       toast.error(userMessage(e, "No se pudo completar la acción."));
     }
   };
+
+  const approveAccess = (r: ApiIntegration) =>
+    confirmAndRun(
+      "Aprobar acceso a la API",
+      `${r.clientName} (${r.legajo}) va a poder generar sus llaves de Homologación y probar la API sin mover dinero real. Producción se aprueba aparte cuando pida el pase.`,
+      "Aprobar acceso",
+      () => actions.approveAccess(r.id),
+      "Acceso aprobado: la empresa ya puede generar sus llaves",
+    );
+  const approveProduction = (r: ApiIntegration) =>
+    confirmAndRun(
+      "Aprobar pase a producción",
+      `${r.clientName} va a poder operar con dinero real con su llave mp_live_. Se habilitan todos los endpoints salvo Transferencia saliente, que se habilita aparte en Permisos.`,
+      "Aprobar pase",
+      () => actions.approveProduction(r.id),
+      "Pase a producción aprobado",
+    );
 
   const runReasonAction = async (reason: string) => {
     if (!reasonAction) return;
@@ -214,16 +148,10 @@ export function CredentialsPage() {
     if (r.status === "pending_validation") {
       items.push(
         {
-          label: "Aprobar acceso (Sandbox)",
+          label: "Aprobar acceso (Homologación)",
           icon: CheckCircle2,
           disabled: !canManage,
-          onClick: () =>
-            void confirmAndRun(
-              "Aprobar acceso a la API",
-              `${r.clientName} (${r.legajo}) va a poder generar sus llaves de Sandbox y probar la API sin mover dinero real. Producción se aprueba aparte cuando pida el pase.`,
-              "Aprobar acceso",
-              () => actions.approveAccess(r.id),
-            ),
+          onClick: () => void approveAccess(r),
         },
         {
           label: "Rechazar solicitud",
@@ -240,13 +168,7 @@ export function CredentialsPage() {
           label: "Aprobar pase a producción",
           icon: CheckCircle2,
           disabled: !canManage,
-          onClick: () =>
-            void confirmAndRun(
-              "Aprobar pase a producción",
-              `${r.clientName} va a poder operar con dinero real con su llave mp_live_. Se habilitan todos los endpoints salvo Transferencia saliente, que se habilita aparte en Permisos.`,
-              "Aprobar",
-              () => actions.approveProduction(r.id),
-            ),
+          onClick: () => void approveProduction(r),
         },
         {
           label: "Rechazar pase",
@@ -256,6 +178,21 @@ export function CredentialsPage() {
           onClick: () => setReasonAction({ action: "reject", row: r }),
         },
       );
+    }
+    if (r.status === "revoked") {
+      items.push({
+        label: "Habilitar de nuevo (Homologación)",
+        icon: RotateCcw,
+        disabled: !canManage,
+        onClick: () =>
+          void confirmAndRun(
+            "Habilitar de nuevo la API",
+            `${r.clientName} vuelve a Homologación y tiene que generar llaves nuevas.`,
+            "Habilitar",
+            () => actions.enableApi(r.legajo),
+            "API habilitada de nuevo",
+          ),
+      });
     }
     if (r.status === "suspended") {
       items.push({
@@ -291,105 +228,270 @@ export function CredentialsPage() {
     return items;
   };
 
+  const requests24h = all.reduce((s, r) => s + r.requests24h, 0);
+  const errors24h = all.reduce((s, r) => s + r.errors24h, 0);
+
   return (
     <PermissionGuard recurso="apis_externas">
-      <PageHeader
-        title="Credenciales de API"
-        description="Integraciones de los clientes con la API: solicitudes de acceso, sandbox, producción, suspensión y revocación"
-      />
+      <div className="fin">
+        <header className="fin-top">
+          <div>
+            <h1>APIs externas</h1>
+            <div className="fin-sub">
+              Clientes que integran su ERP, CRM o sistema contable con MoliPay: solicitudes,
+              credenciales y estado
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              className="fin-btn ghost"
+              onClick={() => void query.refetch()}
+              disabled={query.isFetching}
+            >
+              <RotateCcw size={14} className={query.isFetching ? "animate-spin" : ""} /> Actualizar
+            </button>
+            {canManage && (
+              <button type="button" className="fin-btn" onClick={() => setEnableOpen(true)}>
+                <Plus size={14} /> Habilitar API a un cliente
+              </button>
+            )}
+          </div>
+        </header>
 
-      {pendingAccess.length > 0 && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          <span className="flex items-center gap-2">
-            <ShieldCheck size={16} /> {pendingAccess.length} cliente(s) solicitaron acceso a la API:{" "}
-            <b>{pendingAccess.map((p) => p.clientName).join(", ")}</b>
-          </span>
-          <button
-            type="button"
-            className="text-xs font-medium underline"
-            onClick={() => setStatusFilter("pending_validation")}
-          >
-            Revisar solicitudes
-          </button>
-        </div>
-      )}
-
-      {pending.length > 0 && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          <span className="flex items-center gap-2">
-            <ShieldCheck size={16} /> {pending.length} cliente(s) esperan la aprobación del pase a
-            producción: <b>{pending.map((p) => p.clientName).join(", ")}</b>
-          </span>
-          <button
-            type="button"
-            className="text-xs font-medium underline"
-            onClick={() => setStatusFilter("pending_production")}
-          >
-            Ver solicitudes
-          </button>
-        </div>
-      )}
-
-      <div className="mb-3 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-card p-3">
-        <div className="min-w-[200px] flex-1">
-          <Label htmlFor="buscar">Buscar</Label>
-          <Input
-            id="buscar"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Cliente, legajo o CUIT"
+        <KpiGrid cols={5}>
+          <Kpi label="Clientes con API" value={String(all.length)} sub="Todas las integraciones" />
+          <Kpi
+            label="Solicitudes"
+            value={String(requests.length)}
+            sub={`${count("pending_validation")} de acceso · ${count("pending_production")} de pase`}
+            tone={requests.length ? "dn" : undefined}
           />
-        </div>
-        <div>
-          <Label htmlFor="f-estado">Estado</Label>
-          <Select
-            id="f-estado"
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value as IntegrationStatus | "")}
-          >
-            <option value="">Todos</option>
-            {INTEGRATION_STATUS_FILTER.map((s) => (
-              <option key={s} value={s}>
-                {INTEGRATION_STATUS_LABEL[s]}
-              </option>
-            ))}
-          </Select>
-        </div>
-        <BtnOutline type="button" onClick={() => void query.refetch()} disabled={query.isFetching}>
-          <RotateCcw size={14} className={query.isFetching ? "animate-spin" : ""} /> Actualizar
-        </BtnOutline>
-      </div>
+          <Kpi
+            label="En homologación"
+            value={String(count("sandbox"))}
+            sub="Probando sin dinero real"
+          />
+          <Kpi
+            label="En producción"
+            value={String(count("production"))}
+            sub="Operando con dinero real"
+          />
+          <Kpi
+            label="Llamadas 24 h"
+            value={requests24h.toLocaleString("es-AR")}
+            sub={`${errors24h.toLocaleString("es-AR")} con error`}
+            tone={errors24h > 0 ? "dn" : undefined}
+          />
+        </KpiGrid>
 
-      {query.isError ? (
-        <StatusMessage
-          kind={
-            isAppError(query.error) && query.error.kind === "permission" ? "permission" : "error"
-          }
-          errorTitle="Ocurrió un error al cargar las credenciales"
-          message={userMessage(query.error)}
-          onRetry={() => void query.refetch()}
-        />
-      ) : !query.isPending && rows.length === 0 ? (
-        <StatusMessage
-          kind="empty"
-          message={
-            all.length
-              ? "No hay integraciones con ese filtro."
-              : "Ningún cliente solicitó acceso a la API todavía."
-          }
-        />
-      ) : (
-        <DataTable
-          loading={query.isPending}
-          refreshing={query.isFetching && !query.isPending}
-          columns={columns}
-          data={rows}
-          keyExtractor={(r) => r.id}
-          pageSize={PAGE_SIZE}
-          showDownloadButton={false}
-          actions={(r) => <ActionsDropdown actions={rowActions(r)} />}
-        />
-      )}
+        {requests.length > 0 && (
+          <section className="fin-card mb-4 !p-0">
+            <div className="border-b border-[color:var(--fin-row)] px-5 py-3">
+              <h3>Solicitudes para revisar</h3>
+              <div className="fin-hint !mb-0">
+                Acceso nuevo (pasa a Homologación) o pase a Producción (opera con dinero real)
+              </div>
+            </div>
+            <ul className="divide-y divide-[color:var(--fin-row)]">
+              {requests.map((r) => {
+                const isAccess = r.status === "pending_validation";
+                const notes = isAccess ? r.accessRequestNotes : r.productionRequestNotes;
+                return (
+                  <li key={r.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <b className="text-[14px]">{r.clientName}</b>
+                        <FinBadge tone="warn">{isAccess ? "ACCESO" : "PASE A PRODUCCIÓN"}</FinBadge>
+                      </div>
+                      <div className="text-xs text-[color:var(--fin-mut)]">
+                        {r.legajo} · CUIT {r.taxId} · pedido el{" "}
+                        {formatDateTime(isAccess ? r.accessRequestedAt : r.productionRequestedAt)}
+                      </div>
+                      {notes && <div className="mt-1 text-[12.5px]">“{notes}”</div>}
+                    </div>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        className="fin-btn ghost"
+                        onClick={() => setDetailId(r.id)}
+                      >
+                        <Eye size={14} /> Ver
+                      </button>
+                      {canManage && (
+                        <>
+                          <button
+                            type="button"
+                            className="fin-btn red"
+                            onClick={() =>
+                              setReasonAction({
+                                action: isAccess ? "rejectAccess" : "reject",
+                                row: r,
+                              })
+                            }
+                          >
+                            <XCircle size={14} /> Rechazar
+                          </button>
+                          <button
+                            type="button"
+                            className="fin-btn"
+                            onClick={() =>
+                              void (isAccess ? approveAccess(r) : approveProduction(r))
+                            }
+                          >
+                            <CheckCircle2 size={14} /> Aprobar
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
+        <section className="fin-card mb-4 flex flex-wrap items-end gap-3 !py-3">
+          <div className="min-w-[240px] flex-1 sm:max-w-[380px]">
+            <div className="mb-1 text-[11px] font-bold uppercase tracking-wide text-[color:var(--fin-mut)]">
+              Buscar
+            </div>
+            <div className="relative">
+              <Search
+                size={14}
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[color:var(--fin-mut)]"
+              />
+              <input
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="Cliente, legajo o CUIT"
+                className="fin-input w-full !pl-9"
+              />
+            </div>
+          </div>
+          <div>
+            <div className="mb-1 text-[11px] font-bold uppercase tracking-wide text-[color:var(--fin-mut)]">
+              Estado
+            </div>
+            <div className="fin-seg" role="group" aria-label="Estado">
+              <button
+                type="button"
+                className={statusFilter === "" ? "on" : ""}
+                onClick={() => setStatusFilter("")}
+              >
+                Todos ({all.length})
+              </button>
+              {INTEGRATION_STATUS_FILTER.filter((s) => count(s) > 0).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className={statusFilter === s ? "on" : ""}
+                  onClick={() => setStatusFilter(s)}
+                >
+                  {INTEGRATION_STATUS_LABEL[s]} ({count(s)})
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {query.isPending ? (
+          <LoadingBlock label="Cargando integraciones…" />
+        ) : query.isError ? (
+          <StatusMessage
+            kind={
+              isAppError(query.error) && query.error.kind === "permission" ? "permission" : "error"
+            }
+            errorTitle="Ocurrió un error al cargar las credenciales"
+            message={userMessage(query.error)}
+            onRetry={() => void query.refetch()}
+          />
+        ) : rows.length === 0 ? (
+          <StatusMessage
+            kind="empty"
+            message={
+              all.length
+                ? "No hay integraciones con ese filtro."
+                : "Ningún cliente tiene la API todavía. Usá «Habilitar API a un cliente» o esperá su solicitud desde el portal."
+            }
+          />
+        ) : (
+          <section className="fin-card !p-0">
+            <div className="overflow-x-auto">
+              <table className="fin-table">
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th className="left">Estado</th>
+                    <th className="left">API key</th>
+                    <th>Último uso</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r) => {
+                    // Una sola llave visible: la de Produccion si existe, si no la de Homologacion.
+                    const key =
+                      r.keys.find((k) => k.environment === "production") ?? r.keys[0] ?? null;
+                    const issues = r.errors24h + r.failedWebhooks;
+                    return (
+                      <tr key={r.id} className="cursor-pointer" onClick={() => setDetailId(r.id)}>
+                        <td className="wrap">
+                          <b>{r.clientName}</b>
+                          <div className="text-[11px] text-[color:var(--fin-mut)]">{r.legajo}</div>
+                        </td>
+                        <td className="left">
+                          <span
+                            title={
+                              r.status === "suspended" && r.suspensionReason
+                                ? r.suspensionReason
+                                : STATUS_HINT[r.status]
+                            }
+                          >
+                            <FinBadge tone={STATUS_TONE[r.status]}>
+                              {INTEGRATION_STATUS_LABEL[r.status].toUpperCase()}
+                            </FinBadge>
+                          </span>
+                        </td>
+                        <td className="left" onClick={(e) => e.stopPropagation()}>
+                          {key ? (
+                            <span className="inline-flex items-center gap-2">
+                              <span className="text-[11px] font-semibold text-[color:var(--fin-mut)]">
+                                {ENVIRONMENT_LABEL[key.environment]}
+                              </span>
+                              <ApiKeyValue value={key.apiKey} short />
+                            </span>
+                          ) : (
+                            <span className="text-xs text-[color:var(--fin-mut)]">
+                              {r.status === "pending_validation" || r.status === "revoked"
+                                ? "—"
+                                : "Sin generar"}
+                            </span>
+                          )}
+                        </td>
+                        <td className="text-xs">
+                          {r.lastUsedAt ? formatDateTime(r.lastUsedAt) : "Nunca"}
+                          {issues > 0 && (
+                            <div
+                              className="text-[11px] text-[color:var(--fin-bad)]"
+                              title="Errores en las últimas 24 h y webhooks fallidos"
+                            >
+                              ● {issues} con error
+                            </div>
+                          )}
+                        </td>
+                        <td onClick={(e) => e.stopPropagation()}>
+                          <ActionsDropdown actions={rowActions(r)} />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+      </div>
 
       {detailId && (
         <IntegrationDetailModal
@@ -398,6 +500,8 @@ export function CredentialsPage() {
           onClose={() => setDetailId(null)}
         />
       )}
+
+      <EnableApiDialog open={enableOpen} onClose={() => setEnableOpen(false)} />
 
       <ReasonDialog
         open={!!reasonAction}

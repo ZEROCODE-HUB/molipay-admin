@@ -30,6 +30,12 @@ export function useApiIntegrationDetail(id: string | null | undefined) {
   return useQuery({ ...externalApiQueries.detail(userId, id ?? ""), enabled: !!userId && !!id });
 }
 
+/** Clientes para habilitar la API (solo mientras el dialogo esta abierto). */
+export function useApiClientOptions(q: string, enabled: boolean) {
+  const userId = useSessionUserId();
+  return useQuery({ ...externalApiQueries.clients(userId, q), enabled: !!userId && enabled });
+}
+
 export function useApiEndpoints(filters: ApiEndpointFilters) {
   const userId = useSessionUserId();
   return useQuery({ ...externalApiQueries.endpoints(userId, filters), enabled: !!userId });
@@ -50,6 +56,7 @@ export function useExternalApiActions() {
         await queryClient.invalidateQueries({ queryKey: externalApiKeys.all(userId) });
       };
     return {
+      enableApi: after((legajo: string, note?: string) => api.enableApi(legajo, note)),
       approveAccess: after((id: string) => api.approveAccess(id)),
       rejectAccess: after(api.rejectAccess),
       approveProduction: after((id: string) => api.approveProduction(id)),

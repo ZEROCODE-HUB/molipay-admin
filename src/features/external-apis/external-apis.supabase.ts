@@ -5,6 +5,7 @@ import { callRpc } from "@/infrastructure/supabase/rpc";
 import { parseEnumMap } from "@/shared/lib/enum";
 import { AppError } from "@/shared/lib/errors";
 import type {
+  ApiClientOption,
   ApiEndpoint,
   ApiEndpointFilters,
   ApiEndpointInput,
@@ -315,6 +316,43 @@ export async function getIntegrationDetail(
 const rpc = (name: string, params: Record<string, unknown>) =>
   callRpc<unknown>(name, params, context(name)).then(() => undefined);
 
+type ClientOptionRow = {
+  legajo: string;
+  nombre: string;
+  cuit: string;
+  tipo_persona: string;
+  estado_cliente: string;
+  comercios: number;
+  estado_api: string | null;
+};
+
+/** Clientes para habilitar la API (busca por nombre, legajo o CUIT). */
+export async function listApiClientOptions(
+  q: string,
+  { signal }: { signal?: AbortSignal } = {},
+): Promise<ApiClientOption[]> {
+  const rows = await callRpc<ClientOptionRow[]>(
+    "api_admin_clientes",
+    { p_q: q || null },
+    { signal, ...context("clients") },
+  );
+  return (rows ?? []).map((r) => ({
+    legajo: r.legajo,
+    name: r.nombre,
+    taxId: r.cuit,
+    personType: r.tipo_persona,
+    clientStatus: r.estado_cliente,
+    merchants: Number(r.comercios ?? 0),
+    apiStatus: r.estado_api
+      ? parseEnumMap(r.estado_api, INTEGRATION_STATUS, "api_integraciones.estado")
+      : null,
+  }));
+}
+
+/** Habilita la API a un cliente: queda aprobada en Homologacion. */
+export const enableApi = (legajo: string, note?: string) =>
+  rpc("api_admin_habilitar", { p_legajo: legajo, p_nota: note ?? null });
+
 export const approveAccess = (id: string, note?: string) =>
   rpc("api_admin_aprobar_acceso", { p_id: id, p_nota: note ?? null });
 export const rejectAccess = (id: string, reason: string) =>
@@ -389,9 +427,15 @@ export const toApiEndpoint = (r: EndpointRow): ApiEndpoint => ({
   updatedAt: r.updated_at,
 });
 
+/**
+ * Las rutas /v1 son de la API publica: entran en la matriz de permisos y en la
+ * validacion de cada llamada (api_v1). La categoria sigue al grupo.
+ */
 const toEndpointRow = (input: ApiEndpointInput) => ({
   nombre: input.name.trim(),
   path: input.path.trim(),
+  api_v1: input.path.trim().startsWith("/v1/"),
+  categoria: input.group,
   metodo: input.method,
   descripcion: input.description?.trim() || null,
   grupo: input.group,

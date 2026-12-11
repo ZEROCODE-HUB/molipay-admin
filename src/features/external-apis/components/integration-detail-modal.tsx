@@ -17,6 +17,7 @@ import {
   integrationStatusTone,
 } from "../external-apis.rules";
 import type { IntegrationDetail } from "../external-apis.types";
+import { ApiKeyValue } from "./copy-button";
 import { ReasonDialog } from "./reason-dialog";
 import { LoadingLines } from "@/shared/ui/table-skeleton";
 
@@ -29,57 +30,98 @@ function Field({ label, value }: { label: string; value: ReactNode }) {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
     <Card className="p-5">
-      <h4 className="mb-3 font-display text-xs font-medium text-muted-foreground">{title}</h4>
+      <h4 className="font-display text-sm font-semibold text-foreground">{title}</h4>
+      {hint && <p className="mb-3 mt-0.5 text-xs text-muted-foreground">{hint}</p>}
+      {!hint && <div className="mb-3" />}
       {children}
     </Card>
   );
 }
 
+/** Que significa el estado y que se espera que pase, en palabras simples. */
+const STATUS_EXPLAINED: Record<
+  IntegrationDetail["integration"]["status"],
+  { title: string; text: string; tone: string }
+> = {
+  pending_validation: {
+    title: "Pidió acceso a la API",
+    text: "Todavía no puede usarla. Revisá su perfil y aprobá o rechazá la solicitud desde Credenciales.",
+    tone: "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200",
+  },
+  sandbox: {
+    title: "Está en Homologación (pruebas)",
+    text: "Puede probar la API con su llave de Homologación sin mover dinero real. Cuando termine de probar va a pedir el pase a Producción.",
+    tone: "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-900/50 dark:bg-sky-950/30 dark:text-sky-200",
+  },
+  pending_production: {
+    title: "Pidió pasar a Producción",
+    text: "Sigue probando en Homologación. Si aprobás el pase, va a poder operar con dinero real con su llave de Producción.",
+    tone: "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200",
+  },
+  production: {
+    title: "Opera en Producción",
+    text: "Usa la API con dinero real. Podés ajustar qué puede hacer en Permisos y límites, o suspenderla si hace falta.",
+    tone: "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200",
+  },
+  suspended: {
+    title: "Está suspendida",
+    text: "Todas sus llamadas se rechazan hasta que la reactives. Sus llaves se conservan.",
+    tone: "border-red-200 bg-red-50 text-red-900 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-200",
+  },
+  revoked: {
+    title: "Acceso revocado",
+    text: "Sus llaves ya no funcionan. Puede volver a pedir el acceso, o lo podés habilitar de nuevo desde Credenciales.",
+    tone: "border-red-200 bg-red-50 text-red-900 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-200",
+  },
+};
+
 function GeneralInfo({ integration: i }: { integration: IntegrationDetail["integration"] }) {
+  const st = STATUS_EXPLAINED[i.status];
   return (
-    <Section title="Información general">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-3">
-        <Field
-          label="Estado"
-          value={
-            <Badge tone={integrationStatusTone(i.status)}>
-              {INTEGRATION_STATUS_LABEL[i.status]}
-            </Badge>
-          }
-        />
-        <Field label="CUIT" value={i.taxId} />
-        <Field label="Acceso solicitado" value={formatDateTime(i.accessRequestedAt)} />
-        <Field label="Límite Sandbox" value={`${i.sandboxRateLimit} req/min`} />
-        <Field label="Límite Producción" value={`${i.productionRateLimit} req/min`} />
-        <Field
-          label="IPs autorizadas"
-          value={i.ipWhitelist.length ? i.ipWhitelist.join(", ") : "Cualquier IP"}
-        />
-        <Field label="Pase solicitado" value={formatDateTime(i.productionRequestedAt)} />
-        <Field label="Aprobado" value={formatDateTime(i.approvedAt)} />
-        {i.accessRequestNotes && (
-          <Field label="Comentario de la solicitud" value={i.accessRequestNotes} />
-        )}
-        {i.productionRequestNotes && (
-          <Field label="Notas del pase" value={i.productionRequestNotes} />
-        )}
+    <>
+      <div className={`rounded-xl border px-4 py-3 ${st.tone}`}>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge tone={integrationStatusTone(i.status)}>{INTEGRATION_STATUS_LABEL[i.status]}</Badge>
+          <span className="text-sm font-semibold">{st.title}</span>
+        </div>
+        <p className="mt-1 text-[13px] leading-relaxed">{st.text}</p>
         {i.suspensionReason && (
-          <Field
-            label="Motivo de suspensión"
-            value={<span className="text-red-700">{i.suspensionReason}</span>}
-          />
+          <p className="mt-1 text-[13px]">
+            <b>Motivo de la suspensión:</b> {i.suspensionReason}
+          </p>
         )}
         {i.revocationReason && (
-          <Field
-            label="Motivo de revocación"
-            value={<span className="text-red-700">{i.revocationReason}</span>}
-          />
+          <p className="mt-1 text-[13px]">
+            <b>Motivo:</b> {i.revocationReason}
+          </p>
         )}
       </div>
-    </Section>
+      <Section title="Datos de la integración">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-3">
+          <Field label="CUIT" value={i.taxId} />
+          <Field label="Pidió el acceso" value={formatDateTime(i.accessRequestedAt)} />
+          <Field label="Pidió pasar a Producción" value={formatDateTime(i.productionRequestedAt)} />
+          <Field label="Producción aprobada" value={formatDateTime(i.approvedAt)} />
+          <Field
+            label="Llamadas por minuto permitidas"
+            value={`${i.sandboxRateLimit} en pruebas · ${i.productionRateLimit} en Producción`}
+          />
+          <Field
+            label="Desde qué IPs puede llamar"
+            value={i.ipWhitelist.length ? i.ipWhitelist.join(", ") : "Desde cualquier IP"}
+          />
+          {i.accessRequestNotes && (
+            <Field label="Qué quiere integrar" value={i.accessRequestNotes} />
+          )}
+          {i.productionRequestNotes && (
+            <Field label="Comentario del pase" value={i.productionRequestNotes} />
+          )}
+        </div>
+      </Section>
+    </>
   );
 }
 
@@ -92,54 +134,63 @@ function KeysSection({
   canManage: boolean;
   onRevoke: (keyId: string) => void;
 }) {
+  const [showRevoked, setShowRevoked] = useState(false);
+  const active = keys.filter((k) => k.active);
+  const revoked = keys.filter((k) => !k.active);
+  const row = (k: IntegrationDetail["keys"][number]) => (
+    <tr key={k.id} className={k.active ? "" : "opacity-60"}>
+      <td className="py-2 pr-3 text-xs font-semibold">{ENVIRONMENT_LABEL[k.environment]}</td>
+      <td className="py-2 pr-3">
+        <ApiKeyValue value={k.apiKey} short />
+        {!k.active && k.revokedReason && (
+          <div className="text-[11px] text-muted-foreground">Revocada: {k.revokedReason}</div>
+        )}
+      </td>
+      <td className="py-2 pr-3 text-xs text-muted-foreground">
+        {k.lastUsedAt ? `Usada ${formatDateTime(k.lastUsedAt)}` : "Sin uso"}
+      </td>
+      <td className="py-2 text-right">
+        {k.active && canManage && (
+          <button
+            type="button"
+            className="text-xs text-red-700 hover:underline"
+            onClick={() => onRevoke(k.id)}
+          >
+            Revocar
+          </button>
+        )}
+      </td>
+    </tr>
+  );
   return (
-    <Section title="Llaves">
-      {keys.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Sin llaves.</p>
+    <Section
+      title="API keys"
+      hint="Identifican al cliente cuando llama a la API. La Secret Key solo la ve el cliente al generarla."
+    >
+      {active.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          Sin llaves activas. La empresa las genera desde su portal (API e integraciones).
+        </p>
       ) : (
         <table className="w-full text-sm">
-          <thead className="text-xs text-muted-foreground">
-            <tr className="">
-              <th className="py-1.5 pr-3">Ambiente</th>
-              <th className="py-1.5 pr-3">API Key</th>
-              <th className="py-1.5 pr-3">Secret</th>
-              <th className="py-1.5 pr-3">Estado</th>
-              <th className="py-1.5 pr-3">Creada</th>
-              <th className="py-1.5 pr-3">Último uso</th>
-              <th className="py-1.5" />
-            </tr>
-          </thead>
-          <tbody className="divide-y">
-            {keys.map((k) => (
-              <tr key={k.id} className={k.active ? "" : "opacity-60"}>
-                <td className="py-1.5 pr-3">{ENVIRONMENT_LABEL[k.environment]}</td>
-                <td className="py-1.5 pr-3 font-mono text-xs">{k.apiKey.slice(0, 16)}…</td>
-                <td className="py-1.5 pr-3 font-mono text-xs">••••{k.secretLast4}</td>
-                <td className="py-1.5 pr-3">
-                  <Badge tone={k.active ? "success" : "neutral"}>
-                    {k.active ? "Activa" : "Revocada"}
-                  </Badge>
-                  {k.revokedReason && (
-                    <div className="text-[11px] text-muted-foreground">{k.revokedReason}</div>
-                  )}
-                </td>
-                <td className="py-1.5 pr-3 text-xs">{formatDateTime(k.createdAt)}</td>
-                <td className="py-1.5 pr-3 text-xs">{formatDateTime(k.lastUsedAt)}</td>
-                <td className="py-1.5 text-right">
-                  {k.active && canManage && (
-                    <button
-                      type="button"
-                      className="text-xs text-red-700 hover:underline"
-                      onClick={() => onRevoke(k.id)}
-                    >
-                      Revocar
-                    </button>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
+          <tbody className="divide-y">{active.map(row)}</tbody>
         </table>
+      )}
+      {revoked.length > 0 && (
+        <div className="mt-2">
+          <button
+            type="button"
+            className="text-xs font-medium text-primary hover:underline"
+            onClick={() => setShowRevoked((v) => !v)}
+          >
+            {showRevoked ? "Ocultar llaves revocadas" : `Ver llaves revocadas (${revoked.length})`}
+          </button>
+          {showRevoked && (
+            <table className="mt-1 w-full text-sm">
+              <tbody className="divide-y">{revoked.map(row)}</tbody>
+            </table>
+          )}
+        </div>
       )}
     </Section>
   );
@@ -157,9 +208,12 @@ function WebhooksSection({ detail, canManage }: { detail: IntegrationDetail; can
   };
 
   return (
-    <Section title="Webhooks">
+    <Section
+      title="Avisos automáticos (webhooks)"
+      hint="La dirección del sistema del cliente a la que MoliPay avisa cuando entra un cobro, una transferencia o un contracargo."
+    >
       {detail.webhooks.length === 0 ? (
-        <p className="text-sm text-muted-foreground">El cliente no configuró webhooks.</p>
+        <p className="text-sm text-muted-foreground">Todavía no configuró a dónde avisarle.</p>
       ) : (
         <div className="space-y-2 text-sm">
           {detail.webhooks.map((w) => (
@@ -187,10 +241,7 @@ function WebhooksSection({ detail, canManage }: { detail: IntegrationDetail; can
             <tr className="">
               <th className="py-1 pr-3">Fecha</th>
               <th className="py-1 pr-3">Evento</th>
-              <th className="py-1 pr-3">Ambiente</th>
               <th className="py-1 pr-3">Estado</th>
-              <th className="py-1 pr-3">Intentos</th>
-              <th className="py-1 pr-3">Respuesta</th>
               <th className="py-1" />
             </tr>
           </thead>
@@ -202,14 +253,14 @@ function WebhooksSection({ detail, canManage }: { detail: IntegrationDetail; can
                   {e.event}
                   {e.isTest ? " (prueba)" : ""}
                 </td>
-                <td className="py-1 pr-3">{ENVIRONMENT_LABEL[e.environment]}</td>
-                <td className="py-1 pr-3">
+                <td
+                  className="py-1 pr-3"
+                  title={`${ENVIRONMENT_LABEL[e.environment]} · intento ${e.attempt} · respuesta ${e.httpStatus ?? e.error ?? "—"}`}
+                >
                   <Badge tone={deliveryStatusTone(e.status)}>
                     {DELIVERY_STATUS_LABEL[e.status]}
                   </Badge>
                 </td>
-                <td className="py-1 pr-3">{e.attempt}</td>
-                <td className="py-1 pr-3">{e.httpStatus ?? e.error ?? "—"}</td>
                 <td className="py-1 text-right">
                   {e.status === "failed" && !e.isTest && canManage && (
                     <button
@@ -232,41 +283,38 @@ function WebhooksSection({ detail, canManage }: { detail: IntegrationDetail; can
 
 function RequestLogsSection({ logs }: { logs: IntegrationDetail["logs"] }) {
   return (
-    <Section title="Últimas peticiones">
+    <Section
+      title="Últimas llamadas a la API"
+      hint="Qué pidió el sistema del cliente y si salió bien. Verde = correcto; amarillo o rojo = rechazado o con error. Pasá el mouse para ver más."
+    >
       {logs.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Todavía no hay peticiones.</p>
+        <p className="text-sm text-muted-foreground">Todavía no hizo ninguna llamada.</p>
       ) : (
         <div className="max-h-72 overflow-y-auto">
           <table className="w-full text-xs">
             <thead className="sticky top-0 bg-card text-muted-foreground">
               <tr className="">
                 <th className="py-1 pr-3">Fecha</th>
-                <th className="py-1 pr-3">Ambiente</th>
-                <th className="py-1 pr-3">Método</th>
-                <th className="py-1 pr-3">Endpoint</th>
-                <th className="py-1 pr-3 text-right">Status</th>
-                <th className="py-1 pr-3 text-right">Latencia</th>
-                <th className="py-1 pr-3">IP</th>
-                <th className="py-1">Error</th>
+                <th className="py-1 pr-3">Petición</th>
+                <th className="py-1 pr-3 text-right">Resultado</th>
               </tr>
             </thead>
             <tbody className="divide-y">
               {logs.map((l, n) => (
-                <tr key={l.requestId ?? n}>
+                <tr
+                  key={l.requestId ?? n}
+                  title={`${l.environment ? ENVIRONMENT_LABEL[l.environment] : "—"} · IP ${l.ip ?? "—"} · ${l.latencyMs ?? "—"} ms${l.requestId ? ` · request ${l.requestId}` : ""}`}
+                >
                   <td className="whitespace-nowrap py-1 pr-3">{formatDateTime(l.createdAt)}</td>
-                  <td className="py-1 pr-3">
-                    {l.environment ? ENVIRONMENT_LABEL[l.environment] : "—"}
+                  <td className="py-1 pr-3 font-mono">
+                    <b>{l.method}</b> {l.path}
                   </td>
-                  <td className="py-1 pr-3 font-medium">{l.method}</td>
-                  <td className="py-1 pr-3 font-mono">{l.path}</td>
                   <td
                     className={`py-1 pr-3 text-right font-mono font-medium ${httpStatusClass(l.status)}`}
                   >
                     {l.status}
+                    {l.errorCode ? ` · ${l.errorCode}` : ""}
                   </td>
-                  <td className="py-1 pr-3 text-right font-mono">{l.latencyMs ?? "—"} ms</td>
-                  <td className="py-1 pr-3 font-mono">{l.ip ?? "—"}</td>
-                  <td className="py-1">{l.errorCode ?? ""}</td>
                 </tr>
               ))}
             </tbody>
@@ -279,7 +327,7 @@ function RequestLogsSection({ logs }: { logs: IntegrationDetail["logs"] }) {
 
 function HistorySection({ history }: { history: IntegrationDetail["integration"]["history"] }) {
   return (
-    <Section title="Historial">
+    <Section title="Historial de cambios" hint="Cada cambio de estado, quién lo hizo y por qué.">
       <ul className="space-y-1.5 text-sm">
         {[...history].reverse().map((h, n) => (
           <li key={`${h.at}-${n}`} className="flex gap-3">
@@ -301,7 +349,10 @@ function HistorySection({ history }: { history: IntegrationDetail["integration"]
 /** Comercios del cliente: los cobros por API usan el principal salvo que se indique otro. */
 function MerchantsSection({ merchants }: { merchants: IntegrationDetail["merchants"] }) {
   return (
-    <Section title="Comercios del cliente">
+    <Section
+      title="Comercios del cliente"
+      hint="Los links de pago que crea por la API se emiten desde el comercio principal, salvo que indique otro."
+    >
       {merchants.length === 0 ? (
         <p className="text-sm text-muted-foreground">
           El cliente no tiene comercios: puede usar consultas y transferencias, no links de pago.
@@ -341,10 +392,8 @@ export function IntegrationDetailModal({
   return (
     <Modal open onClose={onClose} size="xl" labelledBy={titleId}>
       <ModalHeader
-        title="Detalle de la integración"
-        description={
-          integration ? `${integration.clientName} · Legajo ${integration.legajo}` : "Cargando…"
-        }
+        title={integration ? integration.clientName : "Detalle de la API"}
+        description={integration ? `Acceso a la API · Legajo ${integration.legajo}` : "Cargando…"}
         titleId={titleId}
         onClose={onClose}
       />

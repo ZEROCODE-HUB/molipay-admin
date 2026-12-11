@@ -11,7 +11,7 @@ type Tone = "success" | "neutral" | "warn" | "danger";
 
 export const INTEGRATION_STATUS_LABEL: Record<IntegrationStatus, string> = {
   pending_validation: "Solicitud pendiente",
-  sandbox: "Sandbox",
+  sandbox: "Homologación",
   pending_production: "Pase a producción pendiente",
   production: "Producción",
   suspended: "Suspendida",
@@ -47,7 +47,7 @@ const DB_STATUS_LABEL: Record<string, string> = {
 export const historyStatusLabel = (dbStatus: string) => DB_STATUS_LABEL[dbStatus] ?? dbStatus;
 
 export const ENVIRONMENT_LABEL: Record<ApiEnvironment, string> = {
-  sandbox: "Sandbox",
+  sandbox: "Homologación",
   production: "Producción",
 };
 
@@ -93,7 +93,7 @@ export function reasonActionDescription(action: ReasonAction, clientName: string
     return `Anula las llaves y desactiva los webhooks de ${clientName}. No se puede reactivar: el cliente tiene que solicitar el acceso de nuevo.`;
   if (action === "rejectAccess")
     return `${clientName} no podrá generar llaves. El cliente ve el motivo y puede volver a solicitar el acceso.`;
-  return `La integración de ${clientName} vuelve a Sandbox. El cliente ve el motivo.`;
+  return `La integración de ${clientName} vuelve a Homologación. El cliente ve el motivo.`;
 }
 
 /** Parsea la lista de IPs escrita a mano (una por linea, o separadas por coma / punto y coma). */

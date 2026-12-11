@@ -214,7 +214,7 @@ export function PermissionsEditor({
               Límite de peticiones
             </h4>
             <div>
-              <Label htmlFor="r-sbx">Sandbox (por minuto)</Label>
+              <Label htmlFor="r-sbx">Homologación (por minuto)</Label>
               <Input
                 id="r-sbx"
                 type="number"

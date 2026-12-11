@@ -144,7 +144,6 @@ export type HttpMethod = (typeof HTTP_METHODS)[number];
 export const ENDPOINT_GROUPS = [
   "Autenticación",
   "Enlaces de pago",
-  "QR",
   "SubAccounts",
   "Transfer",
   "User",
@@ -185,3 +184,15 @@ export type ApiEndpointFilters = {
 };
 
 export type ApiEndpointPage = { rows: ApiEndpoint[]; total: number };
+
+/** Cliente para habilitar la API desde el backoffice. */
+export type ApiClientOption = {
+  legajo: string;
+  name: string;
+  taxId: string;
+  personType: string;
+  clientStatus: string;
+  merchants: number;
+  /** null = todavia no tiene integracion. */
+  apiStatus: IntegrationStatus | null;
+};

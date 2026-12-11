@@ -34,30 +34,20 @@ const methodTone = (m: HttpMethod): "success" | "warn" | "danger" | "neutral" =>
 
 const columns: Column<ApiEndpoint>[] = [
   {
-    key: "name",
-    label: "Nombre del endpoint",
-    sortable: true,
-    render: (r) => <span className="font-medium">{r.name}</span>,
-  },
-  {
     key: "path",
-    label: "Path",
+    label: "Endpoint",
     sortable: true,
-    render: (r) => <span className="font-mono text-xs text-muted-foreground">{r.path}</span>,
+    render: (r) => (
+      <div className="min-w-0" title={r.description ?? undefined}>
+        <div className="flex items-center gap-2">
+          <Badge tone={methodTone(r.method)}>{r.method}</Badge>
+          <span className="font-mono text-xs">{r.path}</span>
+        </div>
+        <div className="mt-0.5 text-[11px] text-muted-foreground">{r.name}</div>
+      </div>
+    ),
   },
-  {
-    key: "method",
-    label: "Tipo de endpoint",
-    sortable: true,
-    render: (r) => <Badge tone={methodTone(r.method)}>{r.method}</Badge>,
-  },
-  {
-    key: "description",
-    label: "Descripcion",
-    sortable: true,
-    render: (r) => r.description ?? <span className="text-muted-foreground">—</span>,
-  },
-  { key: "group", label: "Grupo de endpoints", sortable: true, render: (r) => r.group },
+  { key: "group", label: "Grupo", sortable: true, render: (r) => r.group },
   {
     key: "status",
     label: "Estado",
@@ -67,12 +57,6 @@ const columns: Column<ApiEndpoint>[] = [
         {ENDPOINT_STATUS_LABEL[r.status]}
       </Badge>
     ),
-  },
-  {
-    key: "rec",
-    label: "REC",
-    sortable: true,
-    render: (r) => (r.rec ? <Badge tone="success">Sí</Badge> : <Badge tone="neutral">No</Badge>),
   },
 ];
 
