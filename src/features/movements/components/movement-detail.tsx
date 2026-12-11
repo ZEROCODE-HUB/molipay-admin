@@ -153,3 +153,83 @@ export function MovementDetail({ m, onClose }: { m: Movimiento; onClose: () => v
     </DetailModal>
   );
 }
+
+/** Una linea de la operacion: lo que se ve en la fila, sin el resto del asiento. */
+export type LineaDetalle = {
+  concepto: string;
+  tipoLinea: string;
+  tipoOperacion: string;
+  monto: number;
+  idTxn: string;
+  legajo: string;
+  fecha: string;
+  cvuPropio: string | null;
+  nombre: string | null;
+  estado: string;
+  detalle: string | null;
+};
+
+const OPERACION_LABEL: Record<string, string> = {
+  acreditacion_lote: "Acreditación de lote",
+  tarjeta: "Venta con tarjeta",
+  deposito: "Depósito",
+  transferencia: "Transferencia",
+  retiro: "Retiro",
+};
+
+/**
+ * Detalle de una linea suelta (comision, IVA, Debitos y Creditos, IIBB...). La
+ * linea principal abre la operacion completa (y el lote, si es una
+ * acreditacion); estas muestran solo su propio importe.
+ */
+export function MovementLineDetail({
+  l,
+  onClose,
+  onVerOperacion,
+}: {
+  l: LineaDetalle;
+  onClose: () => void;
+  onVerOperacion: () => void;
+}) {
+  return (
+    <DetailModal
+      title={l.concepto}
+      onClose={onClose}
+      rows={[
+        { label: "Concepto", value: l.concepto },
+        ...(l.detalle && l.detalle !== l.concepto ? [{ label: "Detalle", value: l.detalle }] : []),
+        {
+          label: "Monto",
+          value: (
+            <span
+              className={`font-mono font-medium tabular-nums ${l.monto < 0 ? "text-red-600" : "text-emerald-700"}`}
+            >
+              {formatMoney(l.monto)}
+            </span>
+          ),
+        },
+        { label: "Operación", value: OPERACION_LABEL[l.tipoOperacion] ?? l.tipoOperacion },
+        { label: "TXID", value: <span className="font-mono text-xs">{l.idTxn}</span> },
+        { label: "Legajo", value: <LegajoCell legajo={l.legajo} /> },
+        ...(l.nombre ? [{ label: "Cliente", value: l.nombre }] : []),
+        ...(l.cvuPropio
+          ? [{ label: "Cuenta", value: <span className="font-mono text-xs">{l.cvuPropio}</span> }]
+          : []),
+        { label: "Fecha", value: <span className="font-mono">{l.fecha}</span> },
+        { label: "Estado", value: statusBadge(l.estado) },
+      ]}
+    >
+      <div className="px-5 pb-5">
+        <button
+          type="button"
+          onClick={onVerOperacion}
+          className="text-xs font-medium text-primary underline underline-offset-2"
+        >
+          {l.tipoOperacion === "acreditacion_lote"
+            ? "Ver el lote completo"
+            : "Ver la operación completa"}
+        </button>
+      </div>
+    </DetailModal>
+  );
+}

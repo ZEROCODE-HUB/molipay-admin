@@ -3,7 +3,10 @@ import { type KindLine } from "@/features/movements/movement-lines.supabase";
 import { useMovementLinesTable } from "@/features/movements/components/use-movement-lines-table";
 import { Search } from "lucide-react";
 import { MovementLinesBody } from "@/features/movements/components/movement-lines-body";
-import { MovementDetail } from "@/features/movements/components/movement-detail";
+import {
+  MovementDetail,
+  MovementLineDetail,
+} from "@/features/movements/components/movement-detail";
 import { FormDialog } from "@/shared/ui/form-dialog";
 import { userMessage } from "@/shared/lib/errors";
 import { Label, Select } from "@/shared/ui/form-controls";
@@ -37,6 +40,9 @@ export function MovementsLinesTable(props: {
     statuses,
     detail,
     setDetail,
+    lineDetail,
+    setLineDetail,
+    verOperacion,
     statusTarget,
     setStatusTarget,
     changeStatus,
@@ -74,6 +80,17 @@ export function MovementsLinesTable(props: {
       <MovementLinesBody {...vm} />
 
       {detail && <MovementDetail m={detail} onClose={() => setDetail(null)} />}
+      {lineDetail && (
+        <MovementLineDetail
+          l={lineDetail}
+          onClose={() => setLineDetail(null)}
+          onVerOperacion={() => {
+            const id = lineDetail.transactionId;
+            setLineDetail(null);
+            void verOperacion(id);
+          }}
+        />
+      )}
 
       {statusTarget && (
         <FormDialog

@@ -4,7 +4,11 @@ import { useMemo, useState } from "react";
 import { Eye, FilterX, ShieldAlert, Layers } from "lucide-react";
 import { type Column, type TableServerFilters } from "@/shared/ui/data-table";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
-import { statusBadge, type Movimiento } from "@/features/movements/components/movement-detail";
+import {
+  statusBadge,
+  type LineaDetalle,
+  type Movimiento,
+} from "@/features/movements/components/movement-detail";
 import { LegajoCell, LEGAJO_TOOLTIP } from "@/shared/ui/legajo-label";
 import { useLinesMovement } from "@/features/movements/movement-lines.hooks";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
@@ -119,6 +123,9 @@ export function useMovementLinesTable({
 
   const { data: statuses = [] } = useStatusesMovement();
   const [detail, setDetail] = useState<Movimiento | null>(null);
+  const [lineDetail, setLineDetail] = useState<(LineaDetalle & { transactionId: string }) | null>(
+    null,
+  );
   const [statusTarget, setStatusTarget] = useState<{
     dbId: string;
     estadoActual: string;
@@ -133,9 +140,33 @@ export function useMovementLinesTable({
     setPage(0);
   };
 
-  const verDetail = async (row: LineMovement) => {
-    const m = await getMovement(row.transactionId);
+  const verOperacion = async (transactionId: string) => {
+    const m = await getMovement(transactionId);
     if (m) setDetail(toViewMovement(m, statuses));
+  };
+
+  // La linea principal (ingreso/egreso) abre la operacion completa (en una
+  // acreditacion, el lote). Comision, IVA, impuestos, interes y reversos abren
+  // solo su propia linea: antes todas abrian el mismo detalle del lote.
+  const verDetail = async (row: LineMovement) => {
+    if (row.tipoLinea === "ingreso" || row.tipoLinea === "egreso") {
+      await verOperacion(row.transactionId);
+      return;
+    }
+    setLineDetail({
+      transactionId: row.transactionId,
+      concepto: labelLine(row, KIND_LINE_LABEL.get(row.tipoLinea) ?? row.tipoLinea),
+      tipoLinea: row.tipoLinea,
+      tipoOperacion: row.tipoOperacion,
+      monto: row.monto,
+      idTxn: row.idTxn,
+      legajo: row.legajo,
+      fecha: row.fecha ? new Date(row.fecha).toLocaleString("es-AR") : "—",
+      cvuPropio: row.cvuPropio,
+      nombre: row.nombre,
+      estado: row.estadoCodigo,
+      detalle: row.detalle,
+    });
   };
 
   const getActions = (row: LineMovement): ActionItem[] => [
@@ -372,6 +403,9 @@ export function useMovementLinesTable({
     statuses,
     detail,
     setDetail,
+    lineDetail,
+    setLineDetail,
+    verOperacion,
     statusTarget,
     setStatusTarget,
     changeStatus,
