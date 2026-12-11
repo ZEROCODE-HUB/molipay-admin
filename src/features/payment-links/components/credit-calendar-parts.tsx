@@ -22,8 +22,9 @@ export function Celda({
 }) {
   const noHabil = d?.no_habil ?? [0, 6].includes(new Date(`${f}T12:00:00`).getDay());
   const items = d ? CAPA_ORDER.filter((k) => capas[k] && Number(d[k]) !== 0) : [];
-  const total = items.reduce((s, k) => s + Number(d![k]), 0);
-  const overdue = !!d && capas.vencido && Number(d.vencido) > 0;
+  // El contracargo no se acredita: se ve en su renglon pero no suma al total.
+  const total = items.reduce((s, k) => (k === "contracargo" ? s : s + Number(d![k])), 0);
+  const chargeback = !!d && capas.contracargo && Number(d.contracargo) > 0;
 
   return (
     <button
@@ -36,7 +37,7 @@ export function Celda({
           ? "border-transparent bg-[color:var(--fin-hover)]"
           : "border-[color:var(--fin-line)] bg-[color:var(--fin-card)]"
       } ${active ? "ring-2 ring-[#1d4ed8]" : ""} ${isToday ? "border-[#1d4ed8]" : ""} ${
-        overdue ? "border-red-300 dark:border-red-900/60" : ""
+        chargeback ? "border-red-300 dark:border-red-900/60" : ""
       }`}
     >
       <div className="flex items-center justify-between gap-1">

@@ -19,6 +19,7 @@ function creditability(l: BatchDelDay): { ok: boolean; text: string } {
         : "Ya acreditado",
     };
   }
+  if (Number(l.neto) < 0) return { ok: true, text: "Contracargo definitivo · se debita" };
   if (l.elegible) return { ok: true, text: "Lista para acreditar" };
   if (l.estado === "Programado") return { ok: false, text: "Espera el archivo de Payway" };
   return { ok: false, text: l.motivo || "No cumple los controles" };
@@ -42,7 +43,7 @@ export function RowBatch({
   });
   const e = STATUSES_DAY.find((x) => x.k === l.estado_dia)!;
   const c = creditability(l);
-  const ready = l.elegible && l.estado_dia !== "acreditado";
+  const ready = l.elegible && l.estado_dia !== "acreditado" && Number(l.neto) >= 0;
   return (
     <>
       <tr>

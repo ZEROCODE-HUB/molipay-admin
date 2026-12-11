@@ -2,6 +2,8 @@ import { userMessage } from "@/shared/lib/errors";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { parseFileSettlement, type ResultParseo } from "@/features/payment-links/settlements-parse";
+import { buildSampleSettlement } from "@/features/payment-links/settlement-sample";
+import { downloadText } from "@/shared/lib/download";
 import {
   confirmSettlement,
   huellaFile,
@@ -66,6 +68,30 @@ export function useUploadCsvModal({ open, lote: batch, onClose, onCargado }: Pro
    * probar el importador (`admin.comercios.link-pago.contracargos` →
    * boton "Importar PayWay") sin necesidad de un reporte real.
    */
+  /** Liquidacion de prueba con las ventas reales sin liquidar (ver settlement-sample). */
+  const downloadSettlementSample = async () => {
+    try {
+      const r = await buildSampleSettlement();
+      if (!r) {
+        toast.error(
+          "No hay ventas con tarjeta de los últimos 60 días con número de establecimiento cargado",
+        );
+        return;
+      }
+      downloadText(r.filename, r.content, "text/csv;charset=utf-8");
+      toast.success(
+        `Liquidación de prueba: ${r.renglones} renglones con ventas reales` +
+          (r.yaLiquidadas ? " (ya estaban liquidadas: van a salir como posible duplicado)" : "") +
+          (r.sinEstablecimiento
+            ? `. ${r.sinEstablecimiento} lotes sin establecimiento no se incluyeron`
+            : "") +
+          ". Costos de Payway estimados.",
+      );
+    } catch (e) {
+      toast.error(userMessage(e));
+    }
+  };
+
   const downloadCsvChargebackDemo = () => {
     const date = new Date();
     const period = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
@@ -165,6 +191,7 @@ export function useUploadCsvModal({ open, lote: batch, onClose, onCargado }: Pro
     saving,
     errorGuardado,
     downloadCsvChargebackDemo,
+    downloadSettlementSample,
     close,
     rows,
     apply,

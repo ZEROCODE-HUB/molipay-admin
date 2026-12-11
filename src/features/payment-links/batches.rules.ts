@@ -20,17 +20,39 @@ export const PAGE_SIZES = [10, 20, 50];
 
 export function tone(e: StatusBatch | StatusMostrado): "success" | "warn" | "danger" | "neutral" {
   if (e === "Acreditado") return "success";
-  if (e === "Contracargo") return "danger";
+  if (e === "Contracargo" || e === "Contracargo definitivo") return "danger";
   if (e === "Pendiente") return "warn";
   if (e === "Adelantado") return "warn";
   if (e === "Cancelado") return "neutral";
   return "neutral"; // Programado
 }
 
+/**
+ * Lote que nace de un contracargo perdido: Payway ya debito la plata (renglon
+ * negativo de la liquidacion). No hay nada que acreditar: es un debito
+ * definitivo que se aplica al comercio en la ejecucion del dia.
+ */
+export function esContracargoDefinitivo(l: BatchCredit) {
+  return l.estado !== "Acreditado" && (l.estado === "Contracargo" || l.esNegativo);
+}
+
+/**
+ * Contracargo definitivo sin nada que acreditar: Payway ya lo debito (lote negativo
+ * o en estado Contracargo) o la disputa perdida se lleva todo el neto del lote.
+ * Si despues de la retencion queda plata, el resto se acredita igual.
+ */
+export function sinNadaQueAcreditar(l: BatchCredit): boolean {
+  if (esContracargoDefinitivo(l)) return true;
+  return l.contracargosDefinitivos > 0 && netBatch(l) <= 0;
+}
+
 export function statusMostrado(l: BatchCredit): StatusMostrado {
   // Acreditado gana: un contracargo posterior se ve en su propia sección.
   if (l.estado === "Acreditado") return "Acreditado";
-  if (l.estado === "Contracargo" || l.esNegativo || l.contracargos > 0) return "Contracargo";
+  if (esContracargoDefinitivo(l)) return "Contracargo definitivo";
+  // Disputa perdida en una venta del lote: se acredita igual, con la retencion.
+  if (l.contracargosDefinitivos > 0) return "Contracargo definitivo";
+  if (l.contracargos > 0) return "Contracargo";
   if (l.estado === "Pendiente" && l.compensacionAdelantos > 0) return "Adelantado";
   return l.estado;
 }

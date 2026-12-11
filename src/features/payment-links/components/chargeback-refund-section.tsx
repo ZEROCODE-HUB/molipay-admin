@@ -29,8 +29,23 @@ const STATUS: Record<
 };
 
 /**
+ * "1.500,50", "1500,50" y "1500.50" son el mismo monto. Antes se borraban todos
+ * los puntos: "1500.50" quedaba en 150050 y el monto se rechazaba.
+ */
+function parseAmount(text: string): number | null {
+  const t = text.trim().replace(/[$\s]/g, "");
+  if (!t) return null;
+  const normalized = t.includes(",")
+    ? t.replace(/\./g, "").replace(",", ".")
+    : /^\d{1,3}(\.\d{3})+$/.test(t)
+      ? t.replace(/\./g, "")
+      : t;
+  return Number(normalized);
+}
+
+/**
  * Devolucion al comprador por la API de Payway (POST /payments/{id}/refunds).
- * Con el contracargo abierto, la devolucion lo cierra perdido: el comercio ya
+ * Con el contracargo abierto, la devolucion lo deja definitivo: el comercio ya
  * paga por la retencion del contracargo y no se le cobra dos veces.
  */
 export function ChargebackRefundSection({ c }: { c: Contra }) {
@@ -38,7 +53,8 @@ export function ChargebackRefundSection({ c }: { c: Contra }) {
   const askConfirm = useConfirm();
   const { can } = useCan();
   const open = c.estado === "Abierto" || c.estado === "En_mediación";
-  const canRefund = can("modificar", "comercios") && open;
+  // Mismo permiso que valida la base (devolucion_solicitar).
+  const canRefund = can("modificar", "contracargos") && open;
   const [amount, setAmount] = useState("");
   const [reason, setReason] = useState("");
 
@@ -81,8 +97,7 @@ export function ChargebackRefundSection({ c }: { c: Contra }) {
   });
 
   const submit = async () => {
-    const raw = amount.trim().replace(/\./g, "").replace(",", ".");
-    const monto = raw ? Number(raw) : null;
+    const monto = parseAmount(amount);
     if (monto != null && (!Number.isFinite(monto) || monto <= 0 || monto > left)) {
       toast.error(`Ingresá un monto entre $0,01 y ${formatMoney(left)}`);
       return;
@@ -94,7 +109,7 @@ export function ChargebackRefundSection({ c }: { c: Contra }) {
     const ok = await askConfirm({
       title: "Devolver al comprador",
       message:
-        `Se le devuelven ${formatMoney(monto ?? left)} al comprador por la API de Payway y el contracargo queda cerrado perdido. ` +
+        `Se le devuelven ${formatMoney(monto ?? left)} al comprador por la API de Payway y el contracargo queda como definitivo. ` +
         "Ojo: el banco también le reintegra por el contracargo; si Payway descuenta las dos cosas, se paga dos veces. Esto no se puede deshacer.",
       confirmLabel: "Devolver",
       variant: "danger",
@@ -163,8 +178,8 @@ export function ChargebackRefundSection({ c }: { c: Contra }) {
                 </BtnOutline>
               </div>
               <p className="text-[11px] text-muted-foreground">
-                Vacío devuelve el total. El contracargo se cierra perdido y el comercio no paga dos
-                veces.
+                Vacío devuelve el total. El contracargo queda como definitivo y el comercio no paga
+                dos veces.
               </p>
             </div>
           )}

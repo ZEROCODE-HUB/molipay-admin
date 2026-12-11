@@ -4,6 +4,7 @@ import { ChargebackManagementSection } from "./chargeback-management-section";
 import { ChargebackSaleSection } from "./chargeback-sale-section";
 import { ChargebackRefundSection } from "./chargeback-refund-section";
 import { ChargebackMoneyCard } from "./chargeback-money-card";
+import { ChargebackTaxesSection } from "./chargeback-taxes-section";
 import { useChargebacksDetail } from "./use-chargebacks-detail";
 import { Modal } from "@/shared/ui/modal";
 import { type Contra } from "@/features/payment-links/chargebacks.supabase";
@@ -15,7 +16,7 @@ import { PlazoMediacion } from "./chargebacks-parts";
 
 const STEPS = ["Abierto", "En mediación", "Resolución"];
 
-/** Abierto → En mediación → Resolución (ganado o perdido). */
+/** Abierto → En mediación → Resolución (a favor del comercio o definitivo). */
 function Stepper({ c }: { c: Contra }) {
   const current = chargebackStep(c.estado);
   const won = c.estado === "Cerrado_acreditado";
@@ -25,7 +26,8 @@ function Stepper({ c }: { c: Contra }) {
       {STEPS.map((label, i) => {
         const done = i < current || (i === current && (won || lost));
         const active = i === current && !done;
-        const finalLabel = i === 2 && won ? "Ganado" : i === 2 && lost ? "Perdido" : label;
+        const finalLabel =
+          i === 2 && won ? "Resuelto a favor" : i === 2 && lost ? "Contracargo definitivo" : label;
         return (
           <li key={label} className="flex flex-1 items-center gap-2">
             <span
@@ -128,6 +130,9 @@ export function Detail(props: { c: Contra; onClose: () => void }) {
             <ChargebackSummary {...vm} />
             <ChargebackMoneyCard {...vm} />
           </div>
+
+          {/* Impuestos del contracargo, como una transferencia saliente */}
+          {!c.esSimulacion && <ChargebackTaxesSection chargebackId={c.id} />}
 
           {/* Contracargo del archivo diario: de que venta es */}
           {c.loteDescuentoId && !c.esSimulacion && <ChargebackSaleSection c={c} />}

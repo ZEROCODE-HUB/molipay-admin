@@ -32,7 +32,7 @@ export function CreditCalendarMonth({
     programado: true,
     pendiente: true,
     acreditado: true,
-    vencido: true,
+    contracargo: true,
   });
 
   const from = iso(month);
@@ -50,9 +50,9 @@ export function CreditCalendarMonth({
       programado: a.programado + Number(d.programado),
       pendiente: a.pendiente + Number(d.pendiente),
       acreditado: a.acreditado + Number(d.acreditado),
-      vencido: a.vencido + Number(d.vencido),
+      contracargo: a.contracargo + Number(d.contracargo),
     }),
-    { programado: 0, pendiente: 0, acreditado: 0, vencido: 0 },
+    { programado: 0, pendiente: 0, acreditado: 0, contracargo: 0 },
   );
 
   const cells = useMemo(() => {
@@ -79,7 +79,7 @@ export function CreditCalendarMonth({
         Programado: Number(d.programado),
         Pendiente: Number(d.pendiente),
         Acreditado: Number(d.acreditado),
-        Vencido: Number(d.vencido),
+        Contracargo: Number(d.contracargo),
         Total: Number(d.total),
       })),
       { sheetName: "Calendario" },
@@ -160,12 +160,12 @@ export function CreditCalendarMonth({
         {CAPAS.map((c) => (
           <Kpi
             key={c.k}
-            label={`${c.label}s del mes`}
+            label={`${c.titulo} del mes`}
             value={compactMoney(totals[c.k])}
             sub={
               isCurrent ? `Hoy ${compactMoney(todayData ? Number(todayData[c.k]) : 0)}` : c.ayuda
             }
-            tone={c.k === "vencido" && totals.vencido > 0 ? "dn" : undefined}
+            tone={c.k === "contracargo" && totals.contracargo > 0 ? "dn" : undefined}
           />
         ))}
       </KpiGrid>

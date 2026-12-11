@@ -7,7 +7,11 @@ import {
   Receipt as ReceiptIcon,
 } from "lucide-react";
 import { type BatchCredit } from "@/infrastructure/supabase/legacy/types";
-import { statusMostrado } from "@/features/payment-links/batches.rules";
+import {
+  esContracargoDefinitivo,
+  sinNadaQueAcreditar,
+  statusMostrado,
+} from "@/features/payment-links/batches.rules";
 import { type ActionItem } from "@/shared/ui/actions-dropdown";
 
 export type BatchRowHandlers = {
@@ -35,7 +39,7 @@ export function batchRowActions(r: BatchCredit, h: BatchRowHandlers): ActionItem
       onClick: () => h.onUploadCsv(r),
     });
   }
-  if (r.estado === "Pendiente" && !r.legacy) {
+  if (r.estado === "Pendiente" && !r.legacy && !sinNadaQueAcreditar(r)) {
     base.push({
       label: "Acreditar",
       icon: ArrowUpRight,
@@ -46,7 +50,7 @@ export function batchRowActions(r: BatchCredit, h: BatchRowHandlers): ActionItem
       },
     });
   }
-  if (statusMostrado(r) === "Contracargo") {
+  if (statusMostrado(r) !== "Acreditado" && (esContracargoDefinitivo(r) || r.contracargos > 0)) {
     base.push({
       label: "Ver contracargo",
       icon: Gavel,
@@ -67,6 +71,20 @@ export function BatchRowButton({ r, h }: { r: BatchCredit; h: BatchRowHandlers }
       >
         <FileUp size={13} /> Subir CSV
       </button>
+    );
+  }
+  if (sinNadaQueAcreditar(r)) {
+    return (
+      <span
+        title={
+          esContracargoDefinitivo(r)
+            ? "Payway ya debitó este contracargo: no se acredita, se descuenta al comercio"
+            : "El contracargo definitivo se lleva todo el neto del lote: no queda nada que acreditar"
+        }
+        className="h-8 px-3 rounded-md text-xs font-medium border border-red-200 bg-red-50 text-red-700 inline-flex items-center gap-1"
+      >
+        <Gavel size={13} /> Contracargo definitivo
+      </span>
     );
   }
   if (r.estado === "Pendiente" && !r.legacy) {

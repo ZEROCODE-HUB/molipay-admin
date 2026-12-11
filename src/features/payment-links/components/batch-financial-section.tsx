@@ -192,7 +192,7 @@ export function BatchFinancialSection({
           </span>
           <span
             className={`font-mono flex items-center gap-1.5 ${
-              fin.neto < 0 || statusMostrado(batch) === "Contracargo"
+              fin.neto < 0 || statusMostrado(batch).startsWith("Contracargo")
                 ? "text-red-600"
                 : est
                   ? "text-muted-foreground/80"

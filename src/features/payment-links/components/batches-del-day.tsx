@@ -56,7 +56,7 @@ export function BatchesDelDay({
       acreditado: { n: 0, amount: 0 },
       pendiente: { n: 0, amount: 0 },
       programado: { n: 0, amount: 0 },
-      vencido: { n: 0, amount: 0 },
+      contracargo: { n: 0, amount: 0 },
     };
     for (const l of ofBrand) {
       r[l.estado_dia].n++;
@@ -67,7 +67,7 @@ export function BatchesDelDay({
 
   const ready = ofBrand.filter((l) => l.elegible);
   const blocked = ofBrand.filter(
-    (l) => !l.elegible && (l.estado_dia === "pendiente" || l.estado_dia === "vencido"),
+    (l) => !l.elegible && l.estado_dia === "pendiente",
   );
   const reasons = useMemo(() => {
     const m = new Map<string, { n: number; amount: number }>();

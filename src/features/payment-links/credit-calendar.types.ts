@@ -1,3 +1,3 @@
-export type Capa = "programado" | "pendiente" | "acreditado" | "vencido";
+export type Capa = "programado" | "pendiente" | "acreditado" | "contracargo";
 
-export type StatusDay = "acreditado" | "pendiente" | "programado" | "vencido";
+export type StatusDay = "acreditado" | "pendiente" | "programado" | "contracargo";

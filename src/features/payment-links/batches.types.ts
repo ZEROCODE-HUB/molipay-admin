@@ -5,6 +5,7 @@ export type StatusMostrado =
   | "Acreditado"
   | "Adelantado"
   | "Contracargo"
+  | "Contracargo definitivo"
   | "Cancelado"
   | "Liquidado";
 

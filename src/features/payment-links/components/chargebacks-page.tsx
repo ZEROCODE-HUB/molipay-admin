@@ -215,7 +215,7 @@ export function ChargebacksPage() {
           "Reporte de Payway",
           "Se retiene en el lote de la venta",
           "En mediación",
-          "Ganado: vuelve al comercio · Perdido: se descuenta",
+          "A favor: vuelve al comercio · Definitivo: se descuenta",
         ].map((step, i, all) => (
           <li key={step} className="flex items-center gap-2">
             <span className="grid h-5 w-5 place-items-center rounded-full bg-muted font-mono text-[11px] text-foreground">

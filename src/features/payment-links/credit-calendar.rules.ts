@@ -3,30 +3,34 @@ import { type Capa, type StatusDay } from "./credit-calendar.types";
 export const pad = (n: number) => String(n).padStart(2, "0");
 export const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 export const DAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
-export const CAPAS: { k: Capa; label: string; color: string; ayuda: string }[] = [
+export const CAPAS: { k: Capa; label: string; titulo: string; color: string; ayuda: string }[] = [
   {
     k: "programado",
     label: "Programada",
+    titulo: "Programadas",
     color: "bg-amber-400",
     ayuda: "Fecha estimada futura; Payway todavía no pagó.",
   },
   {
     k: "pendiente",
-    label: "Pendiente",
+    label: "Por acreditar",
+    titulo: "Por acreditar",
     color: "bg-sky-500",
-    ayuda: "Llegó en el archivo; falta acreditarla.",
+    ayuda: "Llegó en el archivo o ya pasó su fecha; falta acreditarla.",
   },
   {
     k: "acreditado",
     label: "Completada",
+    titulo: "Completadas",
     color: "bg-emerald-500",
     ayuda: "Ya acreditada al comercio.",
   },
   {
-    k: "vencido",
-    label: "Vencida",
+    k: "contracargo",
+    label: "Contracargo",
+    titulo: "Contracargos",
     color: "bg-red-500",
-    ayuda: "Pasó la fecha y no llegó en el archivo, o llegó y no se acreditó [A-18].",
+    ayuda: "Lotes con contracargo o neto negativo: no se acreditan.",
   },
 ];
 
@@ -52,9 +56,9 @@ export const STATUSES_DAY: {
   },
   {
     k: "pendiente",
-    titulo: "Pendientes",
-    singular: "Pendiente",
-    ayuda: "Llegaron en el archivo de Payway; falta acreditar",
+    titulo: "Por acreditar",
+    singular: "Por acreditar",
+    ayuda: "Llegaron en el archivo de Payway o ya pasó su fecha; falta acreditar",
     color: "bg-sky-500",
     borde: "border-sky-200",
     fondo: "bg-sky-50/60",
@@ -71,10 +75,10 @@ export const STATUSES_DAY: {
     texto: "text-amber-700",
   },
   {
-    k: "vencido",
-    titulo: "Vencidas",
-    singular: "Vencida",
-    ayuda: "Pasó la fecha y no se acreditó",
+    k: "contracargo",
+    titulo: "Contracargos",
+    singular: "Contracargo",
+    ayuda: "Contracargo o neto negativo: no se acredita",
     color: "bg-red-500",
     borde: "border-red-200",
     fondo: "bg-red-50/60",
@@ -84,10 +88,10 @@ export const STATUSES_DAY: {
 
 /** Colores por estado: los mismos de la vista en lista. */
 export const CAPA_COLOR: Record<Capa, string> = {
-  vencido: "#dc2626",
+  contracargo: "#dc2626",
   pendiente: "#0ea5e9",
   programado: "#c8921e",
   acreditado: "#059669",
 };
 
-export const CAPA_ORDER: Capa[] = ["vencido", "pendiente", "programado", "acreditado"];
+export const CAPA_ORDER: Capa[] = ["pendiente", "programado", "acreditado", "contracargo"];

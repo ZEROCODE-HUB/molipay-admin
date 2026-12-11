@@ -19,7 +19,7 @@ import { listBrands } from "@/features/merchants/card-brands.supabase";
 import { toast } from "sonner";
 import { QK_ACRED } from "@/features/payment-links/credits.supabase";
 import { isAppError, userMessage } from "@/shared/lib/errors";
-import { route } from "@/features/payment-links/batches.rules";
+import { route, sinNadaQueAcreditar } from "@/features/payment-links/batches.rules";
 import { type SummaryMerchant } from "@/features/payment-links/batches.types";
 
 /** Estado y acciones de BatchesPage: el componente solo dibuja. */
@@ -174,6 +174,11 @@ export function useBatchesPage() {
     onDetail: setDetail,
     onUploadCsv: onSubirCsv,
     onCredit: (batch) => {
+      // Contracargo definitivo sin neto: no hay nada que acreditar.
+      if (sinNadaQueAcreditar(batch)) {
+        toast.error("Contracargo definitivo: este lote no tiene nada que acreditar.");
+        return;
+      }
       setDetail(null);
       setConfirmCredit(batch);
     },

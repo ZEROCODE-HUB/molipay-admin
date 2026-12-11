@@ -221,7 +221,7 @@ export function SimulateChargebacksModal({
             "Retención programada" si el lote no se acreditó, o se debita del saldo si ya se
             acreditó. 2) Acreditá el lote: el neto baja por la retención. 3) Subí la liquidación
             negativa en <b>Lotes › Cargar CSV</b>: se vincula al contracargo y lo ya retenido cubre
-            el descuento de Payway. 4) Cerralo como "Cerrado acreditado" para ver la devolución al
+            el descuento de Payway. 4) Resolvelo "a favor del comercio" para ver la devolución al
             comercio.
           </div>
         </div>

@@ -36,10 +36,10 @@ const STATUS: Record<
   AgendaStatus,
   { label: string; color: string; tone: "ok" | "bad" | "warn" | "mut" }
 > = {
-  vencido: { label: "Vencida", color: "#dc2626", tone: "bad" },
-  pendiente: { label: "Pendiente", color: "#0ea5e9", tone: "warn" },
+  pendiente: { label: "Por acreditar", color: "#0ea5e9", tone: "warn" },
   programado: { label: "Programada", color: "#c8921e", tone: "mut" },
   acreditado: { label: "Acreditada", color: "#059669", tone: "ok" },
+  contracargo: { label: "Contracargo", color: "#dc2626", tone: "bad" },
 };
 
 const WEEKDAYS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
@@ -70,6 +70,15 @@ function rangeOf(r: Range, today: Date) {
   return { from: iso(today), to: iso(add(30)) };
 }
 
+const dayAmount = (d: AgendaDay, k: AgendaStatus) =>
+  k === "pendiente"
+    ? d.pending
+    : k === "programado"
+      ? d.scheduled
+      : k === "acreditado"
+        ? d.credited
+        : d.chargeback;
+
 const diffDays = (a: string, b: string) =>
   Math.round(
     (new Date(`${a}T12:00:00`).getTime() - new Date(`${b}T12:00:00`).getTime()) / 86_400_000,
@@ -86,14 +95,14 @@ const relative = (date: string, today: string) => {
 const ddmm = (date: string | null) =>
   date ? date.split("-").reverse().slice(0, 2).join("/") : "—";
 
-/** Lo vencido arriba (hay que resolverlo), hoy, lo que viene y lo ya pagado. */
+/** Lo por acreditar de dias anteriores arriba, hoy, lo que viene y lo ya pagado. */
 function sections(days: AgendaDay[], today: string) {
   const byAsc = (a: AgendaDay, b: AgendaDay) => a.date.localeCompare(b.date);
   return [
     {
-      key: "overdue",
-      title: "Vencidas sin acreditar",
-      days: days.filter((d) => d.date < today && d.overdue > 0).sort(byAsc),
+      key: "pending",
+      title: "Por acreditar",
+      days: days.filter((d) => d.date < today && d.pending > 0).sort(byAsc),
     },
     { key: "today", title: "Hoy", days: days.filter((d) => d.date === today) },
     {
@@ -105,7 +114,7 @@ function sections(days: AgendaDay[], today: string) {
       key: "past",
       title: "Ya acreditadas",
       days: days
-        .filter((d) => d.date < today && d.overdue === 0)
+        .filter((d) => d.date < today && d.pending === 0)
         .sort((a, b) => b.date.localeCompare(a.date)),
     },
   ].filter((s) => s.days.length > 0);
@@ -219,12 +228,12 @@ function AgendaBody({
         <Kpi
           label="A acreditar hoy"
           value={compactMoney(sum((c) => c.today))}
-          sub="Pendientes y programadas"
+          sub="Por acreditar y programadas"
         />
         <Kpi
           label="Próximos 7 días"
           value={compactMoney(sum((c) => c.next7))}
-          sub={`Pendiente ${compactMoney(sum((c) => c.pending))} · programado ${compactMoney(sum((c) => c.scheduled))}`}
+          sub={`Por acreditar ${compactMoney(sum((c) => c.pending))} · programado ${compactMoney(sum((c) => c.scheduled))}`}
         />
         <Kpi
           label="Total a acreditar"
@@ -232,23 +241,23 @@ function AgendaBody({
           sub={`${data.clients.filter((c) => c.toCredit > 0).length} clientes`}
         />
         <Kpi
-          label="Vencido"
-          value={compactMoney(data.overdue.amount)}
-          sub={`${data.overdue.batches} lote(s) sin acreditar`}
-          tone={data.overdue.amount > 0 ? "dn" : "up"}
+          label="Contracargos"
+          value={compactMoney(data.chargebacks.amount)}
+          sub={`${data.chargebacks.batches} lote(s) · ${data.chargebacks.clients} cliente(s)`}
+          tone={data.chargebacks.amount > 0 ? "dn" : undefined}
         />
       </KpiGrid>
 
-      {data.overdue.amount > 0 && (
+      {data.chargebacks.amount > 0 && (
         <div className="fin-card mb-4 flex items-start gap-2.5 !border-red-200 !py-3 text-[13px] dark:!border-red-900/50">
           <AlertTriangle size={16} className="mt-0.5 shrink-0 text-[color:var(--fin-bad)]" />
           <span>
             <b className="text-[color:var(--fin-bad)]">
-              {data.overdue.batches} lote(s) vencido(s) por {formatMoney(data.overdue.amount)}
+              {data.chargebacks.batches} lote(s) con contracargo por{" "}
+              {formatMoney(data.chargebacks.amount)}
             </b>{" "}
-            de {data.overdue.clients} cliente(s)
-            {data.overdue.since ? `, desde el ${ddmm(data.overdue.since)}` : ""}. Pasó su fecha y no
-            se acreditaron: están arriba de la lista.
+            de {data.chargebacks.clients} cliente(s). No se acreditan y no suman al total a
+            acreditar.
           </span>
         </div>
       )}
@@ -257,23 +266,12 @@ function AgendaBody({
         <Timeline data={data} onOpenDay={onOpenDay} onOpenBatch={onOpenBatch} />
         <aside className="space-y-4 xl:sticky xl:top-4">
           <ClientsPanel clients={data.clients} selected={legajo} onSelect={onSelectClient} />
-          <ChartCard title="Por estado" hint="Período elegido y lo vencido">
+          <ChartCard title="Por estado" hint="Período elegido y lo por acreditar anterior">
             <Donut
-              items={(["vencido", "pendiente", "programado", "acreditado"] as const).map((k) => ({
+              items={(["pendiente", "programado", "acreditado", "contracargo"] as const).map((k) => ({
                 name: STATUS[k].label,
                 color: STATUS[k].color,
-                value: data.days.reduce(
-                  (s, d) =>
-                    s +
-                    (k === "vencido"
-                      ? d.overdue
-                      : k === "pendiente"
-                        ? d.pending
-                        : k === "programado"
-                          ? d.scheduled
-                          : d.credited),
-                  0,
-                ),
+                value: data.days.reduce((s, d) => s + dayAmount(d, k), 0),
               }))}
               centerValue={compactMoney(data.days.reduce((s, d) => s + d.total, 0))}
               centerLabel="en la lista"
@@ -322,17 +320,17 @@ function ClientsPanel({
                   className="h-full rounded"
                   style={{
                     width: `${(c.toCredit / max) * 100}%`,
-                    background: c.overdue > 0 ? "#dc2626" : "#1d4ed8",
+                    background: "#1d4ed8",
                   }}
                 />
               </div>
               <div className="mt-1 flex justify-between gap-2 text-[11px] text-[color:var(--fin-mut)]">
                 <span>
                   Hoy {compactMoney(c.today)} · 7 días {compactMoney(c.next7)}
-                  {c.overdue > 0 && (
+                  {c.chargeback > 0 && (
                     <span className="text-[color:var(--fin-bad)]">
                       {" "}
-                      · vencido {compactMoney(c.overdue)}
+                      · contracargo {compactMoney(c.chargeback)}
                     </span>
                   )}
                 </span>
@@ -359,9 +357,9 @@ function Timeline({
   if (groups.length === 0) {
     return <div className="fin-card text-center text-sm">No hay acreditaciones en el período.</div>;
   }
-  // Abiertos de entrada: lo vencido, hoy y el proximo dia con movimiento.
+  // Abiertos de entrada: lo por acreditar anterior, hoy y el proximo dia con movimiento.
   const openByDefault = new Set([
-    ...(groups.find((g) => g.key === "overdue")?.days.map((d) => d.date) ?? []),
+    ...(groups.find((g) => g.key === "pending")?.days.map((d) => d.date) ?? []),
     data.today,
     ...(groups
       .find((g) => g.key === "upcoming")
@@ -375,7 +373,7 @@ function Timeline({
           <div className="mb-2 flex items-baseline justify-between px-1">
             <h3
               className={`text-xs font-bold uppercase tracking-wide ${
-                g.key === "overdue" ? "text-[color:var(--fin-bad)]" : "text-[color:var(--fin-mut)]"
+                g.key === "pending" ? "text-[#0369a1]" : "text-[color:var(--fin-mut)]"
               }`}
             >
               {g.title}
@@ -404,12 +402,9 @@ function Timeline({
 
 /** Barra apilada del dia: cuanto de cada estado. */
 function StatusBar({ day }: { day: AgendaDay }) {
-  const parts: [AgendaStatus, number][] = [
-    ["vencido", day.overdue],
-    ["pendiente", day.pending],
-    ["programado", day.scheduled],
-    ["acreditado", day.credited],
-  ];
+  const parts: [AgendaStatus, number][] = (
+    ["pendiente", "programado", "acreditado", "contracargo"] as const
+  ).map((k) => [k, dayAmount(day, k)]);
   const total = Math.max(
     1,
     parts.reduce((s, [, v]) => s + Math.max(v, 0), 0),
@@ -454,10 +449,10 @@ function DayCard({
   const [open, setOpen] = useState(defaultOpen);
   const d = new Date(`${day.date}T12:00:00`);
   const isToday = day.date === today;
-  const overdue = day.overdue > 0;
+  const chargeback = day.chargeback > 0;
   const dateBlock = isToday
     ? "bg-[#1d4ed8] text-white shadow-[0_6px_16px_rgba(29,78,216,0.28)]"
-    : overdue
+    : chargeback
       ? "bg-[color-mix(in_oklab,#dc2626_12%,var(--fin-card))] text-[color:var(--fin-bad)]"
       : "bg-[color:var(--fin-seg)]";
 
@@ -465,7 +460,7 @@ function DayCard({
     <article
       className={`fin-card fin-lift !p-0 overflow-hidden ${
         isToday ? "!border-[#1d4ed8]/40 ring-1 ring-[#1d4ed8]/15" : ""
-      } ${overdue ? "!border-red-200 dark:!border-red-900/50" : ""}`}
+      } ${chargeback ? "!border-red-200 dark:!border-red-900/50" : ""}`}
     >
       <div className="flex items-stretch">
         <button

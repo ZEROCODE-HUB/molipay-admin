@@ -16,7 +16,8 @@ import { toMovement } from "@/infrastructure/supabase/legacy/mappers";
 // impuestos asignados, compensaciones) y el subestado. La vista no embebe el
 // comercio: nombre y legajo vienen como columnas propias.
 const VISTA = "v_lotes_acreditacion";
-const COLUMNS = "*";
+// contracargos_definitivos es un campo calculado: "*" no lo incluye.
+const COLUMNS = "*, contracargos_definitivos";
 
 function toBatch(r: BatchCreditRow): BatchCredit {
   // PostgREST devuelve OBJECT para relaciones to-one (comercio_id -> comercios.id),
@@ -104,6 +105,7 @@ function toBatch(r: BatchCreditRow): BatchCredit {
     motivoNoElegible: r.motivo_no_elegible ?? null,
     elegible: r.elegible ?? false,
     contracargos: Number(r.contracargos ?? 0),
+    contracargosDefinitivos: Number(r.contracargos_definitivos ?? 0),
   };
 }
 
@@ -355,8 +357,8 @@ export async function listBatchMovements(batchId: string): Promise<Movement[]> {
 const DISPUTE_LABEL: Record<string, string> = {
   Abierto: "Contracargo",
   En_mediacion: "Contracargo · en mediación",
-  Cerrado_acreditado: "Contracargo ganado",
-  Cerrado_retenido: "Contracargo perdido",
+  Cerrado_acreditado: "Contracargo resuelto a favor",
+  Cerrado_retenido: "Contracargo definitivo",
 };
 
 export async function getBatchPaywaySnapshotForMovements(

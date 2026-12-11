@@ -7,7 +7,12 @@ import { Modal } from "@/shared/ui/modal";
 import { type BatchCredit } from "@/infrastructure/supabase/legacy/types";
 import { CheckCircle2, Download, Gavel, Receipt, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { parseDateLocal } from "@/features/payment-links/batches.rules";
+import { BatchChargebacksSection } from "./chargeback-taxes-section";
+import {
+  esContracargoDefinitivo,
+  parseDateLocal,
+  sinNadaQueAcreditar,
+} from "@/features/payment-links/batches.rules";
 
 export function BatchDetail(props: {
   lote: BatchCredit;
@@ -50,11 +55,20 @@ export function BatchDetail(props: {
 
           <BatchFinancialSection {...vm} />
 
+          {(batch.contracargos > 0 || esContracargoDefinitivo(batch)) && (
+            <BatchChargebacksSection batchId={batch.id} />
+          )}
+
           <BatchMovementsSection {...vm} />
 
           <div className="flex flex-wrap justify-end gap-2 pt-2">
             <BatchSimulationActions {...vm} />
-            {batch.estado === "Pendiente" && onCredit && (
+            {sinNadaQueAcreditar(batch) && (
+              <span className="h-9 px-4 rounded-md text-sm font-medium border border-red-200 bg-red-50 text-red-700 inline-flex items-center">
+                Contracargo definitivo · no se acredita
+              </span>
+            )}
+            {batch.estado === "Pendiente" && onCredit && !sinNadaQueAcreditar(batch) && (
               <button
                 onClick={() => onCredit(batch)}
                 disabled={!batch.elegible}

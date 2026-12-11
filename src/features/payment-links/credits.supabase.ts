@@ -1058,7 +1058,7 @@ export type BatchDelDay = {
   bruto: number;
   neto: number;
   fecha_acreditacion: string | null;
-  estado_dia: "acreditado" | "pendiente" | "programado" | "vencido";
+  estado_dia: "acreditado" | "pendiente" | "programado" | "contracargo";
   elegible: boolean;
   motivo: string | null;
 };
@@ -1110,8 +1110,8 @@ export type DayCalendario = {
   programado: number;
   pendiente: number;
   acreditado: number;
-  vencido: number;
-  vencidas: number;
+  contracargo: number;
+  contracargos: number;
   total: number;
 };
 

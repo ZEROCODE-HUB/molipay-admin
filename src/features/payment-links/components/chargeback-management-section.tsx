@@ -194,7 +194,7 @@ export function ChargebackManagementSection({
               disabled={saving}
               className="inline-flex h-9 items-center gap-1.5 rounded-md border border-red-200 px-3 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
             >
-              <XCircle size={14} /> Perdido
+              <XCircle size={14} /> Aceptar contracargo
             </button>
             <button
               type="button"
@@ -202,7 +202,7 @@ export function ChargebackManagementSection({
               disabled={saving}
               className="inline-flex h-9 items-center gap-1.5 rounded-md bg-emerald-600 px-3 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
             >
-              <CheckCircle2 size={14} /> Ganado
+              <CheckCircle2 size={14} /> Resolver a favor del comercio
             </button>
           </>
         )}

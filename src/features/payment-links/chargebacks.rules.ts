@@ -5,8 +5,8 @@ export const STATUS_LABEL: Record<StatusContra, string> = {
   Abierto: "Abierto",
   En_mediación: "En mediación",
   En_mediacion: "En mediación",
-  Cerrado_acreditado: "Cerrado acreditado",
-  Cerrado_retenido: "Cerrado retenido",
+  Cerrado_acreditado: "Resuelto a favor del comercio",
+  Cerrado_retenido: "Contracargo definitivo",
 };
 
 export const STATUS_OPTIONS_UI: StatusContra[] = [

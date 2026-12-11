@@ -127,7 +127,7 @@ export function LinkDetail({
                 </div>
                 <div>
                   <span className="text-muted-foreground">Tipo</span>
-                  <div className="font-medium">{payment.tipoTarjeta}</div>
+                  <div className="font-medium">{payment.tipoTarjeta ?? "—"}</div>
                 </div>
                 <div>
                   <span className="text-muted-foreground">Marca / Tarjeta</span>
@@ -136,7 +136,9 @@ export function LinkDetail({
                 <div>
                   <span className="text-muted-foreground">Cuotas</span>
                   <div className="font-mono font-medium">
-                    {payment.cuotas} {payment.cuotas === 1 ? "cuota (pago único)" : "cuotas"}
+                    {payment.cuotas == null
+                      ? "—"
+                      : `${payment.cuotas} ${payment.cuotas === 1 ? "cuota (pago único)" : "cuotas"}`}
                   </div>
                 </div>
                 <div>

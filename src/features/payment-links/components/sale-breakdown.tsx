@@ -8,8 +8,8 @@ import { LoadingLines } from "@/shared/ui/table-skeleton";
 const CC_LABEL: Record<string, string> = {
   Abierto: "abierto",
   En_mediacion: "en mediación",
-  Cerrado_acreditado: "ganado",
-  Cerrado_retenido: "perdido",
+  Cerrado_acreditado: "resuelto a favor",
+  Cerrado_retenido: "definitivo",
 };
 
 /** Dos cierres de lote: Payway (24 h) y MoliPay (al acreditar, comision e IVA por separado). */

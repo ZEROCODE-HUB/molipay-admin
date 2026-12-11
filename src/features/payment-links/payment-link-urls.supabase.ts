@@ -67,9 +67,9 @@ export type LinkPaymentRow = {
 
 export type PaymentInfo = {
   metodoPago: string;
-  tipoTarjeta: string;
+  tipoTarjeta: string | null;
   marcaTarjeta?: string | null;
-  cuotas: number;
+  cuotas: number | null;
   importePagado?: number | null;
   fechaPago?: string | null;
   autorizacion?: string | null;
@@ -99,19 +99,17 @@ export type LinkPayment = {
 function toLink(r: LinkPaymentRow): LinkPayment {
   const cli = Array.isArray(r.clientes) ? r.clientes[0] : null;
   const status = normalizeStatus(r.estado);
-  // Mock pago info para Pagado/Contracargo (v1: derivado en UI, no persiste en DB)
+  // Datos del pago tal como estan en la base: lo que falta se muestra vacio, nunca se inventa.
   const payment: PaymentInfo | null =
     status === "Pagado" || status === "Contracargo"
       ? {
           metodoPago: r.metodo_pago ?? r.metodos_pago?.[0] ?? "Tarjeta",
-          tipoTarjeta: r.tipo_tarjeta ?? (Math.random() > 0.5 ? "Crédito" : "Débito"),
-          marcaTarjeta:
-            r.marca_tarjeta ??
-            ["Visa", "Mastercard", "Amex", "Cabal"][Math.floor(Math.random() * 4)],
-          cuotas: r.cuotas ?? (status === "Pagado" ? (Math.random() > 0.6 ? 1 : 3) : 1),
+          tipoTarjeta: r.tipo_tarjeta ?? null,
+          marcaTarjeta: r.marca_tarjeta ?? null,
+          cuotas: r.cuotas ?? null,
           importePagado: r.monto ?? null,
           fechaPago: r.updated_at ?? r.created_at,
-          autorizacion: `AUTH-${r.id.slice(0, 6).toUpperCase()}`,
+          autorizacion: null,
         }
       : null;
   return {

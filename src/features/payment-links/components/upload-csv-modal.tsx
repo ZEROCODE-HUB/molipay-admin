@@ -23,6 +23,7 @@ export function LoadCsvModal(props: Props) {
     saving,
     errorGuardado,
     downloadCsvChargebackDemo,
+    downloadSettlementSample,
     close,
     apply,
     t,
@@ -102,6 +103,14 @@ export function LoadCsvModal(props: Props) {
                 encabezado se ignoran, así que el título del período no molesta.
               </p>
             </details>
+            <button
+              type="button"
+              onClick={() => void downloadSettlementSample()}
+              className="h-8 px-3 rounded-md border bg-card text-xs font-medium inline-flex items-center gap-1.5 hover:bg-muted shrink-0"
+              title="Arma una liquidación con las ventas reales con tarjeta todavía no liquidadas"
+            >
+              <Download size={12} /> Archivo de prueba (liquidación)
+            </button>
             <button
               type="button"
               onClick={downloadCsvChargebackDemo}

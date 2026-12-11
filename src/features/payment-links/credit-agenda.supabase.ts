@@ -6,7 +6,7 @@ import { callRpc } from "@/infrastructure/supabase/rpc";
  * pagarle a cada cliente.
  */
 
-export type AgendaStatus = "programado" | "pendiente" | "acreditado" | "vencido";
+export type AgendaStatus = "programado" | "pendiente" | "acreditado" | "contracargo";
 
 export type AgendaBatch = {
   id: string;
@@ -36,7 +36,8 @@ export type AgendaDay = {
   scheduled: number;
   pending: number;
   credited: number;
-  overdue: number;
+  /** Lotes con contracargo o neto negativo (en positivo); no suman al total. */
+  chargeback: number;
   total: number;
   batches: number;
   clients: AgendaClient[];
@@ -50,7 +51,7 @@ export type AgendaClientSummary = {
   next7: number;
   scheduled: number;
   pending: number;
-  overdue: number;
+  chargeback: number;
   credited: number;
   toCredit: number;
   nextDate: string | null;
@@ -62,13 +63,13 @@ export type Agenda = {
   today: string;
   days: AgendaDay[];
   clients: AgendaClientSummary[];
-  overdue: { amount: number; batches: number; since: string | null; clients: number };
+  chargebacks: { amount: number; batches: number; clients: number };
 };
 
 type Raw = Record<string, unknown>;
 const num = (v: unknown) => Number(v ?? 0) || 0;
 const str = (v: unknown) => (v == null ? "" : String(v));
-const STATUSES: AgendaStatus[] = ["programado", "pendiente", "acreditado", "vencido"];
+const STATUSES: AgendaStatus[] = ["programado", "pendiente", "acreditado", "contracargo"];
 const status = (v: unknown): AgendaStatus =>
   STATUSES.includes(v as AgendaStatus) ? (v as AgendaStatus) : "programado";
 const list = (v: unknown) => (Array.isArray(v) ? (v as Raw[]) : []);
@@ -87,7 +88,7 @@ export async function getAgenda(
     },
     { signal, context: { feature: "payment-links", operation: "agenda" } },
   );
-  const overdue = (r.vencidas ?? {}) as Raw;
+  const chargebacks = (r.contracargos ?? {}) as Raw;
   return {
     from: str(r.desde),
     to: str(r.hasta),
@@ -98,7 +99,7 @@ export async function getAgenda(
       scheduled: num(d.programado),
       pending: num(d.pendiente),
       credited: num(d.acreditado),
-      overdue: num(d.vencido),
+      chargeback: num(d.contracargo),
       total: num(d.total),
       batches: num(d.lotes),
       clients: list(d.clientes).map((c) => ({
@@ -132,16 +133,15 @@ export async function getAgenda(
       next7: num(c.proximos_7),
       scheduled: num(c.programado),
       pending: num(c.pendiente),
-      overdue: num(c.vencido),
+      chargeback: num(c.contracargo),
       credited: num(c.acreditado),
       toCredit: num(c.a_cobrar),
       nextDate: c.proxima_fecha ? str(c.proxima_fecha) : null,
     })),
-    overdue: {
-      amount: num(overdue.monto),
-      batches: num(overdue.lotes),
-      since: overdue.desde ? str(overdue.desde) : null,
-      clients: num(overdue.clientes),
+    chargebacks: {
+      amount: num(chargebacks.monto),
+      batches: num(chargebacks.lotes),
+      clients: num(chargebacks.clientes),
     },
   };
 }
