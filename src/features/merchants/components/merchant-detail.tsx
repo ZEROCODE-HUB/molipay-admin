@@ -4,7 +4,6 @@ import { XCircle } from "lucide-react";
 import { Card } from "@/shared/ui/card";
 import { LegajoCell } from "@/shared/ui/legajo-label";
 import { Badge } from "@/shared/ui/badge";
-import { MOCK_TAXES_BY_COLLECT, formatTaxAmount } from "@/features/taxes/receivable-taxes.data";
 import { BtnOutline } from "@/shared/ui/button";
 import { Field } from "@/shared/ui/labeled-field";
 import { statusBadgeTone } from "@/features/merchants/merchants.rules";
@@ -101,65 +100,12 @@ export function MerchantDetail({
 
           <BrandsSection comercioId={merchant.id} />
 
-          <Card className="p-5">
-            <h4 className="font-display text-xs font-medium text-muted-foreground mb-3">
-              Impuestos por pagar — lote de acreditación
-            </h4>
-            {(() => {
-              const byCollect = MOCK_TAXES_BY_COLLECT.filter(
-                (r) => r.legajo === merchant.legajo && r.estado === "pendiente",
-              );
-              const byBatch = new Map<string, { total: number; count: number }>();
-              for (const r of byCollect) {
-                const cur = byBatch.get(r.loteId) ?? { total: 0, count: 0 };
-                cur.total += r.monto;
-                cur.count += 1;
-                byBatch.set(r.loteId, cur);
-              }
-              const total = byCollect.reduce((a, b) => a + b.monto, 0);
-              if (byCollect.length === 0) {
-                return (
-                  <div className="text-sm text-muted-foreground">
-                    Sin impuestos pendientes para este comercio según lotes de acreditación.
-                  </div>
-                );
-              }
-              return (
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="text-2xl font-mono font-medium tabular-nums">
-                      {formatTaxAmount(total)}
-                    </div>
-                    <Badge tone="warn">Por pagar</Badge>
-                  </div>
-                  <div className="text-xs text-muted-foreground">
-                    Suma real de impuestos pendientes agrupada por lote de acreditación
-                  </div>
-                  <div className="space-y-1.5">
-                    {Array.from(byBatch.entries()).map(([batchId, v]) => (
-                      <div
-                        key={batchId}
-                        className="flex justify-between text-sm border rounded px-3 py-1.5 bg-muted/30"
-                      >
-                        <span className="font-mono text-xs">
-                          {batchId} · {v.count} impuesto(s)
-                        </span>
-                        <span className="font-mono font-medium">{formatTaxAmount(v.total)}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              );
-            })()}
-          </Card>
-
           <Card className="p-0">
             <div className="px-5 pt-5 pb-1">
               <h4 className="font-display text-xs font-medium text-muted-foreground">Resumen</h4>
             </div>
             <div className="px-5 pb-5 pt-3 text-sm text-muted-foreground">
-              Los puntos de venta / QR se gestionan en{" "}
-              <span className="font-medium">Pagos con QR</span> y los enlaces en{" "}
+              Los lotes, acreditaciones y links de este comercio se gestionan en{" "}
               <span className="font-medium">Enlaces de pago</span>.
             </div>
           </Card>

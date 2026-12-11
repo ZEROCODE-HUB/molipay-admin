@@ -191,17 +191,20 @@ export async function disableMerchant(id: string, reason: string): Promise<Merch
     .single();
   if (error) throw toAppError(error);
 
-  // 2. Registrar en historial_cambios
+  // 2. Registrar el motivo en historial_cambios (el cambio de estado ya lo
+  //    guarda solo auditoria_cambios). Antes usaba columnas que no existen.
   try {
     const { data: auth } = await sb.auth.getUser();
-    const uid = auth?.user?.id ?? null;
-    await sb.from("historial_cambios").insert({
-      tabla: "comercios",
-      registro_id: id,
-      cambio: "Deshabilitación",
-      motivo: reason.trim(),
-      usuario_id: uid,
-    });
+    const legajo = (data as { legajo?: string | null }).legajo;
+    if (legajo) {
+      await sb.from("historial_cambios").insert({
+        cliente_legajo: legajo,
+        campo: "Deshabilitación de comercio",
+        valor_anterior: null,
+        valor_nuevo: reason.trim(),
+        usuario: auth?.user?.email ?? null,
+      });
+    }
   } catch {
     // No falla la operación principal si el historial falla
   }
