@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { listDocuments } from "@/features/customers/documents.supabase";
 import { useDocumentsUrls } from "@/features/customers/document-url.hooks";
-import { imagenesForLegajo } from "@/features/merchants/assigned-images.data";
 import { CustomerSection } from "./customer-section";
 import { DocumentCard } from "./document-card";
 
@@ -14,9 +13,7 @@ export function DocumentsTab({ legajo }: { legajo: string }) {
 
   const documents = query.data ?? [];
   const { urls, thumbs } = useDocumentsUrls(documents, legajo);
-  const imagenesDemo = imagenesForLegajo(legajo);
-  const showDemo = documents.length === 0 && imagenesDemo.length > 0;
-  const hayContent = documents.length > 0 || imagenesDemo.length > 0;
+  const hayContent = documents.length > 0;
 
   return (
     <CustomerSection
@@ -36,20 +33,6 @@ export function DocumentsTab({ legajo }: { legajo: string }) {
               resolvedUrl={urls[doc.id] ?? null}
               thumbUrl={thumbs[doc.id] ?? null}
             />
-          ))}
-        </div>
-      ) : showDemo ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {imagenesDemo.map((img) => (
-            <div
-              key={img.url}
-              className="overflow-hidden rounded-lg border border-border bg-card p-0"
-            >
-              <div className="h-32 w-full bg-muted">
-                <img src={img.url} alt={img.label} className="h-full w-full object-cover" />
-              </div>
-              <p className="px-4 py-2 text-sm font-medium">{img.label}</p>
-            </div>
           ))}
         </div>
       ) : (

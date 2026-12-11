@@ -3,7 +3,6 @@ import { useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCan } from "@/features/rbac/rbac.hooks";
 import { useCustomerByLegajo } from "@/features/customers/customers.hooks";
-import { findJuridicaMock } from "@/features/customers/companies.data";
 import {
   type Customer,
   type FeeCustomer,
@@ -71,36 +70,7 @@ export function useCustomerDetailPage() {
     refetch,
   } = useCustomerByLegajo(legajo ?? null);
 
-  // Las personas jurídicas de la lista son mock; si el backend no tiene la fila
-  // pero coincide con el catálogo mock, sintetizamos un cliente para poder
-  // visualizar la ficha (evita el error "No se encontró ningún cliente").
-  const customerMock = legajo ? findJuridicaMock(legajo) : undefined;
-  const customer: Customer | null =
-    customerReal ??
-    (customerMock
-      ? {
-          id: customerMock.legajo,
-          legajo: customerMock.legajo,
-          tipoPersona: "juridica",
-          correo: customerMock.correo,
-          nombre: customerMock.razonSocial,
-          cuit: customerMock.cuit,
-          estado: (() => {
-            const e = customerMock.estado;
-            if (e === "Suspendido") return "suspendido" as const;
-            if (e === "Rechazado" || e === "Deshabilitado") return "deshabilitado" as const;
-            if (e === "Pre-activado" || e === "Preactivado") return "preactivado" as const;
-            if (e === "Registrado") return "registrado" as const;
-            if (e === "Pendiente de verificación de email")
-              return "pendiente_verificacion" as const;
-            if (e === "Activado") return "activado" as const;
-            return "registrado" as const;
-          })(),
-          fechaAlta: customerMock.fechaRegistro,
-          createdAt: "",
-          updatedAt: "",
-        }
-      : null);
+  const customer: Customer | null = customerReal ?? null;
 
   const subaccountsQuery = useQuery({
     queryKey: ["subcuentas", legajo],

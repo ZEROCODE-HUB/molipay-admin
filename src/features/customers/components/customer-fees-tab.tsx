@@ -2,7 +2,6 @@ import { type TaxAssignment } from "@/infrastructure/supabase/legacy/types";
 import { type Subaccount } from "@/features/customers/subaccounts.supabase";
 import { Eye } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
-import { MOCK_TAXES_BY_COLLECT, formatTaxAmount } from "@/features/taxes/receivable-taxes.data";
 import { ModalDialog } from "@/shared/ui/modal-dialog";
 import { KpiCard } from "./customer-detail-parts";
 import { MiniDashboard } from "./mini-dashboard";
@@ -195,38 +194,6 @@ export function CustomerFeesTab({
               ]}
               datos={taxesQuery.rows.slice(0, 10)}
             />
-            {(() => {
-              const byCollect = MOCK_TAXES_BY_COLLECT.filter(
-                (r) => r.legajo === legajo && r.estado === "pendiente",
-              ).slice(0, 10);
-              const fallback = byCollect.length
-                ? byCollect
-                : MOCK_TAXES_BY_COLLECT.filter((r) => r.estado === "pendiente").slice(0, 5);
-              const rows = byCollect.length ? byCollect : fallback;
-              return (
-                <MiniDashboard
-                  titulo="Impuestos por cobrar"
-                  columnas={[
-                    { label: "Impuesto", render: (r: (typeof rows)[number]) => r.impuesto },
-                    {
-                      label: "Lote",
-                      render: (r: (typeof rows)[number]) => (
-                        <span className="font-mono text-[11px]">{r.loteId}</span>
-                      ),
-                    },
-                    { label: "Bandera", render: (r: (typeof rows)[number]) => r.bandera },
-                    {
-                      label: "Monto",
-                      render: (r: (typeof rows)[number]) => (
-                        <span className="font-mono">{formatTaxAmount(r.monto)}</span>
-                      ),
-                    },
-                    { label: "Estado", render: (r: (typeof rows)[number]) => r.estado },
-                  ]}
-                  datos={rows}
-                />
-              );
-            })()}
             <MiniDashboard
               titulo="Alertas y bloqueos recientes"
               columnas={[

@@ -365,31 +365,33 @@ export async function getCustomersEnrichment(
     // tabla no existe
   }
 
+  // 4. % del limite de transferencia usado en el mes: la misma funcion de la base
+  //    que ve el cliente en su portal (consumo_transferencias_mes).
+  await Promise.all(
+    legajos.map(async (l) => {
+      const pct = await getConsumoMensualByLegajo(l);
+      if (result[l]) result[l].consumoMensualPct = pct;
+    }),
+  );
+
   return result;
 }
 
-/** Trae el % consumido del límite de transferencia del mes en curso. */
-export async function getConsumoMensualByLegajo(
-  legajo: string,
-  limit?: number | null,
-): Promise<number | null> {
-  if (!limit || limit <= 0) return null;
-  const sb = requireSupabase();
-  const inicio = new Date();
-  inicio.setDate(1);
-  inicio.setHours(0, 0, 0, 0);
+/**
+ * % consumido del limite de transferencia en el mes argentino en curso. Lo
+ * calcula la base (consumo_transferencias_mes): transferencias y retiros
+ * completados o en curso, sin rechazados, liberados ni movimientos internos.
+ * Antes se sumaban todos los tipos (depositos y cobros incluidos) y todos los estados.
+ */
+export async function getConsumoMensualByLegajo(legajo: string): Promise<number | null> {
   try {
-    const { data } = await sb
-      .from("transactions")
-      .select("monto_operacion")
-      .eq("legajo", legajo)
-      .gte("fecha", inicio.toISOString());
-    if (!data) return 0;
-    const total = (data as { monto_operacion: number }[]).reduce(
-      (a, r) => a + Number(r.monto_operacion),
-      0,
+    const { data, error } = await requireSupabase().rpc(
+      "consumo_transferencias_mes" as never,
+      { p_legajo: legajo } as never,
     );
-    return Math.min(100, Math.round((total / limit) * 100));
+    if (error) return null;
+    const pct = (data as { porcentaje?: number | null } | null)?.porcentaje;
+    return pct == null ? null : Number(pct);
   } catch {
     return null;
   }
